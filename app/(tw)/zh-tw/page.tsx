@@ -4,7 +4,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/JsonLd";
 import { HOME_ALTERNATES } from "@/lib/ja";
 import { loadPhotos } from "@/lib/loadPhotos";
-import { loadPlants } from "@/lib/loadPlants";
+import { loadShowcasePlants } from "@/lib/showcase";
 import { SITE_URL, getTwPlant, twPlantPath, twPlantSlugs } from "@/lib/tw";
 
 const TITLE = "身邊植物辨識圖鑑｜實拍照片與現代分類｜Plant Atlas World";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function TwHome() {
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
   const photos = loadPhotos();
   const cards = twPlantSlugs()
     .map((slug) => {

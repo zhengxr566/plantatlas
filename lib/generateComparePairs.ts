@@ -246,3 +246,8 @@ export function findComparePair(
 export function getPairsForPlant(pairs: ComparePair[], slug: string) {
   return pairs.filter((p) => p.plantA.slug === slug || p.plantB.slug === slug);
 }
+
+// 网站上公开的对比：只有实拍图逐部位对比或手写要点的（其余不生成页面、不出现在链接中）
+export function publicComparePairs() {
+  return generateComparePairs().filter((p) => p.indexable);
+}

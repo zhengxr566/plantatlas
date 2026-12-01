@@ -11,6 +11,7 @@ import PhotoFigure from "@/app/components/PhotoFigure";
 import { plantPart, plantParts } from "@/data/parts";
 import AdSlot from "@/app/components/AdSlot";
 import { getZhPlant } from "@/data/zh/plants";
+import { isShowcasePlant } from "@/lib/showcase";
 import { getJaPlant, jaPlantPath, zhPlantAlternates } from "@/lib/ja";
 import { hasTwPlant, twPlantPath } from "@/lib/tw";
 import {
@@ -20,7 +21,7 @@ import {
   plantsWithPhotos,
 } from "@/lib/loadPhotos";
 import {
-  generateComparePairs,
+  publicComparePairs,
   getPairsForPlant,
 } from "@/lib/generateComparePairs";
 
@@ -193,7 +194,8 @@ export default async function PlantPage({
   const plants = loadPlants();
 
   const plant = plants.find((p) => p.slug === slug);
-  if (!plant) notFound();
+  // 没有实拍图的植物不生成页面（只有模板信息，见 lib/showcase.ts）
+  if (!plant || !isShowcasePlant(plant.slug)) notFound();
   const zh = getZhPlant(plant.slug);
   const photos = loadPhotos().filter((p) => p.plant === plant.slug);
   // 只展示有实拍图的部位（不显示“整理中”的空占位）
@@ -202,15 +204,16 @@ export default async function PlantPage({
     photos.find((p) => p.part === "habit") ??
     photos.find((p) => p.part === "leaf") ??
     photos[0];
+  // 同科、同属只列出有页面的植物
   const sameFamilyPlants = plants.filter(
-    (p) => p.familySlug === plant.familySlug && p.slug !== plant.slug
+    (p) => p.familySlug === plant.familySlug && p.slug !== plant.slug && isShowcasePlant(p.slug)
   );
 
-  const sameGenusPlants = plants.filter(
+  const sameGenusPlants = sameFamilyPlants.filter(
     (p) => p.genusSlug === plant.genusSlug && p.slug !== plant.slug
   );
 
-  const comparePairs = getPairsForPlant(generateComparePairs(), plant.slug);
+  const comparePairs = getPairsForPlant(publicComparePairs(), plant.slug);
 
   const usage = toList(plant.usage);
   // 分类名称（纲/目/科/属）不作为识别标签显示
@@ -364,7 +367,7 @@ export default async function PlantPage({
             {zh.similar.map((s) => (
               <div key={s.name} className="plant-key">
                 <dt>
-                  {s.slug && plants.some((p) => p.slug === s.slug) ? (
+                  {s.slug && isShowcasePlant(s.slug) ? (
                     <Link href={`/plant/${s.slug}`} className="link">
                       {s.name}
                     </Link>

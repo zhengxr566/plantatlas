@@ -8,6 +8,7 @@ import JsonLd from "@/app/components/JsonLd";
 import TaxonPath from "@/app/components/TaxonPath";
 import { loadPlants } from "@/lib/loadPlants";
 import { hasTwPlant, twPlantPath } from "@/lib/tw";
+import { isShowcasePlant } from "@/lib/showcase";
 import { absoluteUrl, loadPhotos, photoCreator } from "@/lib/loadPhotos";
 import { copyrightNotice } from "@/lib/imageRights";
 import {
@@ -271,10 +272,16 @@ export default async function JaPlantPage({ params }: Props) {
       )}
 
       <p className="muted ja-updated">
-        最終更新：{ja.updated.replace(/-/g, "/")} ·{" "}
-        <Link href={`/plant/${slug}`} hrefLang="zh-CN" lang="zh-CN" className="link">
-          简体中文版
-        </Link>
+        最終更新：{ja.updated.replace(/-/g, "/")}
+        {/* 中国語版は実物写真のある植物だけページがある */}
+        {isShowcasePlant(slug) && (
+          <>
+            {" · "}
+            <Link href={`/plant/${slug}`} hrefLang="zh-CN" lang="zh-CN" className="link">
+              简体中文版
+            </Link>
+          </>
+        )}
         {hasTwPlant(slug) && (
           <>
             {" · "}

@@ -37,12 +37,10 @@ function SidebarBranch({ node, open }: { node: SidebarNode; open: boolean }) {
 export default function LineageSidebar({
   featuredPlants,
   featuredCompares,
-  identifyLinks,
   tree,
 }: {
   featuredPlants: { slug: string; nameCn: string; family: string; genus: string }[];
   featuredCompares: { slug: string; title: string }[];
-  identifyLinks: { slug: string; title: string }[];
   tree: SidebarNode[];
 }) {
   const [openAll, setOpenAll] = useState(false);
@@ -63,7 +61,6 @@ export default function LineageSidebar({
           <Link href="/">首页</Link>
           <Link href="/lineage">谱系地图</Link>
           <Link href="/compare">植物对比</Link>
-          <Link href="/identify">植物识别</Link>
         </nav>
 
         <div className="sidebar-section first">
@@ -100,25 +97,6 @@ export default function LineageSidebar({
           </div>
         )}
 
-        {identifyLinks.length > 0 && (
-          <div className="sidebar-section">
-            <h3>
-              <Link href="/identify" className="sidebar-title-link">
-                植物识别
-              </Link>
-            </h3>
-
-            <ul>
-              {identifyLinks.map((page) => (
-                <li key={page.slug}>
-                  <Link href={`/identify/${page.slug}`}>
-                    {page.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         <div className="sidebar-section">
           <div className="sidebar-head">

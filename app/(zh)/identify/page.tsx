@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
-import { identifyPages } from "@/data/identify";
+import { IDENTIFY_PUBLIC, identifyPages } from "@/data/identify";
+import { notFound } from "next/navigation";
 import { loadPlants } from "@/lib/loadPlants";
 import { loadPhotos } from "@/lib/loadPhotos";
 import { identifyCovers } from "@/lib/photoPicks";
@@ -45,6 +46,7 @@ function unique(values: string[]) {
 }
 
 export default function IdentifyHubPage() {
+  if (!IDENTIFY_PUBLIC) notFound();
   const plants = loadPlants();
 
   // 每个识别入口用匹配植物中最符合主题的实拍做封面

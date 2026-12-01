@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
-import { generateComparePairs } from "@/lib/generateComparePairs";
-import { loadPlants } from "@/lib/loadPlants";
+import { publicComparePairs } from "@/lib/generateComparePairs";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 export const metadata: Metadata = {
   title: "植物对比大全｜常见植物区别与识别方法",
@@ -38,8 +38,8 @@ function toList(value: unknown): string[] {
 }
 
 export default function CompareHubPage() {
-  const plants = loadPlants();
-  const comparePairs = generateComparePairs();
+  const plants = loadShowcasePlants();
+  const comparePairs = publicComparePairs();
 
   const compareCount = comparePairs.length;
 

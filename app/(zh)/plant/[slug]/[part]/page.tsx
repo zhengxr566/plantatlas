@@ -17,7 +17,7 @@ import {
   loadPhotos,
 } from "@/lib/loadPhotos";
 import {
-  generateComparePairs,
+  publicComparePairs,
   getPairsForPlant,
 } from "@/lib/generateComparePairs";
 
@@ -91,7 +91,7 @@ export default async function PlantPartPage({ params }: { params: Params }) {
   const otherParts = getPhotoParts(allPhotos).filter(
     (p) => p.slug !== part.slug
   );
-  const confusable = getPairsForPlant(generateComparePairs(), plant.slug)
+  const confusable = getPairsForPlant(publicComparePairs(), plant.slug)
     .map((pair) => ({
       pair,
       other: pair.plantA.slug === plant.slug ? pair.plantB : pair.plantA,

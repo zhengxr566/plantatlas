@@ -10,7 +10,7 @@ import { isSuggestionEnabled } from "@/lib/suggestions";
 import { getPart, plantPart } from "@/data/parts";
 import {
   findComparePair,
-  generateComparePairs,
+  publicComparePairs,
 } from "@/lib/generateComparePairs";
 import {
   absoluteUrl,
@@ -39,7 +39,7 @@ function resolve(slug: string, partSlug: string) {
   const [slugA, slugB] = slug.split("-vs-");
   if (!part || !slugA || !slugB) return null;
 
-  const pair = findComparePair(generateComparePairs(), slugA, slugB);
+  const pair = findComparePair(publicComparePairs(), slugA, slugB);
   if (!pair || !pair.partOverlaps.some((o) => o.part === partSlug)) return null;
 
   const photosByPlant = groupPhotosByPlant(loadPhotos());

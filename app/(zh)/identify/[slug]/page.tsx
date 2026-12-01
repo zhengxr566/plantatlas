@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import { articleMeta } from "@/lib/structuredData";
 import Breadcrumb from "@/app/components/Breadcrumb";
-import { identifyPages, matchesIdentifyPage } from "@/data/identify";
+import { IDENTIFY_PUBLIC, identifyPages, matchesIdentifyPage } from "@/data/identify";
 import { loadPlants } from "@/lib/loadPlants";
 import { getPart } from "@/data/parts";
 import { buildImageObjectJsonLd, loadPhotos } from "@/lib/loadPhotos";
@@ -58,7 +58,7 @@ export default async function IdentifyPage({
   const { slug } = await params;
 
   const page = identifyPages.find((p) => p.slug === slug);
-  if (!page) notFound();
+  if (!page || !IDENTIFY_PUBLIC) notFound();
 
   const plants = loadPlants();
 

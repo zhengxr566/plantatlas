@@ -5,8 +5,8 @@ import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import { taxonSteps, taxonomyCrumbs } from "@/lib/structuredData";
 import TaxonPath from "@/app/components/TaxonPath";
-import { loadPlants } from "@/lib/loadPlants";
 import { taxonomyRobots } from "@/lib/taxonomy";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 export async function generateMetadata({
   params,
@@ -14,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
 
   const matched = plants.find((p) => p.orderSlug === slug);
 
@@ -40,7 +40,7 @@ export default async function OrderPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
 
   const list = plants.filter((p) => p.orderSlug === slug);
 

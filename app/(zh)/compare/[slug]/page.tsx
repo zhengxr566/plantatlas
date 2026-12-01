@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { loadPlants } from "@/lib/loadPlants";
+import { loadShowcasePlants } from "@/lib/showcase";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import AtlasLayout from "@/app/components/AtlasLayout";
@@ -11,7 +11,7 @@ import AdSlot from "@/app/components/AdSlot";
 import type { Metadata } from "next";
 import {
   findComparePair,
-  generateComparePairs,
+  publicComparePairs,
 } from "@/lib/generateComparePairs";
 import {
   absoluteUrl,
@@ -242,7 +242,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const plants = loadPlants() as PlantLike[];
+  const plants = loadShowcasePlants() as PlantLike[];
   const parts = slug.split("-vs-");
 
   if (parts.length !== 2) {
@@ -263,7 +263,7 @@ export async function generateMetadata({
     };
   }
 
-  const pair = findComparePair(generateComparePairs(), slug1, slug2);
+  const pair = findComparePair(publicComparePairs(), slug1, slug2);
   const canonicalSlug = pair?.slug ?? slug;
   const photosByPlant = groupPhotosByPlant(loadPhotos());
   const ogImages = [plant1, plant2]
@@ -294,7 +294,7 @@ export default async function ComparePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const plants = loadPlants() as PlantLike[];
+  const plants = loadShowcasePlants() as PlantLike[];
   const parts = slug.split("-vs-");
 
   if (parts.length !== 2) notFound();
@@ -305,9 +305,10 @@ export default async function ComparePage({
 
   if (!plant1 || !plant2) notFound();
 
-  // 反向 URL（b-vs-a）永久跳转到规范 URL，避免重复内容
-  const pair = findComparePair(generateComparePairs(), slug1, slug2);
-  if (pair && pair.slug !== slug) permanentRedirect(`/compare/${pair.slug}`);
+  // 只公开有实拍对比或手写要点的对比；反向 URL（b-vs-a）永久跳转到规范 URL
+  const pair = findComparePair(publicComparePairs(), slug1, slug2);
+  if (!pair) notFound();
+  if (pair.slug !== slug) permanentRedirect(`/compare/${pair.slug}`);
 
   const photosByPlant = groupPhotosByPlant(loadPhotos());
   const photos1 = photosByPlant.get(plant1.slug) ?? [];

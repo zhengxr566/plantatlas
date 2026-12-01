@@ -8,8 +8,8 @@ import TaxonPath from "@/app/components/TaxonPath";
 import { ORDER_CLADE, cladeAncestry, clades, getClade, inClade, type Clade } from "@/data/clades";
 import { buildLineageTree, findLineageNode } from "@/lib/lineage";
 import { loadPhotos } from "@/lib/loadPhotos";
-import { loadPlants } from "@/lib/loadPlants";
 import { taxonomyRobots } from "@/lib/taxonomy";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 const SITE = "https://plantatlasworld.com";
 
@@ -26,7 +26,7 @@ export async function generateMetadata({
   const clade = getClade(slug);
   if (!clade) return { title: "植物演化支｜Plant Atlas World" };
 
-  const list = loadPlants().filter((p) => inClade(p, slug));
+  const list = loadShowcasePlants().filter((p) => inClade(p, slug));
   return {
     title: `${clade.name}（${clade.latin}）有哪些植物｜APG IV 分类与常见植物`,
     description: `${clade.name}是现代被子植物分类（APG IV）中的${clade.grade ? "一组早期分支" : "一个演化支"}。${clade.summary}`,
@@ -44,7 +44,7 @@ export default async function CladePage({
   const clade = getClade(slug);
   if (!clade) notFound();
 
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
   const list = plants.filter((p) => inClade(p, slug));
   if (list.length === 0) notFound();
 

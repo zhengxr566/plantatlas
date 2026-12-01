@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { identifyPages } from "@/data/identify";
-import { loadPlants, type Plant } from "@/lib/loadPlants";
-import { generateComparePairs } from "@/lib/generateComparePairs";
+import type { Plant } from "@/lib/loadPlants";
+import { loadShowcasePlants } from "@/lib/showcase";
+import { publicComparePairs } from "@/lib/generateComparePairs";
 import {
   absoluteUrl,
   getPhotoParts,
@@ -29,9 +29,10 @@ function photoDates(photos: PlantPhoto[]) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://plantatlasworld.com";
 
-  const plants = loadPlants();
+  // 只提交有页面的植物（有实拍图），分类页的计数也只算这些植物
+  const plants = loadShowcasePlants();
   // 只提交可收录的对比页（有实拍图对比或手写要点）
-  const comparePairs = generateComparePairs().filter((p) => p.indexable);
+  const comparePairs = publicComparePairs().filter((p) => p.indexable);
   const photosByPlant = groupPhotosByPlant(loadPhotos());
 
   function photosOf(plantSlug: string, parts?: string[]) {
@@ -67,7 +68,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: baseUrl, priority: 1, alternates: { languages: HOME_ALTERNATES } },
-    { url: `${baseUrl}/identify`, priority: 0.95 },
     { url: `${baseUrl}/compare`, priority: 0.95 },
     { url: `${baseUrl}/lineage`, priority: 0.9 },
 
@@ -115,10 +115,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
 
-    ...identifyPages.map((p) => ({
-      url: `${baseUrl}/identify/${p.slug}`,
-      priority: 0.9,
-    })),
 
     // 对比页展示两种植物的全部实拍图
     ...comparePairs.map((p) => {

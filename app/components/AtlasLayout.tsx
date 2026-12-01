@@ -1,11 +1,10 @@
 import AtlasShell from "./AtlasShell";
 import LineageSidebar, { type SidebarNode } from "./LineageSidebar";
 import type { SearchEntry } from "./SiteSearch";
-import { identifyPages } from "@/data/identify";
-import { generateComparePairs } from "@/lib/generateComparePairs";
+import { publicComparePairs } from "@/lib/generateComparePairs";
 import { loadPhotos } from "@/lib/loadPhotos";
-import { loadPlants } from "@/lib/loadPlants";
 import { buildLineageTree, type LineageNode } from "@/lib/lineage";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 // 侧栏只需要名称、链接和学名
 function toSidebar(node: LineageNode): SidebarNode {
@@ -16,7 +15,7 @@ function toSidebar(node: LineageNode): SidebarNode {
 
 // 侧栏数据在服务端从 plants.csv 生成，和正文使用同一份数据
 function buildSidebarData() {
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
   const photoCount = new Map<string, number>();
   loadPhotos().forEach((p) =>
     photoCount.set(p.plant, (photoCount.get(p.plant) ?? 0) + 1)
@@ -29,7 +28,7 @@ function buildSidebarData() {
     .map((p) => ({ slug: p.slug, nameCn: p.nameCn, family: p.family, genus: p.genus }));
 
   // 可收录的对比排在前面（generateComparePairs 已按此排序）
-  const featuredCompares = generateComparePairs()
+  const featuredCompares = publicComparePairs()
     .slice(0, 6)
     .map((p) => ({ slug: p.slug, title: p.title }));
 
@@ -39,14 +38,13 @@ function buildSidebarData() {
   return {
     featuredPlants,
     featuredCompares,
-    identifyLinks: identifyPages.slice(0, 6).map((p) => ({ slug: p.slug, title: p.title })),
     tree,
   };
 }
 
 // 顶部搜索的索引：植物（中文名 + 别名 + 学名 + 科）、属、科
 function buildSearchEntries(): SearchEntry[] {
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
   const entries: SearchEntry[] = plants.map((p) => ({
     name: p.nameCn,
     sub: `${p.nameLatin} · ${p.family}`,

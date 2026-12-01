@@ -5,10 +5,10 @@ import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import JsonLd from "@/app/components/JsonLd";
 import { about, isAboutReady } from "@/data/about";
-import { generateComparePairs } from "@/lib/generateComparePairs";
+import { publicComparePairs } from "@/lib/generateComparePairs";
 import { loadPhotos } from "@/lib/loadPhotos";
-import { loadPlants } from "@/lib/loadPlants";
 import { SITE_NAME, SITE_URL } from "@/lib/structuredData";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 const title = "关于本站｜Plant Atlas World";
 const description = `Plant Atlas World 是由${isAboutReady() ? about.authorName : "植物爱好者"}维护的实拍植物图鉴，用同一部位并排对比的照片帮助区分容易混淆的植物。`;
@@ -25,10 +25,9 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
   const photos = loadPhotos();
-  const plantsWithPhotos = new Set(photos.map((p) => p.plant)).size;
-  const indexablePairs = generateComparePairs().filter((p) => p.indexable).length;
+  const indexablePairs = publicComparePairs().filter((p) => p.indexable).length;
   const ready = isAboutReady();
 
   const jsonLd = {
@@ -92,7 +91,7 @@ export default function AboutPage() {
           上传前会去除照片中的 GPS 等位置信息。
         </li>
         <li>
-          还没有实拍图的部位会显示“实拍图整理中”，而不是用来源不明的网络图片代替。
+          只发布已经拍到实拍图的植物，不用来源不明的网络图片代替；新的植物会在拍到照片、写好介绍后再加入。
         </li>
       </ul>
 
@@ -111,7 +110,7 @@ export default function AboutPage() {
 
       <h2>目前收录</h2>
       <ul>
-        <li>{plants.length} 种植物，其中 {plantsWithPhotos} 种已有实拍图</li>
+        <li>{plants.length} 种植物，每种都有实拍图和逐种撰写的识别介绍</li>
         <li>{photos.length} 张实拍照片</li>
         {indexablePairs > 0 && <li>{indexablePairs} 组带实拍对比或核心区别的植物对比</li>}
       </ul>

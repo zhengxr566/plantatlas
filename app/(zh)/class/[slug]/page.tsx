@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
-import { loadPlants } from "@/lib/loadPlants";
 import { taxonomyRobots } from "@/lib/taxonomy";
 import { clades } from "@/data/clades";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 export async function generateMetadata({
   params,
@@ -13,7 +13,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
 
   const matched = plants.find((p) => p.classSlug === slug);
 
@@ -39,7 +39,7 @@ export default async function ClassPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
 
   const list = plants.filter((p) => p.classSlug === slug);
 

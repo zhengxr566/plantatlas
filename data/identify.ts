@@ -1,3 +1,7 @@
+// 识别页目前是模板文字和植物列表，暂不公开（不生成页面、不出现在导航和 sitemap 中）。
+// 改写成手写的识别指南后，把这里改成 true 即可恢复。
+export const IDENTIFY_PUBLIC = false;
+
 export type IdentifyPage = {
   slug: string;
   title: string;

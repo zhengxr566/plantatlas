@@ -5,7 +5,7 @@ import Breadcrumb from "@/app/components/Breadcrumb";
 import LineageTree from "@/app/components/LineageTree";
 import { buildLineageTree, type LineageNode } from "@/lib/lineage";
 import { loadPhotos } from "@/lib/loadPhotos";
-import { loadPlants } from "@/lib/loadPlants";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 export const metadata: Metadata = {
   title: "植物谱系地图｜按 APG IV 演化支浏览目、科、属分类关系",
@@ -62,7 +62,7 @@ function Directory({ node }: { node: LineageNode }) {
 }
 
 export default function LineagePage() {
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
   const tree = buildLineageTree(plants, loadPhotos());
 
   return (

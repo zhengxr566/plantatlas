@@ -4,6 +4,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/JsonLd";
 import { loadPhotos } from "@/lib/loadPhotos";
 import { loadPlants } from "@/lib/loadPlants";
+import { loadShowcasePlants } from "@/lib/showcase";
 import { HOME_ALTERNATES, SITE_URL, jaPlantPath, jaPlants, photoAltJa } from "@/lib/ja";
 
 const TITLE = "身近な植物の見分け方図鑑｜実物写真と分類でわかる｜Plant Atlas World";
@@ -112,7 +113,7 @@ export default function JaHome() {
       ))}
 
       <p className="muted ja-note">
-        日本語版のページは順次追加しています。現在の掲載数は{jaPlants.length}種です。中国語版では{plants.length}種の植物と系統図を公開しています（
+        日本語版のページは順次追加しています。現在の掲載数は{jaPlants.length}種です。中国語版では{loadShowcasePlants().length}種の植物と系統図を公開しています（
         <Link href="/" hrefLang="zh-CN" lang="zh-CN" className="link">
           中文版
         </Link>

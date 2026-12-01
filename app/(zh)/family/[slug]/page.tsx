@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { loadPlants } from "@/lib/loadPlants";
 import { taxonomyRobots } from "@/lib/taxonomy";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
@@ -10,6 +9,7 @@ import { buildLineageTree, findLineageNode } from "@/lib/lineage";
 import { loadPhotos } from "@/lib/loadPhotos";
 import { taxonSteps, taxonomyCrumbs } from "@/lib/structuredData";
 import TaxonPath from "@/app/components/TaxonPath";
+import { loadShowcasePlants } from "@/lib/showcase";
 
 function toList(value: unknown): string[] {
   if (Array.isArray(value)) {
@@ -36,7 +36,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
   const list = plants.filter((p) => p.familySlug === slug);
 
   if (list.length === 0) {
@@ -66,7 +66,7 @@ export default async function FamilyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const plants = loadPlants();
+  const plants = loadShowcasePlants();
 
   const list = plants.filter((p) => p.familySlug === slug);
   if (list.length === 0) notFound();
@@ -181,4 +181,4 @@ export default async function FamilyPage({
       </p>
     </AtlasLayout>
   );
-}
+}
