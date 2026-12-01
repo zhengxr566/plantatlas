@@ -8,6 +8,7 @@ import SiteSearch, { type SearchEntry } from "./SiteSearch";
 const NAV = [
   { href: "/lineage", label: "谱系地图" },
   { href: "/compare", label: "植物对比" },
+  { href: "/articles", label: "文章" },
 ];
 
 export default function Header({

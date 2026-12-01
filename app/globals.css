@@ -2464,3 +2464,88 @@ body.tw {
   display: flex;
   gap: 6px;
 }
+
+/* =========================
+   Articles
+========================= */
+.article-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.article-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid #dce8da;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.article-list a:hover {
+  border-color: #8fb88a;
+  background: #f6faf5;
+}
+.article-list strong {
+  font-size: 1.05rem;
+  color: #2f5d34;
+}
+.article-list span {
+  color: #4a5a4d;
+  font-size: 0.92rem;
+}
+.article-list time,
+.article-date {
+  color: #7a8a7d;
+  font-size: 0.85rem;
+}
+.article {
+  max-width: 760px;
+  line-height: 1.85;
+}
+.article-lead {
+  font-size: 1.05rem;
+}
+.article-photo {
+  max-width: 560px;
+  margin: 16px 0 20px;
+}
+.article-photo .photo-figure {
+  margin-bottom: 4px;
+}
+.article-photo-note {
+  margin: 0;
+  color: #4a5a4d;
+  font-size: 0.92rem;
+}
+.article-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.article-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.article-table th,
+.article-table td {
+  border: 1px solid #dce8da;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.article-table th {
+  background: #f3f7f2;
+}
+.article-refs {
+  font-size: 0.88rem;
+  color: #4a5a4d;
+}
+/* 网格子项默认 min-width:auto，宽表格会把整页撑出横向滚动 */
+.document-panel {
+  min-width: 0;
+}

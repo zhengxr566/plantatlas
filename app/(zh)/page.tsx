@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { articles } from "@/data/articles";
 import { getZhPlant } from "@/data/zh/plants";
 import { getPart } from "@/data/parts";
 import { buildPhotoAlt, loadPhotos } from "@/lib/loadPhotos";
@@ -146,6 +147,17 @@ export default function Home() {
           </ul>
         </>
       )}
+
+      <h2>谱系文章</h2>
+      <ul>
+        {articles.map((a) => (
+          <li key={a.slug}>
+            <Link href={`/articles/${a.slug}`} className="link">
+              {a.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
 
       <h2>关于本站</h2>
       <p>

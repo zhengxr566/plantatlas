@@ -11,6 +11,7 @@ import {
 } from "@/lib/loadPhotos";
 import { isTaxonomyIndexable } from "@/lib/taxonomy";
 import { isAboutReady } from "@/data/about";
+import { articles } from "@/data/articles";
 import { HOME_ALTERNATES, jaPlantPath, jaPlants } from "@/lib/ja";
 import { pageLanguages, plantLanguages } from "@/lib/i18n";
 import { twPlantPath, twPlantSlugs } from "@/lib/tw";
@@ -70,6 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, priority: 1, alternates: { languages: HOME_ALTERNATES } },
     { url: `${baseUrl}/compare`, priority: 0.95 },
     { url: `${baseUrl}/lineage`, priority: 0.9 },
+    { url: `${baseUrl}/articles`, priority: 0.8 },
+    ...articles.map((a) => ({
+      url: `${baseUrl}/articles/${a.slug}`,
+      priority: 0.85,
+      lastModified: a.updated,
+    })),
 
     // 只提交有实拍图的植物页（其余为 noindex）
     ...plants.filter((p) => photosByPlant.has(p.slug)).map((p) => ({

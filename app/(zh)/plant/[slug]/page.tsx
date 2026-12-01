@@ -11,6 +11,7 @@ import PhotoFigure from "@/app/components/PhotoFigure";
 import { plantPart, plantParts } from "@/data/parts";
 import AdSlot from "@/app/components/AdSlot";
 import { getZhPlant } from "@/data/zh/plants";
+import { articlesForPlant } from "@/data/articles";
 import { isShowcasePlant } from "@/lib/showcase";
 import { getJaPlant, jaPlantPath, zhPlantAlternates } from "@/lib/ja";
 import { hasTwPlant, twPlantPath } from "@/lib/tw";
@@ -440,6 +441,18 @@ export default async function PlantPage({
         <Link href="/lineage" className="link">谱系地图</Link>
         中查看。
       </p>
+      {articlesForPlant(plant.slug).length > 0 && (
+        <ul className="plant-tips">
+          {articlesForPlant(plant.slug).map((a) => (
+            <li key={a.slug}>
+              相关文章：
+              <Link href={`/articles/${a.slug}`} className="link">
+                {a.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {zh && (
         <>
