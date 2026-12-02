@@ -31,6 +31,48 @@ export const articles: Article[] = [
       "lagerstroemia-indica",
     ],
   },
+  {
+    slug: "misleading-plant-names",
+    title: "名字会骗人：冬青卫矛不是冬青，海桐不是桐，千金榆不是榆",
+    description:
+      "中文植物名多按外形和用途起名，常与亲缘关系不符。以冬青卫矛、海桐、千金榆、榉树等实拍植物为例，对照它们真正所在的科和目，并介绍用学名判断亲缘的方法。",
+    published: "2026-12-02",
+    updated: "2026-12-02",
+    plants: [
+      "euonymus-japonicus",
+      "pittosporum-tobira",
+      "carpinus-cordata",
+      "zelkova-serrata",
+      "cornus-florida",
+      "osmanthus-heterophyllus",
+    ],
+  },
+  {
+    slug: "lookalikes-convergent-evolution",
+    title: "长得像不等于亲戚：柊树与枸骨、常春藤与爬山虎的趋同演化",
+    description:
+      "带刺的叶、爬墙的藤、油亮的厚叶，在不同的科、目里反复出现。用柊树、日本常春藤、山茶、千金榆等实拍照片讲解趋同演化，以及靠叶序、花果分辨“撞衫”植物的方法。",
+    published: "2026-12-02",
+    updated: "2026-12-02",
+    plants: [
+      "osmanthus-heterophyllus",
+      "hedera-rhombea",
+      "camellia-japonica",
+      "quercus-glauca",
+      "euonymus-japonicus",
+      "carpinus-cordata",
+      "zelkova-serrata",
+    ],
+  },
+  {
+    slug: "fagales-acorns",
+    title: "橡子从哪来：麻栎、青冈栎与千金榆，看懂壳斗目",
+    description:
+      "核桃、板栗、橡树和桦树同属壳斗目。从实拍的麻栎、青冈栎、千金榆出发，讲解壳斗与果苞、鳞片壳斗与环纹壳斗的区别，以及在野外认出壳斗目树木的方法。",
+    published: "2026-12-02",
+    updated: "2026-12-02",
+    plants: ["quercus-acutissima", "quercus-glauca", "carpinus-cordata"],
+  },
 ];
 
 export function getArticle(slug: string) {
