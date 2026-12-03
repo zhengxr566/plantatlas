@@ -4,7 +4,6 @@ import { loadShowcasePlants } from "@/lib/showcase";
 import { publicComparePairs } from "@/lib/generateComparePairs";
 import {
   absoluteUrl,
-  getPhotoParts,
   groupPhotosByPlant,
   loadPhotos,
   type PlantPhoto,
@@ -88,27 +87,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...lastModified(photoDates(photosOf(p.slug))),
     })),
 
-    ...plants.flatMap((p) =>
-      getPhotoParts(photosOf(p.slug)).map((part) => ({
-        url: `${baseUrl}/plant/${p.slug}/${part.slug}`,
-        priority: 0.75,
-        images: photoUrls(p.slug, [part.slug]),
-        ...lastModified(photoDates(photosOf(p.slug, [part.slug]))),
-      }))
-    ),
-
-    ...taxonomySlugs("classSlug").map((slug) => ({
-      url: `${baseUrl}/class/${slug}`,
-      priority: 0.68,
-    })),
+    // 植物部位分页（/plant/xxx/leaf 等）、目页、纲页为 noindex，不提交
 
     ...cladeSlugs().map((slug) => ({
       url: `${baseUrl}/clade/${slug}`,
-      priority: 0.68,
-    })),
-
-    ...taxonomySlugs("orderSlug").map((slug) => ({
-      url: `${baseUrl}/order/${slug}`,
       priority: 0.68,
     })),
 
@@ -134,29 +116,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     }),
 
-    ...comparePairs.flatMap((p) =>
-      p.partOverlaps.map((o) => {
-        const photos = [
-          ...photosOf(p.plantA.slug, [o.part]),
-          ...photosOf(p.plantB.slug, [o.part]),
-        ];
-        return {
-          url: `${baseUrl}/compare/${p.slug}/${o.part}`,
-          priority: 0.8,
-          images: photos.map((photo) => absoluteUrl(photo.src)),
-          ...lastModified(photoDates(photos)),
-        };
-      })
-    ),
+    // 对比部位页（/compare/xxx/leaf）为 noindex，不提交
 
     { url: `${baseUrl}/image-license`, priority: 0.3 },
     { url: `${baseUrl}/privacy`, priority: 0.2 },
     // data/about.ts 填写完成后才提交“关于本站”
     ...(isAboutReady() ? [{ url: `${baseUrl}/about`, priority: 0.4 }] : []),
 
-    // 日语版：只有写了日语内容的植物
+    // 日语版：只有写了日语内容、且有实拍图的植物（无图页为 noindex）
     { url: `${baseUrl}/ja`, priority: 0.95, alternates: { languages: HOME_ALTERNATES } },
-    ...jaPlants.map((ja) => ({
+    ...jaPlants.filter((ja) => photosByPlant.has(ja.slug)).map((ja) => ({
       url: `${baseUrl}${jaPlantPath(ja.slug)}`,
       priority: 0.85,
       images: photoUrls(ja.slug),

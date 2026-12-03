@@ -5,7 +5,6 @@ import AtlasLayout from "@/app/components/AtlasLayout";
 import { articleMeta } from "@/lib/structuredData";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import PartCompare, { describePartDifference } from "@/app/components/PartCompare";
-import AdSlot from "@/app/components/AdSlot";
 import { isSuggestionEnabled } from "@/lib/suggestions";
 import { getPart, plantPart } from "@/data/parts";
 import {
@@ -69,6 +68,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
+    // 对比部位页内容少，内容与主页面重复，不收录（AdSense“低价值内容”风险）
+    robots: { index: false, follow: true },
     openGraph: {
       title,
       description,
@@ -163,7 +164,6 @@ export default async function PartComparePage({ params }: { params: Params }) {
         </>
       )}
 
-      <AdSlot />
 
       <h2>继续对比其他部位</h2>
       <ul>

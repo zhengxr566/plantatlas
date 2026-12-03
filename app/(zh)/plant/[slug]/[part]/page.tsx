@@ -5,7 +5,6 @@ import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import { articleMeta, taxonomyCrumbs } from "@/lib/structuredData";
 import PhotoFigure from "@/app/components/PhotoFigure";
-import AdSlot from "@/app/components/AdSlot";
 import { isSuggestionEnabled } from "@/lib/suggestions";
 import { getPart, plantPart } from "@/data/parts";
 import { loadPlants, type Plant } from "@/lib/loadPlants";
@@ -65,6 +64,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
+    // 部位分页只有一两张图，内容与主页面重复，不收录（AdSense“低价值内容”风险）
+    robots: { index: false, follow: true },
     openGraph: {
       title,
       description,
@@ -149,7 +150,6 @@ export default async function PlantPartPage({ params }: { params: Params }) {
         ))}
       </div>
 
-      <AdSlot />
 
       {confusable.length > 0 && (
         <>

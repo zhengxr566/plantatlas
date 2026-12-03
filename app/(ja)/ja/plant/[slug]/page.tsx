@@ -56,6 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: ja.title,
     description: ja.description,
     alternates: jaPlantAlternates(slug),
+    // 写真がまだないページは収録しない（中国語版と同じ扱い）
+    ...(photos.length === 0 ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: ja.title,
       description: ja.description,

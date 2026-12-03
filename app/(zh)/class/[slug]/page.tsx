@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
-import { taxonomyRobots } from "@/lib/taxonomy";
 import { clades } from "@/data/clades";
 import { loadShowcasePlants } from "@/lib/showcase";
 
@@ -29,7 +28,8 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://plantatlasworld.com/class/${slug}`,
     },
-    ...taxonomyRobots(plants.filter((p) => p.classSlug === slug).length),
+    // 目、纲页目前只有植物列表，还没有手写介绍，暂不收录
+    robots: { index: false, follow: true },
   };
 }
 

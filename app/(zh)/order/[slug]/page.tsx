@@ -5,7 +5,6 @@ import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import { taxonSteps, taxonomyCrumbs } from "@/lib/structuredData";
 import TaxonPath from "@/app/components/TaxonPath";
-import { taxonomyRobots } from "@/lib/taxonomy";
 import { loadShowcasePlants } from "@/lib/showcase";
 
 export async function generateMetadata({
@@ -30,7 +29,8 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://plantatlasworld.com/order/${slug}`,
     },
-    ...taxonomyRobots(plants.filter((p) => p.orderSlug === slug).length),
+    // 目、纲页目前只有植物列表，还没有手写介绍，暂不收录
+    robots: { index: false, follow: true },
   };
 }
 
