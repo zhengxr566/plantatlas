@@ -59,7 +59,7 @@ export default function FagalesAcorns() {
         <li><strong>落叶的栎类</strong>（麻栎、栓皮栎、枹栎等）：壳斗外面覆盖着鳞片。麻栎的鳞片细长、向外反卷，像一圈刺毛。</li>
         <li><strong>常绿的青冈类</strong>（青冈栎、小叶青冈等）：壳斗外面是一圈圈<strong>同心环纹</strong>。中国的一些资料把这一类单独列为青冈属（<i>Cyclobalanopsis</i>）。</li>
       </ul>
-      <ArticlePhoto file="quercus-glauca/fruit-01.jpg" note="青冈栎的橡子。壳斗外面是一圈圈同心环纹，这是常绿青冈类的共同特征。" />
+      <ArticlePhoto file="quercus-glauca/fruit-01.jpg" note="青冈栎的橡子，已经从壳斗中脱落。橡子卵形，长 1.5～2 厘米；留在树上的壳斗外面有一圈圈同心环纹。" />
       <p>叶子也能帮忙。麻栎的叶缘锯齿尖端延伸成白色或淡褐色的<strong>刺芒</strong>，侧脉笔直平行；青冈栎的叶厚而硬，只有上半部有粗锯齿，叶背灰白。另外，麻栎的橡子要到开花后第二年秋天才成熟，青冈栎则是当年成熟。</p>
       <ArticlePhoto file="quercus-acutissima/leaf-01.jpg" note="麻栎的叶：侧脉笔直平行，锯齿尖端延伸成刺芒。" />
       <ArticlePhoto file="quercus-glauca/leaf-01.jpg" note="青冈栎的叶：厚革质，只有上半部有粗锯齿。" />
@@ -67,7 +67,7 @@ export default function FagalesAcorns() {
       <h2>千金榆：同目不同科的“啤酒花”</h2>
       <p><PlantLink slug="carpinus-cordata" />属于桦木科，和栎树同目不同科。它不结橡子，而是在夏秋挂满一串串下垂的果序：许多宽大的膜质<strong>果苞</strong>层层叠起，像啤酒花，每片果苞里藏着一颗小坚果。秋天果序变干，果苞带着小坚果随风飘散。</p>
       <p>把壳斗科和桦木科放在一起看，就能理解两者的分别：同样是用苞片包装坚果，壳斗科把苞片愈合成坚硬的壳斗；桦木科的苞片则保持叶状或鳞片状，在鹅耳枥属里长成薄薄的“翅膀”，帮助果实随风传播。</p>
-      <ArticlePhoto file="carpinus-cordata/leaf-01.jpg" note="千金榆的叶：基部心形，侧脉 15～20 对，整齐平行。壳斗目的许多树都有这样的平行侧脉。" />
+      <ArticlePhoto file="carpinus-cordata/leaf-01.jpg" note="千金榆的果序：宽大的膜质果苞层层叠起，每片果苞里藏着一颗小坚果。秋天变干后，果苞带着小坚果随风飘散。" />
 
       <h2>怎样一眼看出壳斗目</h2>
       <p>在野外，下面几个特征同时出现时，就很可能是壳斗目的树：</p>

@@ -32,7 +32,7 @@ export default function LookalikesConvergentEvolution() {
         <li><strong>爬山虎</strong>：靠<strong>卷须</strong>攀爬，卷须末端膨大成<strong>吸盘</strong>，牢牢粘在墙面上。卷须是葡萄科的共同特征，葡萄也有。</li>
       </ul>
       <p>同样是在阴暗的林下靠别的物体往上爬，两种植物用不同的器官，演化出了相同的本领。这种功能相同、来源不同的结构，叫作“同功器官”。</p>
-      <ArticlePhoto file="hedera-rhombea/leaf-01.jpg" note="日本常春藤的叶：厚革质、常绿，营养枝上的叶浅裂。它用气生根攀爬，而爬山虎用卷须上的吸盘。" />
+      <ArticlePhoto file="hedera-rhombea/leaf-01.jpg" note="日本常春藤的叶：厚革质、常绿，有光泽。它用茎上的气生根攀爬，而爬山虎用卷须末端的吸盘。" />
 
       <h2>例三：油亮的厚叶——五个目的“常绿革质叶”</h2>
       <p>在东京的公园和绿篱里，有一大类叶子厚而硬、表面油亮、冬天也不落的树。只看叶子，它们给人的印象非常相似。但本站拍到的这五种，来自五个不同的目：</p>

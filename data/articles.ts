@@ -73,6 +73,42 @@ export const articles: Article[] = [
     updated: "2026-12-02",
     plants: ["quercus-acutissima", "quercus-glauca", "carpinus-cordata"],
   },
+  {
+    slug: "ginkgo-living-fossil",
+    title: "银杏为什么叫“活化石”：一个纲只剩一种的裸子植物",
+    description:
+      "银杏是银杏纲唯一现存的物种。从化石记录、没有中脉的扇形叶、“白果”其实是种子，到 1896 年在东京发现的游动精子，讲清银杏在植物谱系中的特殊位置。",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    plants: ["ginkgo-biloba"],
+  },
+  {
+    slug: "autumn-leaf-colors",
+    title: "秋叶为什么会变黄、变红？从银杏、鸡爪槭到连香树",
+    description:
+      "黄色是被揭开的类胡萝卜素，红色是秋天新合成的花青素，褐色来自单宁。用东京实拍的银杏、花水木、榉树、连香树等，讲解秋叶变色的原理、叶色与谱系的关系和观赏时间。",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    plants: [
+      "ginkgo-biloba",
+      "acer-palmatum",
+      "acer-buergerianum",
+      "cornus-florida",
+      "zelkova-serrata",
+      "cercidiphyllum-japonicum",
+      "quercus-acutissima",
+      "lagerstroemia-indica",
+    ],
+  },
+  {
+    slug: "bracts-and-flower-heads",
+    title: "那不是一朵花：花水木的苞片、菊花的头状花序与绣球的装饰花",
+    description:
+      "花水木的“花瓣”是苞片，一朵菊花由几百朵小花组成，绣球的大花不结种子。结合实拍照片讲解苞片、头状花序和装饰花，以及判断“是不是一朵花”的方法。",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    plants: ["cornus-florida", "chrysanthemum-morifolium", "deutzia-gracilis", "rhododendron-simsii"],
+  },
 ];
 
 export function getArticle(slug: string) {

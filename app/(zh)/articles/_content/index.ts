@@ -1,6 +1,9 @@
 import type { ComponentType } from "react";
 import ApgClassificationChanges from "./apg-classification-changes";
+import AutumnLeafColors from "./autumn-leaf-colors";
+import BractsAndFlowerHeads from "./bracts-and-flower-heads";
 import FagalesAcorns from "./fagales-acorns";
+import GinkgoLivingFossil from "./ginkgo-living-fossil";
 import LookalikesConvergentEvolution from "./lookalikes-convergent-evolution";
 import MisleadingPlantNames from "./misleading-plant-names";
 
@@ -10,4 +13,7 @@ export const articleBodies: Record<string, ComponentType> = {
   "misleading-plant-names": MisleadingPlantNames,
   "lookalikes-convergent-evolution": LookalikesConvergentEvolution,
   "fagales-acorns": FagalesAcorns,
+  "ginkgo-living-fossil": GinkgoLivingFossil,
+  "autumn-leaf-colors": AutumnLeafColors,
+  "bracts-and-flower-heads": BractsAndFlowerHeads,
 };

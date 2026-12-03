@@ -66,7 +66,7 @@ export default function MisleadingPlantNames() {
       <h2>千金榆和榉树：一个叫“榆”不是榆，一个不叫“榆”却是榆</h2>
       <p><PlantLink slug="carpinus-cordata" />的名字里有“榆”，可能是因为叶子上整齐的平行侧脉让人联想到榆树。但它其实是桦木科鹅耳枥属，属于<Link href="/order/fagales" className="link">壳斗目</Link>，和<PlantLink slug="quercus-acutissima" />、<PlantLink slug="quercus-glauca" />等橡子树同目。夏秋挂满枝头、像啤酒花一样的果序，是桦木科鹅耳枥属的特征，榆树没有。</p>
       <p>反过来，<PlantLink slug="zelkova-serrata" />的名字里没有“榆”，却是正宗的榆科植物，和榆树同科不同属。按 APG 体系，榆科又在<Link href="/order/rosales" className="link">蔷薇目</Link>里，所以榉树和<PlantLink slug="prunus-jamasakura" />是同目植物。</p>
-      <ArticlePhoto file="carpinus-cordata/leaf-01.jpg" note="千金榆的叶：基部心形，侧脉整齐平行。名字里有“榆”，实际是桦木科。" />
+      <ArticlePhoto file="carpinus-cordata/leaf-01.jpg" note="千金榆的果序：许多膜质果苞层层叠起，像一串啤酒花。榆树没有这样的果序，千金榆其实是桦木科。" />
 
       <h2>名字没有骗人的例子</h2>
       <p>当然，并不是所有俗名都不可信。有些名字恰好反映了真实的亲缘关系：</p>
