@@ -109,6 +109,26 @@ export const articles: Article[] = [
     updated: "2026-12-03",
     plants: ["cornus-florida", "chrysanthemum-morifolium", "deutzia-gracilis", "rhododendron-simsii"],
   },
+  {
+    slug: "similarity-and-kinship",
+    title: "长得像，就是近亲吗？为什么不能单凭外观判断谱系",
+    description:
+      "外观相似只能提出假设，不能证明亲缘。从趋同演化、近亲分化、古老特征的保留和人眼判断的不稳定四个方面论证，并说明花果结构、共有衍征和 DNA 为什么更可靠。",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    plants: [
+      "acer-palmatum",
+      "acer-buergerianum",
+      "prunus-jamasakura",
+      "pseudocydonia-sinensis",
+      "osmanthus-heterophyllus",
+      "zelkova-serrata",
+      "carpinus-cordata",
+      "camellia-japonica",
+      "pittosporum-tobira",
+      "hedera-rhombea",
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {
