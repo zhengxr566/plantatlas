@@ -16,11 +16,11 @@ export default function ApgClassificationChanges() {
   return (
     <>
       <p className="article-lead">
-        翻开一本老图鉴，鸡爪槭属于“槭树科”；打开本站的鸡爪槭页面，写的却是“无患子科”。这不是写错了，而是植物分类体系换了一代。这篇文章用本站拍到的 9 种植物，讲清楚它们在新体系里搬到了哪里，以及为什么要搬。</p>
+        老图鉴把鸡爪槭归入槭树科，本站则写作无患子科，差别来自分类体系的更替。下表列出本站 9 种实拍植物在旧体系和 APG IV 中的位置。</p>
 
-      <h2>先说结论：哪些植物“搬了家”</h2>
+      <h2>位置变化一览</h2>
       <p>
-        下表左边是很多中文教材和老图鉴里的位置（多出自恩格勒系统或克朗奎斯特系统），右边是本站采用的 APG IV 体系中的位置。</p>
+        “旧体系”指多数中文教材和老图鉴采用的恩格勒系统或克朗奎斯特系统；本站采用 APG IV。</p>
       <div className="article-table-wrap">
         <table className="article-table">
           <thead>
@@ -52,71 +52,70 @@ export default function ApgClassificationChanges() {
         </table>
       </div>
       <p>
-        可以看到，变化大致分三种：整个科被并进别的科；科还在，但被挪到了另一个目；原来的大科被拆开，成员分到不同的地方。</p>
+        变化分三类：整科并入另一科；科保留但改属另一目；大科拆分，成员分入不同谱系。</p>
 
-      <h2>APG 是什么，为什么要改</h2>
+      <h2>APG 体系</h2>
       <p>
-        APG 是“被子植物系统发育研究组”（Angiosperm Phylogeny Group）的缩写。这个由多国植物学家组成的小组在 1998 年发表了第一版分类，之后根据新的研究不断修订，目前通用的是 2016 年发表的第四版（APG IV）。</p>
+        APG 即被子植物系统发育研究组（Angiosperm Phylogeny Group），由多国植物学家组成，1998 年发表第一版分类，2009 年发表 APG III，2016 年发表现行的第四版（APG IV）。</p>
       <p>
-        旧体系主要根据花、果实、叶片等外形特征来归类，难免受到“长得像”的干扰。APG 则主要依据 DNA 序列重建植物之间的亲缘关系，并坚持一个原则：<strong>一个类群必须包含某个共同祖先的全部后代</strong>（即“单系群”）。如果一个科只是从另一个科内部分出来的一枝，把它单独成科，就会让原来那个科变得残缺不全——这种情况在 APG 里就要合并或者调整。</p>
+        旧体系主要依据花、果实、叶片等形态特征归类。APG 主要依据 DNA 序列重建亲缘关系，并要求<strong>每个类群包含某一共同祖先的全部后代</strong>（单系群）。若某科实际是从另一科内部分出的一枝，单独成科会使原科不再完整，APG 便将两者合并或重新划分。</p>
       <p>
-        需要注意的是，APG 只处理被子植物（开花植物）。<PlantLink slug="ginkgo-biloba">银杏</PlantLink>这类裸子植物不在它的范围内。</p>
+        APG 只处理被子植物，<PlantLink slug="ginkgo-biloba">银杏</PlantLink>等裸子植物不在其范围内。</p>
 
       <h2>一、槭树科并入无患子科</h2>
       <p>
-        这是变化中最常被问到的一个。DNA 研究发现，槭属并不是在无患子科之外独立演化的一支，而是嵌在无患子科内部，和无患子、栾树等植物共同组成一个家族。如果继续保留槭树科，无患子科就不再是一个完整的类群。于是 APG 把槭树科并入了无患子科，七叶树所在的七叶树科也一起并了进来。</p>
+        DNA 研究显示，槭属嵌在无患子科内部，与无患子、栾树等同属一个分支。保留槭树科会使无患子科成为非单系群，因此 APG 将槭树科并入无患子科，七叶树科也一并并入。</p>
       <p>
-        好在分类的变化并不影响野外识别。槭属植物依然很好认：叶子<strong>对生</strong>，果实是两片翅连在一起的<strong>双翅果</strong>。这两点同时满足，基本就可以确定是槭属了。本站的<PlantLink slug="acer-palmatum" />和<PlantLink slug="acer-buergerianum" />（三角槭）都是如此。</p>
+        识别特征不受影响：槭属叶<strong>对生</strong>，果为两翅相连的<strong>双翅果</strong>，两点同时具备即可基本确定为槭属。本站的<PlantLink slug="acer-palmatum" />和<PlantLink slug="acer-buergerianum" />（三角槭）均符合。</p>
       <ArticlePhoto
         file="acer-palmatum/fruit-01.jpg"
-        note="鸡爪槭的双翅果。两片果翅连在一起，成熟后旋转着飘落，这是槭属最稳定的识别特征。"
+        note="鸡爪槭的双翅果。两片果翅相连，成熟后旋转飘落，是槭属最稳定的识别特征。"
       />
 
-      <h2>二、紫金牛科并入报春花科，整个目搬进杜鹃花目</h2>
+      <h2>二、紫金牛科并入报春花科，归入杜鹃花目</h2>
       <p>
-        <PlantLink slug="ardisia-crenata" />是常绿小灌木，冬天挂满红果；报春花科的代表报春花则是低矮的草本。两者外形差别很大，但分子证据显示，紫金牛类植物嵌在报春花科内部。2009 年发表的 APG III 把紫金牛科并入了报春花科。</p>
+        <PlantLink slug="ardisia-crenata" />为常绿小灌木，冬季挂红果；报春花为低矮草本。两者形态差异大，但分子证据显示紫金牛类嵌在报春花科内部，2009 年的 APG III 将紫金牛科并入报春花科。</p>
       <p>
-        更大的变化在目这一级：旧体系中的报春花目、山茶目，在 APG 中都归入了<Link href="/order/ericales" className="link">杜鹃花目</Link>。所以在本站的谱系里，<PlantLink slug="camellia-japonica" />、<PlantLink slug="rhododendron-simsii" />和朱砂根成了同一个目的“亲戚”。它们的叶子大多是全缘或细锯齿的单叶、互生，但单靠外形很难想到它们关系这么近。</p>
+        目一级的变化更大：旧体系的报春花目、山茶目在 APG 中均归入<Link href="/order/ericales" className="link">杜鹃花目</Link>。因此<PlantLink slug="camellia-japonica" />、<PlantLink slug="rhododendron-simsii" />和朱砂根同属一目。三者多为互生单叶，叶缘全缘或具细锯齿，仅凭外形难以判断其亲缘。</p>
       <ArticlePhoto
         file="ardisia-crenata/fruit-01.jpg"
-        note="朱砂根的红色核果。按 APG 体系，它和报春花同科，和山茶、杜鹃同目。"
+        note="朱砂根的红色核果。APG 体系中与报春花同科，与山茶、杜鹃同目。"
       />
 
-      <h2>三、科没变，却换了目</h2>
-      <p>有些植物的科名没变，但所在的目变了。这类变化最容易被忽略。</p>
+      <h2>三、科不变，目改变</h2>
       <p>
-        <strong>榉树：荨麻目 → 蔷薇目。</strong>旧体系中，榆科、桑科、荨麻科组成荨麻目。APG 发现它们和蔷薇科同出一源，于是取消荨麻目，全部并入<Link href="/order/rosales" className="link">蔷薇目</Link>。结果是，<PlantLink slug="zelkova-serrata" />和开着大花的<PlantLink slug="prunus-jamasakura" />、<PlantLink slug="pseudocydonia-sinensis" />成了同目植物。榉树的花很小、不起眼，这层关系从外形上几乎看不出来。</p>
+        <strong>榉树：荨麻目 → 蔷薇目。</strong>旧体系中榆科、桑科、荨麻科组成荨麻目。APG 显示它们与蔷薇科同源，取消荨麻目，全部并入<Link href="/order/rosales" className="link">蔷薇目</Link>。<PlantLink slug="zelkova-serrata" />因此与<PlantLink slug="prunus-jamasakura" />、<PlantLink slug="pseudocydonia-sinensis" />同目。榉树花小而不显，这层关系难以从外形看出。</p>
       <ArticlePhoto
         file="zelkova-serrata/leaf-01.jpg"
-        note="榉树的叶子：叶缘有整齐的桃尖形锯齿，侧脉直达齿尖。它和山樱同属蔷薇目。"
+        note="榉树叶缘具整齐的桃尖形锯齿，侧脉直达齿尖。与山樱同属蔷薇目。"
       />
       <p>
-        <strong>海桐：蔷薇目 → 伞形目。</strong>克朗奎斯特系统把海桐花科放在蔷薇目，APG 则把它放进了<Link href="/order/apiales" className="link">伞形目</Link>，和五加科、伞形科同目。本站的<PlantLink slug="pittosporum-tobira" />和<PlantLink slug="hedera-rhombea" />因此成了“同目亲戚”：一个是修剪成球的绿篱灌木，一个是爬墙的藤本。</p>
+        <strong>海桐：蔷薇目 → 伞形目。</strong>克朗奎斯特系统将海桐花科置于蔷薇目，APG 将其归入<Link href="/order/apiales" className="link">伞形目</Link>，与五加科、伞形科同目。本站的<PlantLink slug="pittosporum-tobira" />（绿篱灌木）和<PlantLink slug="hedera-rhombea" />（攀援藤本）因此同目。</p>
       <ArticlePhoto
         file="pittosporum-tobira/leaf-01.jpg"
-        note="海桐的叶子：厚革质，倒卵形，边缘稍向下反卷，常集生在枝顶。"
+        note="海桐叶厚革质，倒卵形，边缘稍向下反卷，常集生枝顶。"
       />
       <p>
-        <strong>连香树：金缕梅目 → 虎耳草目。</strong><PlantLink slug="cercidiphyllum-japonicum" />单独成科（连香树科），旧体系常把它和金缕梅放在一起。APG 中它属于虎耳草目，这个目里还有芍药、枫香等外形差异很大的植物。</p>
+        <strong>连香树：金缕梅目 → 虎耳草目。</strong><PlantLink slug="cercidiphyllum-japonicum" />单独成连香树科，旧体系常将其与金缕梅并列。APG 中属虎耳草目，同目还有芍药、枫香等。</p>
       <p>
-        <strong>山茶：山茶目 → 杜鹃花目。</strong>前面已经提到，山茶科现在属于杜鹃花目。</p>
+        <strong>山茶：山茶目 → 杜鹃花目。</strong>见上节。</p>
 
-      <h2>四、大科被拆开：溲疏离开了虎耳草科</h2>
+      <h2>四、大科拆分：溲疏离开虎耳草科</h2>
       <p>
-        在恩格勒系统中，虎耳草科是一个范围很大的科，绣球、溲疏、山梅花、茶藨子都放在里面。分子研究表明，这些植物其实分属几条相距很远的谱系。APG 把它们拆开：绣球、溲疏、山梅花归入绣球科，放在<Link href="/order/cornales" className="link">山茱萸目</Link>；茶藨子归入茶藨子科，留在虎耳草目。</p>
+        恩格勒系统的虎耳草科范围很大，包括绣球、溲疏、山梅花、茶藨子等。分子研究表明它们分属几条相距较远的谱系。APG 将绣球、溲疏、山梅花归入绣球科，置于<Link href="/order/cornales" className="link">山茱萸目</Link>；茶藨子归入茶藨子科，留在虎耳草目。</p>
       <p>
-        有意思的是，搬出虎耳草科的溲疏，现在和<PlantLink slug="cornus-florida" />同属山茱萸目；而前面讲的连香树，反而搬进了虎耳草目。本站拍到的<PlantLink slug="deutzia-gracilis" />就是溲疏属植物，春天开满白色小花。</p>
+        溲疏由此与<PlantLink slug="cornus-florida" />同属山茱萸目，而连香树反而移入虎耳草目。本站的<PlantLink slug="deutzia-gracilis" />为溲疏属，春季开白色小花。</p>
       <ArticlePhoto
         file="deutzia-gracilis/flower-01.jpg"
-        note="姬空木（细梗溲疏）的花。溲疏属现在归入绣球科、山茱萸目。"
+        note="姬空木（细梗溲疏）的花。溲疏属现归绣球科、山茱萸目。"
       />
 
-      <h2>五、紫薇没动，但多了新邻居</h2>
+      <h2>五、紫薇位置不变，同科成员增加</h2>
       <p>
-        <PlantLink slug="lagerstroemia-indica" />一直属于千屈菜科、桃金娘目，在 APG 中位置不变。变化的是它的“邻居”：原来独立的石榴科、菱科、海桑科都被并入了千屈菜科。所以按现在的分类，紫薇、石榴和菱角是同科植物。</p>
+        <PlantLink slug="lagerstroemia-indica" />在新旧体系中均属千屈菜科、桃金娘目。原先独立的石榴科、菱科、海桑科在 APG 中并入千屈菜科，紫薇、石榴和菱角因此同科。</p>
 
-      <h2>查资料时怎么判断用的是哪套体系</h2>
-      <p>中文资料常常新旧体系混用。看到下面这些名称，基本可以判断资料用的是旧体系：</p>
+      <h2>识别旧体系资料</h2>
+      <p>中文资料常混用新旧体系。出现以下名称时，资料基本采用旧体系：</p>
       <ul>
         <li>槭树科、七叶树科（APG 中并入无患子科）</li>
         <li>紫金牛科（并入报春花科）</li>
@@ -125,13 +124,11 @@ export default function ApgClassificationChanges() {
         <li>把绣球、溲疏放在虎耳草科</li>
       </ul>
       <p>
-        旧资料里的形态描述依然很有价值，只是科、目的归属需要对照新体系核对一下。</p>
+        旧资料的形态描述仍可使用，科、目归属需对照新体系核对。</p>
 
-      <h2>分类变了，对认植物有什么用</h2>
+      <h2>本站的分类依据</h2>
       <p>
-        在公园里认一棵树，靠的仍然是叶形、叶序、树皮和果实这些看得见的特征，分类体系换了，这些特征不会变。但谱系能帮我们理解两件事：<strong>长得像的不一定是近亲</strong>，<strong>长得不像的也可能是近亲</strong>。榉树和山樱、海桐和常春藤，就是后一种情况的好例子。</p>
-      <p>
-        本站的科、目和演化支全部按 APG IV 整理。可以在<Link href="/lineage" className="link">谱系地图</Link>里看到这些植物在整棵谱系树上的位置，也可以从每种植物页面上方的分类路径点进去，看看同一个目、同一个科里还有哪些植物。</p>
+        本站的科、目和演化支均按 APG IV 整理。各植物在谱系树上的位置见<Link href="/lineage" className="link">谱系地图</Link>；植物页面上方的分类路径可链接到同目、同科的其他植物。</p>
 
       <h2>参考资料</h2>
       <ul className="article-refs">

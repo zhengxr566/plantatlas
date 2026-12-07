@@ -12,16 +12,16 @@ const CASES = [
 export default function SimilarityAndKinship() {
   return (
     <>
-      <p className="article-lead">认植物的人几乎都有过这样的直觉：两种植物长得像，大概就是亲戚。这个直觉有道理，但不能走得太远。本文的观点是：<strong>外观相似只能提出“它们可能是近亲”的假设，不能单独证明谱系位置相近</strong>。下面从正反两面分析这个问题，并说明什么样的相似才值得信任。</p>
+      <p className="article-lead">本文的论点：<strong>外观相似可以提出“两者可能近缘”的假设，但不能单独证明谱系位置相近</strong>。以下先说明相似性作为证据的合理之处，再列出四点限制，最后讨论分子证据与形态比较的区别。</p>
 
-      <h2>先承认：直觉并非毫无根据</h2>
-      <p>生物的特征来自遗传。一个祖先分化出若干后代，后代会带着祖先的许多特征，所以亲缘越近，相同的地方通常越多。在 DNA 测序出现之前的两百多年里，植物学家完全依靠形态来分类，而今天用分子数据检验，许多当年建立的类群依然成立：菊科、豆科、伞形科等以花果特征定义的大科，基本都得到了分子研究的支持。</p>
-      <p>本站的植物里也有例子。<PlantLink slug="acer-palmatum" />和<PlantLink slug="acer-buergerianum" />叶形差别不小，但都结两片翅膀连在一起的<strong>双翅果</strong>，凭这一点就能认出它们同属槭属。<PlantLink slug="prunus-jamasakura" />和<PlantLink slug="pseudocydonia-sinensis" />一个开樱花、一个结大黄果，但花都是 5 片花瓣、雄蕊多数，同属蔷薇科。</p>
-      <ArticlePhoto file="acer-palmatum/fruit-01.jpg" note="鸡爪槭的双翅果（叶间浅绿色、带两片翅的果实）。槭属各种的叶形差别很大，翅果却高度一致。" />
-      <p>所以，“相似意味着亲缘”并不是错的，问题出在“<strong>单凭</strong>”二字。以下四个理由说明，只看外观相似，结论很容易出错。</p>
+      <h2>相似性作为证据的合理之处</h2>
+      <p>性状经遗传传递，亲缘越近，共有性状通常越多。DNA 测序出现之前的两百多年里，植物分类完全依靠形态；用分子数据检验后，许多当时建立的类群依然成立，菊科、豆科、伞形科等以花果特征定义的大科基本得到分子研究支持。</p>
+      <p>本站的例子：<PlantLink slug="acer-palmatum" />和<PlantLink slug="acer-buergerianum" />叶形差别较大，但都结<strong>双翅果</strong>，据此可归入槭属。<PlantLink slug="prunus-jamasakura" />和<PlantLink slug="pseudocydonia-sinensis" />花均为 5 瓣、雄蕊多数，同属蔷薇科。</p>
+      <ArticlePhoto file="acer-palmatum/fruit-01.jpg" note="鸡爪槭的双翅果（叶间浅绿色、带两片翅的果实）。槭属各种叶形差别大，翅果高度一致。" />
+      <p>因此问题不在于相似性本身，而在于<strong>仅凭</strong>外观相似下结论。</p>
 
-      <h2>理由一：相似可以各自独立产生</h2>
-      <p>亲缘很远的植物，面对同样的环境压力，常常会演化出相似的外形，这叫<strong>趋同演化</strong>。下表前三行都是这样的例子：</p>
+      <h2>限制一：相似可以独立产生</h2>
+      <p>亲缘较远的植物在相同环境压力下可演化出相似形态，即<strong>趋同演化</strong>。下表前三行均属此类：</p>
       <div className="article-table-wrap">
         <table className="article-table">
           <thead>
@@ -42,53 +42,46 @@ export default function SimilarityAndKinship() {
           </tbody>
         </table>
       </div>
-      <p>荷花和睡莲是最有说服力的例子。两者外观相似到中文名都只差一个字，过去也常被放在同一个科里。但分子研究显示，荷花的近亲竟是高大的悬铃木和南半球的山龙眼。水生的生活方式让两条毫不相干的谱系长出了相似的叶和花。</p>
-      <ArticlePhoto file="osmanthus-heterophyllus/leaf-01.jpg" note="柊树的刺齿叶。叶缘带刺是防止被啃食的办法，在木犀科、冬青科、小檗科等许多类群中都独立出现过。" />
-      <p>更多例子可以参看<Link href="/articles/lookalikes-convergent-evolution" className="link">长得像不等于亲戚：柊树与枸骨、常春藤与爬山虎的趋同演化</Link>。</p>
+      <p>荷花与睡莲中文名仅差一字，过去常被置于同一科。分子研究显示荷花与悬铃木、南半球的山龙眼近缘；两者的相似来自水生生活方式。</p>
+      <ArticlePhoto file="osmanthus-heterophyllus/leaf-01.jpg" note="柊树的刺齿叶。叶缘带刺在木犀科、冬青科、小檗科等多个类群中独立出现。" />
+      <p>更多例子见<Link href="/articles/lookalikes-convergent-evolution" className="link">长得像不等于亲戚：柊树与枸骨、常春藤与爬山虎的趋同演化</Link>。</p>
 
-      <h2>理由二：近亲也可以长得完全不像</h2>
-      <p>如果“相似就是近亲”成立，反过来“不像就不是近亲”也应该成立。但事实并非如此。上表后两行里，<PlantLink slug="prunus-jamasakura" />和<PlantLink slug="zelkova-serrata" />同属蔷薇目，<PlantLink slug="acer-palmatum" />和荔枝、龙眼、七叶树同属无患子科。同样，<PlantLink slug="camellia-japonica" />、<PlantLink slug="rhododendron-simsii" />和<PlantLink slug="ardisia-crenata" />都在杜鹃花目里，<PlantLink slug="pittosporum-tobira" />（修剪成球的灌木）和<PlantLink slug="hedera-rhombea" />（爬墙的藤本）都在伞形目里。</p>
-      <p>原因在于：分化之后，各条谱系会适应不同的生活方式，外形可以变得面目全非。靠风传粉的榉树不需要大花，靠昆虫传粉的樱花则需要醒目的花瓣；同一个祖先的后代，就这样分道扬镳。</p>
-      <ArticlePhoto file="pseudocydonia-sinensis/fruit-01.jpg" note="榠楂的果实。它和山樱、榉树同属蔷薇目，外观却差异很大。" />
+      <h2>限制二：近亲可以差异很大</h2>
+      <p>若“相似即近亲”成立，“不相似即非近亲”也应成立，但上表后两行是反例：<PlantLink slug="prunus-jamasakura" />与<PlantLink slug="zelkova-serrata" />同属蔷薇目，<PlantLink slug="acer-palmatum" />与荔枝、龙眼、七叶树同属无患子科；<PlantLink slug="camellia-japonica" />、<PlantLink slug="rhododendron-simsii" />和<PlantLink slug="ardisia-crenata" />同属杜鹃花目，<PlantLink slug="pittosporum-tobira" />（灌木）和<PlantLink slug="hedera-rhombea" />（藤本）同属伞形目（详见<Link href="/articles/apg-classification-changes" className="link">APG 分类变化一文</Link>）。</p>
+      <p>分化后的各支适应不同的生活方式，形态可大幅改变。风媒的榉树不需要大花，虫媒的樱花需要醒目的花瓣。</p>
+      <ArticlePhoto file="pseudocydonia-sinensis/fruit-01.jpg" note="榠楂的果实。与山樱、榉树同属蔷薇目，外观差异很大。" />
 
-      <h2>理由三：真正同源的相似，也未必说明“更近”</h2>
-      <p>这是最容易被忽视的一点。即使两种植物的相似确实来自共同祖先，也要问：这个特征是<strong>多古老的祖先</strong>留下来的？</p>
-      <p>动物学里有一个经典例子：鳄鱼和蜥蜴都是四肢爬行、身披鳞片，看起来比鳄鱼和鸟更像。但在谱系上，鳄鱼和鸟才是更近的亲戚。鳞片和爬行的姿态是更古老的祖先就有的特征，鳄鱼和蜥蜴只是都“保留”了它，而鸟后来演化出了羽毛和飞行。<strong>共同保留的古老特征，不能证明两者之间关系更近</strong>。</p>
-      <p>植物里最典型的例子是“双子叶植物”。过去的教科书把被子植物分成单子叶植物和双子叶植物两大类。但两片子叶是被子植物祖先本来就有的特征，单子叶植物是后来从中分化出来的一支。所以，樟树、木兰和菊花、山樱都“有两片子叶”，并不说明它们构成一个自然类群。APG 体系因此不再使用“双子叶植物”这个类群，而是分出木兰类、真双子叶植物等分支。</p>
-      <p>那么，什么样的特征能说明亲缘？答案是<strong>后来新出现、并被一群后代共同继承的特征</strong>。例如，真双子叶植物的花粉通常有三条萌发沟（三沟花粉），这是它们的共同祖先才演化出来的“新特征”，所以能用来界定这个分支。系统学里把这种特征叫作“共有衍征”，它比“看起来像”可靠得多。</p>
+      <h2>限制三：同源相似未必说明更近</h2>
+      <p>即使相似确实来自共同祖先，仍需确定该性状是<strong>哪一级祖先</strong>留下的。</p>
+      <p>动物学中的例子：鳄鱼和蜥蜴均四肢爬行、身被鳞片，外观上比鳄鱼与鸟更相似，但鳄鱼与鸟才是更近的亲缘类群。鳞片和爬行姿态是更古老祖先的性状，鳄鱼和蜥蜴只是共同保留了它。<strong>共同保留的祖征不能证明两者更近</strong>。</p>
+      <p>植物中的例子是“双子叶植物”。旧教科书将被子植物分为单子叶和双子叶两大类，但两片子叶是被子植物祖先原有的性状，单子叶植物是从中分出的一支。樟树、木兰与菊花、山樱都有两片子叶，并不构成一个自然类群。APG 体系因此不再使用“双子叶植物”，而分出木兰类、真双子叶植物等分支。</p>
+      <p>能说明亲缘的是<strong>后来新出现、由一群后代共同继承的性状</strong>，即“共有衍征”。例如真双子叶植物的花粉通常具三条萌发沟（三沟花粉），这一性状在其共同祖先中才出现，可用于界定该分支。</p>
 
-      <h2>理由四：人眼看到的相似，本身就不稳定</h2>
-      <p>我们判断“像不像”，往往看的是最显眼的部分：叶形、叶色、株形。可是这些恰恰最容易受环境和发育阶段影响。</p>
+      <h2>限制四：外观判断本身不稳定</h2>
+      <p>人判断相似时多依据最显眼的部位，即叶形、叶色、株形，而这些最易受环境和发育阶段影响。</p>
       <ul>
-        <li><strong>同一棵树上的叶子就可能不像</strong>：柊树长大后，上部枝条的叶子会变成没有刺的全缘叶；常春藤属的攀援枝常长裂叶，开花枝则长不裂的叶。</li>
-        <li><strong>只看一个部位会得出相反的结论</strong>：<PlantLink slug="carpinus-cordata" />的叶子和榉树一样有整齐平行的侧脉，但它的果序由层层叠叠的果苞组成。它是鹅耳枥属的一种，和榛子、桦树同属桦木科，而榉树属于榆科。</li>
-        <li><strong>“像”没有统一的标准</strong>：看叶，看花，还是看树形？选的部位不同，“最像”的植物也不同。18 世纪林奈按雄蕊数目给植物分纲，用起来方便，却把许多毫不相干的植物放在一起，后来被更自然的分类取代。</li>
+        <li><strong>同一植株上的叶可不同</strong>：柊树成年后上部枝条为无刺全缘叶；常春藤属攀援枝常生裂叶，开花枝生不裂叶。</li>
+        <li><strong>比较部位不同，结论相反</strong>：<PlantLink slug="carpinus-cordata" />的叶脉与榉树相似，果序却由层叠的果苞组成，属桦木科，与榛、桦同科；榉树属榆科。</li>
+        <li><strong>“相似”没有统一标准</strong>：比较叶、花还是树形，得到的“最相似”植物各不相同。18 世纪林奈按雄蕊数目分纲，便于使用，但把许多不相关的植物归在一起，后被更自然的分类取代。</li>
       </ul>
-      <ArticlePhoto file="carpinus-cordata/leaf-01.jpg" note="千金榆的果序：许多片果苞层层相叠。只看叶脉会以为它像榉树，看果实才知道它属于桦木科。" />
-      <ArticlePhoto file="zelkova-serrata/leaf-02.jpg" note="榉树的叶：侧脉平行、直达锯齿，乍看和千金榆相似，但它属于蔷薇目的榆科。" />
+      <ArticlePhoto file="carpinus-cordata/leaf-01.jpg" note="千金榆的果序：多片果苞层叠。叶脉似榉树，果实显示其属桦木科。" />
+      <ArticlePhoto file="zelkova-serrata/leaf-02.jpg" note="榉树的叶：侧脉平行、直达锯齿，与千金榆相似，属蔷薇目榆科。" />
 
-      <h2>反驳：DNA 不也是在比较“相似”吗</h2>
-      <p>有人会说：分子系统学也是在比较序列像不像，和比外观有什么本质区别？区别主要有三点：</p>
+      <h2>反驳：DNA 比较也是比较相似</h2>
+      <p>分子系统学同样比较序列的相似程度，与比较外观的区别有三点：</p>
       <ol>
-        <li><strong>数量</strong>：外观能比较的特征通常只有几十个，DNA 可以比较成千上万个位点，个别位点的偶然相似会被大量数据冲淡。</li>
-        <li><strong>可检验</strong>：分子研究用明确的演化模型计算，结果可以重复，也可以用不同的基因相互验证。</li>
-        <li><strong>区分新旧特征</strong>：系统发育分析的核心正是区分共同保留的古老特征和共有的新特征，而不是简单地统计“相同的有几项”。</li>
+        <li><strong>数量</strong>：可比较的形态性状通常只有几十个，DNA 可比较成千上万个位点，个别位点的偶然相似被大量数据稀释。</li>
+        <li><strong>可检验</strong>：分子研究基于明确的演化模型计算，结果可重复，并可用不同基因相互验证。</li>
+        <li><strong>区分祖征与衍征</strong>：系统发育分析的核心是区分共同保留的古老性状和共有的新性状，而非统计相同性状的数目。</li>
       </ol>
-      <p>当然，DNA 也会出错，例如演化速度特别快的类群可能被错误地拉到一起。所以现代分类并不是用 DNA 否定形态，而是让两者相互检验：形态提出假设，分子数据检验假设；分子结果出人意料时，研究者又会回头重新审视形态，看看过去忽略了哪些特征。</p>
+      <p>DNA 分析也会出错，例如演化速率特别快的类群可能被错误地聚在一起。现代分类让形态与分子数据相互检验：形态提出假设，分子数据检验；分子结果与预期不符时，再回头审视形态中被忽略的性状。</p>
 
-      <h2>结论：把相似当作线索，而不是证据</h2>
-      <p>回到题目的问题：<strong>不能单凭外观相似就判断谱系位置相近</strong>。相似可能来自趋同，近亲也可能毫不相像，同源的相似可能只是古老特征的保留，而人眼对“像”的判断本身就不稳定。</p>
-      <p>但这不等于外观没有用。实际认植物时，可以这样做：</p>
-      <ol>
-        <li>把“长得像”当作一个假设，而不是结论；</li>
-        <li>优先看花和果实的结构，再看叶序，最后才看叶形、颜色和株形；</li>
-        <li>寻找多个独立的特征是否同时一致，一项相似说明不了什么；</li>
-        <li>最后对照基于分子研究的分类体系，确认它真正的位置。</li>
-      </ol>
-      <p>本站的分类按 APG 体系整理。在<Link href="/lineage" className="link">谱系地图</Link>上，可以看到那些“长得像”的植物分在哪里，也可以找到那些“长得不像”的近亲。</p>
+      <h2>结论</h2>
+      <p><strong>不能单凭外观相似判断谱系位置相近。</strong>相似可能来自趋同，近亲可能差异很大，同源相似可能只是祖征保留，而外观判断本身不稳定。实际鉴定时，应将“相似”作为待检验的假设，寻找多个相互独立的性状是否同时一致，并以基于分子研究的分类体系核对。</p>
+      <p>本站分类按 APG 体系整理，相似而不近缘、近缘而不相似的植物在<Link href="/lineage" className="link">谱系地图</Link>中均可查到。</p>
 
       <p>
-        相关阅读：<Link href="/articles/misleading-plant-names" className="link">名字会骗人：冬青卫矛不是冬青，海桐不是桐，千金榆不是榆</Link>
+        相关阅读：<Link href="/articles/misleading-plant-names" className="link">中文名与亲缘不符的植物：冬青卫矛、海桐、千金榆与榉树</Link>
       </p>
     </>
   );

@@ -16,9 +16,9 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: "apg-classification-changes",
-    title: "槭树科去哪了？APG 分类体系下“搬了家”的 9 种常见植物",
+    title: "APG 分类体系下科、目归属改变的 9 种常见植物",
     description:
-      "老图鉴里的槭树科、紫金牛科、山茶目、荨麻目，在 APG 分类体系中都不见了。以鸡爪槭、朱砂根、山茶、榉树、海桐等实拍植物为例，讲清楚它们搬到了哪里、为什么搬。",
+      "槭树科、紫金牛科、山茶目、荨麻目在 APG IV 中不再使用。列出鸡爪槭、朱砂根、山茶、榉树、海桐等 9 种实拍植物在旧体系与 APG IV 中的科、目位置及调整依据。",
     published: "2026-12-01",
     updated: "2026-12-01",
     plants: [
@@ -35,9 +35,9 @@ export const articles: Article[] = [
   },
   {
     slug: "misleading-plant-names",
-    title: "名字会骗人：冬青卫矛不是冬青，海桐不是桐，千金榆不是榆",
+    title: "中文名与亲缘不符的植物：冬青卫矛、海桐、千金榆与榉树",
     description:
-      "中文植物名多按外形和用途起名，常与亲缘关系不符。以冬青卫矛、海桐、千金榆、榉树等实拍植物为例，对照它们真正所在的科和目，并介绍用学名判断亲缘的方法。",
+      "冬青卫矛、海桐、千金榆、榉树等植物的中文名与其所在的科、目对照，附名称与亲缘一致的例子，以及用学名属名判断亲缘的方法。",
     published: "2026-12-02",
     updated: "2026-12-02",
     plants: [
@@ -53,7 +53,7 @@ export const articles: Article[] = [
     slug: "lookalikes-convergent-evolution",
     title: "长得像不等于亲戚：柊树与枸骨、常春藤与爬山虎的趋同演化",
     description:
-      "带刺的叶、爬墙的藤、油亮的厚叶，在不同的科、目里反复出现。用柊树、日本常春藤、山茶、千金榆等实拍照片讲解趋同演化，以及靠叶序、花果分辨“撞衫”植物的方法。",
+      "刺叶、攀援藤本、常绿革质叶、平行侧脉在不同科、目中分别出现。以柊树、日本常春藤、山茶、千金榆等实拍植物为例说明趋同演化，并列出靠叶序和花果区分的要点。",
     published: "2026-12-02",
     updated: "2026-12-02",
     plants: [
@@ -70,7 +70,7 @@ export const articles: Article[] = [
     slug: "fagales-acorns",
     title: "橡子从哪来：麻栎、青冈栎与千金榆，看懂壳斗目",
     description:
-      "核桃、板栗、橡树和桦树同属壳斗目。从实拍的麻栎、青冈栎、千金榆出发，讲解壳斗与果苞、鳞片壳斗与环纹壳斗的区别，以及在野外认出壳斗目树木的方法。",
+      "壳斗目包括壳斗科、桦木科、胡桃科等。以麻栎、青冈栎、千金榆为例，说明壳斗与果苞、鳞片壳斗与环纹壳斗的区别及壳斗目的野外识别特征。",
     published: "2026-12-02",
     updated: "2026-12-02",
     plants: ["quercus-acutissima", "quercus-glauca", "carpinus-cordata"],
@@ -79,7 +79,7 @@ export const articles: Article[] = [
     slug: "ginkgo-living-fossil",
     title: "银杏为什么叫“活化石”：一个纲只剩一种的裸子植物",
     description:
-      "银杏是银杏纲唯一现存的物种。从化石记录、没有中脉的扇形叶、“白果”其实是种子，到 1896 年在东京发现的游动精子，讲清银杏在植物谱系中的特殊位置。",
+      "银杏是银杏纲唯一现存的物种。内容包括化石记录、无中脉的二叉脉扇形叶、“白果”为种子而非果实，以及 1896 年在东京发现的游动精子。",
     published: "2026-12-03",
     updated: "2026-12-03",
     plants: ["ginkgo-biloba"],
@@ -88,7 +88,7 @@ export const articles: Article[] = [
     slug: "autumn-leaf-colors",
     title: "秋叶为什么会变黄、变红？从银杏、鸡爪槭到连香树",
     description:
-      "黄色是被揭开的类胡萝卜素，红色是秋天新合成的花青素，褐色来自单宁。用东京实拍的银杏、花水木、榉树、连香树等，讲解秋叶变色的原理、叶色与谱系的关系和观赏时间。",
+      "黄色来自类胡萝卜素，红色来自秋季新合成的花青素，褐色来自单宁氧化。列出东京实拍的银杏、花水木、榉树、连香树等的秋色、变色时间及叶色与谱系的关系。",
     published: "2026-12-03",
     updated: "2026-12-03",
     plants: [
@@ -106,16 +106,16 @@ export const articles: Article[] = [
     slug: "bracts-and-flower-heads",
     title: "那不是一朵花：花水木的苞片、菊花的头状花序与绣球的装饰花",
     description:
-      "花水木的“花瓣”是苞片，一朵菊花由几百朵小花组成，绣球的大花不结种子。结合实拍照片讲解苞片、头状花序和装饰花，以及判断“是不是一朵花”的方法。",
+      "花水木的“花瓣”是总苞片，菊花是头状花序，绣球边缘的大花是不育的装饰花。附常见例子对照表和区分单朵花与花序的方法。",
     published: "2026-12-03",
     updated: "2026-12-03",
     plants: ["cornus-florida", "chrysanthemum-morifolium", "deutzia-gracilis", "rhododendron-simsii"],
   },
   {
     slug: "similarity-and-kinship",
-    title: "长得像，就是近亲吗？为什么不能单凭外观判断谱系",
+    title: "外观相似不能单独证明亲缘：形态与谱系的关系",
     description:
-      "外观相似只能提出假设，不能证明亲缘。从趋同演化、近亲分化、古老特征的保留和人眼判断的不稳定四个方面论证，并说明花果结构、共有衍征和 DNA 为什么更可靠。",
+      "外观相似只能作为亲缘假设。从趋同演化、近亲分化、祖征保留和外观判断的不稳定四方面论证，并说明共有衍征和 DNA 证据与形态比较的区别。",
     published: "2026-12-03",
     updated: "2026-12-03",
     plants: [
@@ -135,7 +135,7 @@ export const articles: Article[] = [
     slug: "coffee-and-cacao",
     title: "咖啡和巧克力分别来自什么植物？茜草科的咖啡与锦葵科的可可",
     description:
-      "咖啡豆是茜草科咖啡树红色核果里的种子，可可豆是锦葵科可可树干上大果实里的种子。介绍两种植物的花果、谱系位置和亲戚，以及咖啡因在咖啡、茶、可可中各自独立演化的故事。",
+      "咖啡豆是茜草科咖啡属核果中的种子，可可豆是锦葵科可可老茎所结荚果中的种子。对照两者的形态、原产地、谱系位置和同科植物，以及咖啡因在咖啡与茶、可可中的独立起源。",
     published: "2026-12-07",
     updated: "2026-12-07",
     plants: ["camellia-japonica", "acer-palmatum", "osmanthus-heterophyllus", "chrysanthemum-morifolium"],

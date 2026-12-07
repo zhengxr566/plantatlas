@@ -12,30 +12,30 @@ const EVERGREENS = [
 export default function LookalikesConvergentEvolution() {
   return (
     <>
-      <p className="article-lead">认植物时，我们很自然地以为“长得像的就是近亲”。但在谱系上，这条规律经常失灵：叶子都带刺的两种树可能分属两个目，都能爬墙的两种藤可能来自两个毫不相干的科。生物学上把这种现象叫作“趋同演化”。这篇文章用本站的实拍植物，看看哪些相似是“撞衫”，以及怎样分辨。</p>
+      <p className="article-lead">刺叶、攀援、常绿革质叶、平行侧脉等性状在多个不相关的科、目中分别出现。以下列出本站实拍植物中的四组例子及区分方法。</p>
 
-      <h2>什么是趋同演化</h2>
-      <p>趋同演化指的是：亲缘关系很远的生物，因为生活在相似的环境、面对相似的问题，各自演化出了相似的外形或结构。最常举的动物例子是鸟的翅膀和蝙蝠的翅膀——都能飞，但一个由前肢和羽毛构成，一个由手指之间的皮膜构成，来源完全不同。</p>
-      <p>植物也一样。防止被啃食、在阴暗的林下往上爬、熬过寒冷或干燥的季节，这些问题在各个类群里都会遇到，解决办法也常常相似。结果就是：<strong>外形相似，可以是亲缘相近的结果，也可以只是“解决同一个问题”的结果</strong>。</p>
+      <h2>趋同演化</h2>
+      <p>趋同演化指亲缘关系较远的生物在相似的环境压力下分别演化出相似的形态或结构。动物中的常见例子是鸟翼和蝙蝠翼：前者由前肢和羽毛构成，后者由指间皮膜构成，来源不同。</p>
+      <p>植物面临的防啃食、林下攀援、越冬或耐旱等问题在各类群中普遍存在，解决方式常相似。因此<strong>形态相似可能源于近缘，也可能源于对同一问题的适应</strong>。</p>
 
-      <h2>例一：带刺的叶——柊树和枸骨</h2>
-      <p><PlantLink slug="osmanthus-heterophyllus" />的叶缘有几对尖锐的刺齿，中国常见的枸骨（“鸟不宿”）叶子也带硬刺，两者在庭院里经常被弄混。但柊树是木犀科（<Link href="/order/lamiales" className="link">唇形目</Link>），和桂花同属；枸骨是冬青科（冬青目）。两者的共同点只有“叶子带刺”这一项。</p>
-      <p>叶子带刺，主要的好处是让食草动物下不了口。一个有力的旁证是：柊树长大以后，上部枝条的叶子会变成全缘、没有刺的圆叶——高处的叶子够不着动物的嘴，也就不需要刺了。欧洲的枸骨叶冬青也有类似现象，下部枝条带刺、上部枝条的叶子刺少。两个不同科的植物，用了几乎一样的“策略”。</p>
-      <ArticlePhoto file="osmanthus-heterophyllus/leaf-01.jpg" note="柊树的叶：对生，叶缘有大而尖的刺齿。枸骨的刺叶外形相似，但叶是互生的。" />
-      <p><strong>怎么分辨</strong>：看叶子在枝上的排列。柊树的叶两两<strong>对生</strong>，枸骨的叶<strong>互生</strong>。再看果实：柊树结暗紫黑色的核果，枸骨冬天结红果。</p>
+      <h2>例一：刺叶——柊树和枸骨</h2>
+      <p><PlantLink slug="osmanthus-heterophyllus" />叶缘有几对尖锐刺齿，枸骨（“鸟不宿”）的叶也有硬刺，庭院中常被混淆。柊树属木犀科（<Link href="/order/lamiales" className="link">唇形目</Link>），与桂花同属；枸骨属冬青科（冬青目）。</p>
+      <p>刺叶的主要作用是防止食草动物取食。旁证是：柊树成年后上部枝条的叶变为全缘无刺；欧洲的枸骨叶冬青也是下部枝叶带刺、上部枝叶刺少。两个不同科的植物表现出相同的模式。</p>
+      <ArticlePhoto file="osmanthus-heterophyllus/leaf-01.jpg" note="柊树的叶：对生，叶缘具大而尖的刺齿。枸骨刺叶外形相似，但为互生。" />
+      <p><strong>区分</strong>：柊树叶<strong>对生</strong>，枸骨叶<strong>互生</strong>。柊树结暗紫黑色核果，枸骨冬季结红果。</p>
 
-      <h2>例二：爬墙的藤——日本常春藤和爬山虎</h2>
-      <p>在东京，大树的树干上、老建筑的墙面上，常能看到两种爬满墙的藤本：常绿的<PlantLink slug="hedera-rhombea" />（日文叫“冬蔦”）和秋天变红落叶的爬山虎（地锦，日文叫“夏蔦”）。日文里两者都叫“蔦”，看起来像同一类植物的两个品种。</p>
-      <p>实际上，日本常春藤是五加科，属于<Link href="/order/apiales" className="link">伞形目</Link>；爬山虎是葡萄科，属于葡萄目。它们爬墙的“工具”也完全不同：</p>
+      <h2>例二：攀援藤本——日本常春藤和爬山虎</h2>
+      <p>东京的树干和老建筑墙面上常见两种攀援藤本：常绿的<PlantLink slug="hedera-rhombea" />（日文“冬蔦”）和秋季变红落叶的爬山虎（地锦，日文“夏蔦”）。日文中两者都称“蔦”。</p>
+      <p>日本常春藤属五加科（<Link href="/order/apiales" className="link">伞形目</Link>），爬山虎属葡萄科（葡萄目）。攀援器官不同：</p>
       <ul>
-        <li><strong>日本常春藤</strong>：茎的节上长出短而密的<strong>气生根</strong>，像无数小钩子一样贴在墙上。</li>
-        <li><strong>爬山虎</strong>：靠<strong>卷须</strong>攀爬，卷须末端膨大成<strong>吸盘</strong>，牢牢粘在墙面上。卷须是葡萄科的共同特征，葡萄也有。</li>
+        <li><strong>日本常春藤</strong>：茎节上生短而密的<strong>气生根</strong>，附着于墙面。</li>
+        <li><strong>爬山虎</strong>：以<strong>卷须</strong>攀援，卷须末端膨大成<strong>吸盘</strong>。卷须是葡萄科的共同特征，葡萄亦有。</li>
       </ul>
-      <p>同样是在阴暗的林下靠别的物体往上爬，两种植物用不同的器官，演化出了相同的本领。这种功能相同、来源不同的结构，叫作“同功器官”。</p>
-      <ArticlePhoto file="hedera-rhombea/leaf-01.jpg" note="日本常春藤的叶：厚革质、常绿，有光泽。它用茎上的气生根攀爬，而爬山虎用卷须末端的吸盘。" />
+      <p>功能相同而来源不同的结构称“同功器官”。</p>
+      <ArticlePhoto file="hedera-rhombea/leaf-01.jpg" note="日本常春藤的叶：厚革质、常绿、有光泽。以茎上气生根攀援，爬山虎则以卷须末端的吸盘攀援。" />
 
-      <h2>例三：油亮的厚叶——五个目的“常绿革质叶”</h2>
-      <p>在东京的公园和绿篱里，有一大类叶子厚而硬、表面油亮、冬天也不落的树。只看叶子，它们给人的印象非常相似。但本站拍到的这五种，来自五个不同的目：</p>
+      <h2>例三：常绿革质叶——五个目</h2>
+      <p>东京公园和绿篱中有一类叶厚而硬、表面油亮、冬季不落的树，仅凭叶片印象相似。本站拍到的以下五种分属五个目：</p>
       <div className="article-table-wrap">
         <table className="article-table">
           <thead>
@@ -58,35 +58,54 @@ export default function LookalikesConvergentEvolution() {
           </tbody>
         </table>
       </div>
-      <p>这种叶子是东亚温暖湿润地区常绿阔叶林（日本称“照叶树林”）的典型特征。厚厚的角质层让叶片表面发亮，能减少水分散失，也让叶子能熬过冬天、用上好几年。在相同的气候下，许多不同类群的树都演化出了这种叶子。</p>
-      <ArticlePhoto file="camellia-japonica/leaf-01.jpg" note="山茶的叶：厚革质，表面油亮。冬青卫矛、海桐、青冈栎、柊树的叶也有类似质感，但它们分属五个不同的目。" />
-      <p><strong>怎么分辨</strong>：同样先看叶序。上表中，冬青卫矛和柊树是对生，其余三种是互生。互生的三种里，海桐的叶聚在枝顶、全缘反卷；青冈栎只有叶片上半部有粗锯齿、叶背灰白；山茶的叶缘有细锯齿。</p>
+      <p>此类叶是东亚温暖湿润地区常绿阔叶林（日本称“照叶树林”）的典型特征。厚角质层使叶面发亮、减少失水，叶片可越冬并使用数年。同一气候下多个类群都演化出这种叶。</p>
+      <ArticlePhoto file="camellia-japonica/leaf-01.jpg" note="山茶的叶：厚革质，表面油亮。冬青卫矛、海桐、青冈栎、柊树的叶质感相近，分属五个目。" />
+      <p><strong>区分</strong>：冬青卫矛和柊树对生，其余三种互生。互生者中，海桐叶聚生枝顶、全缘反卷；青冈栎仅叶片上半部有粗锯齿、叶背灰白；山茶叶缘具细锯齿。</p>
 
-      <h2>例四：整齐的平行侧脉——千金榆和榉树</h2>
-      <p><PlantLink slug="carpinus-cordata" />和<PlantLink slug="zelkova-serrata" />的叶子都有一排笔直平行的侧脉，每条侧脉一直伸到叶缘的锯齿里。这种叶脉在壳斗目（千金榆、麻栎、板栗）里很常见，但榉树是榆科，属于蔷薇目。</p>
-      <p>两者的区别在细节上：千金榆的叶基是明显的心形，锯齿是刺毛状的重锯齿，侧脉多达 15～20 对；榉树的叶基略歪，锯齿是整齐的弧形单锯齿，侧脉通常只有 8～14 对。</p>
-      <ArticlePhoto file="zelkova-serrata/leaf-02.jpg" note="榉树的叶：侧脉平行、直达锯齿，和千金榆相似，但锯齿是整齐的弧形单锯齿。" />
+      <h2>例四：平行侧脉——千金榆和榉树</h2>
+      <p><PlantLink slug="carpinus-cordata" />和<PlantLink slug="zelkova-serrata" />的叶都有一排笔直平行、直达锯齿的侧脉。此类叶脉在壳斗目（千金榆、麻栎、板栗）中常见，而榉树属榆科、蔷薇目。</p>
+      <div className="article-table-wrap">
+        <table className="article-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>千金榆</th>
+              <th>榉树</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>叶基</td>
+              <td>明显心形</td>
+              <td>略歪斜</td>
+            </tr>
+            <tr>
+              <td>锯齿</td>
+              <td>刺毛状重锯齿</td>
+              <td>整齐的弧形单锯齿</td>
+            </tr>
+            <tr>
+              <td>侧脉</td>
+              <td>15～20 对</td>
+              <td>通常 8～14 对</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ArticlePhoto file="zelkova-serrata/leaf-02.jpg" note="榉树的叶：侧脉平行、直达锯齿，与千金榆相似，但为整齐的弧形单锯齿。" />
 
-      <h2>反过来：长得不像，却是近亲</h2>
-      <p>趋同演化让远亲变得相似；而在另一个方向上，近亲也可能因为适应不同的生活方式而变得面目全非：</p>
-      <ul>
-        <li><PlantLink slug="pittosporum-tobira" />（修剪成球的灌木）和<PlantLink slug="hedera-rhombea" />（爬墙的藤本）同属伞形目。</li>
-        <li><PlantLink slug="zelkova-serrata" />（花小而不显眼的大乔木）和<PlantLink slug="prunus-jamasakura" />（满树繁花）同属蔷薇目。</li>
-        <li><PlantLink slug="camellia-japonica" />、<PlantLink slug="rhododendron-simsii" />和<PlantLink slug="ardisia-crenata" />同属杜鹃花目。</li>
-      </ul>
-      <p>这些例子在<Link href="/articles/apg-classification-changes" className="link">另一篇文章</Link>里有更详细的介绍。</p>
+      <p>相反方向的情况，即近缘植物形态差异很大（如海桐与常春藤同属伞形目、榉树与山樱同属蔷薇目），见<Link href="/articles/apg-classification-changes" className="link">另一篇文章</Link>。</p>
 
-      <h2>哪些特征更“诚实”</h2>
-      <p>既然外形会骗人，认植物时该相信什么？经验上，可以按下面的顺序判断：</p>
+      <h2>特征的可靠程度</h2>
       <ol>
-        <li><strong>花和果实的结构</strong>最能反映亲缘关系：花瓣数目、雄蕊的排列、子房的位置、果实的类型。传统分类主要也是依据这些。</li>
-        <li><strong>叶序</strong>（对生还是互生）比较稳定，在同一个属、甚至同一个科里往往一致。本文的几个例子，都能靠叶序先排除一半。</li>
-        <li><strong>叶形、叶质、刺、颜色</strong>最容易受环境影响，也最容易“撞衫”，只适合在缩小范围之后用来区分近似种。</li>
+        <li><strong>花和果实的结构</strong>最能反映亲缘：花瓣数、雄蕊排列、子房位置、果实类型。传统分类主要依据这些特征。</li>
+        <li><strong>叶序</strong>（对生或互生）较稳定，在同属乃至同科内常一致。本文四组例子中有两组可先凭叶序区分。</li>
+        <li><strong>叶形、叶质、刺、颜色</strong>最易受环境影响、最易趋同，仅适合在缩小范围后区分近似种。</li>
       </ol>
-      <p>当然，真正判断亲缘关系，最终依靠的是 DNA。现代分类体系（APG）就是这样建立起来的。本站的分类都按这个体系整理，可以在<Link href="/lineage" className="link">谱系地图</Link>中看到每种植物真正的位置。</p>
+      <p>亲缘关系的最终判定依靠 DNA，APG 体系即据此建立。本站分类按该体系整理，各植物的位置见<Link href="/lineage" className="link">谱系地图</Link>。</p>
 
       <p>
-        相关阅读：<Link href="/articles/misleading-plant-names" className="link">名字会骗人：冬青卫矛不是冬青，海桐也不是桐</Link>
+        相关阅读：<Link href="/articles/misleading-plant-names" className="link">中文名与亲缘不符的植物：冬青卫矛、海桐、千金榆与榉树</Link>
       </p>
     </>
   );

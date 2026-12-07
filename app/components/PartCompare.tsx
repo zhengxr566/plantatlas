@@ -21,35 +21,26 @@ export function describePartDifference(
   const part = getPart(partSlug);
   if (!part) return { shared: [], onlyA: [], onlyB: [], text: "" };
 
-  const lookFor = `观察${part.nameCn}时，建议重点比较${part.lookFor}。`;
+  const lookFor = `比较要点：${part.lookFor}。`;
 
   // 只有一方或双方都没有照片：不做标签对比，避免误导
   if (photosA.length === 0 || photosB.length === 0) {
     const has = photosA.length > 0 ? plantA : photosB.length > 0 ? plantB : null;
     const missing = has === plantA ? plantB : plantA;
     const text = has
-      ? `目前只有${has.nameCn}的${part.noun}实拍图，${missing.nameCn}的${part.noun}照片还在整理中。${lookFor}`
-      : `${plantA.nameCn}和${plantB.nameCn}的${part.noun}实拍图还在整理中。${lookFor}`;
+      ? `暂无${missing.nameCn}的${part.noun}实拍图。${lookFor}`
+      : `暂无两者的${part.noun}实拍图。${lookFor}`;
     return { shared: [], onlyA: [], onlyB: [], text };
   }
 
+  // 共同和独有的特征标签在下方列表中列出，这里只写比较要点
   const tagsA = getPartTags(photosA, partSlug);
   const tagsB = getPartTags(photosB, partSlug);
   const shared = tagsA.filter((t) => tagsB.includes(t));
   const onlyA = tagsA.filter((t) => !tagsB.includes(t));
   const onlyB = tagsB.filter((t) => !tagsA.includes(t));
 
-  const sentences = [
-    shared.length > 0
-      ? `从实拍照片看，${plantA.nameCn}和${plantB.nameCn}的${part.noun}都具有${joinCn(shared)}的特征，这是两者容易被混淆的原因。`
-      : `从实拍照片看，${plantA.nameCn}和${plantB.nameCn}的${part.noun}没有明显的共同标签，单看${part.nameCn}通常就能区分。`,
-    onlyA.length > 0 || onlyB.length > 0
-      ? `区别在于：${plantA.nameCn}的${part.noun}表现为${joinCn(onlyA, "无额外特征")}，而${plantB.nameCn}的${part.noun}表现为${joinCn(onlyB, "无额外特征")}。`
-      : "",
-    lookFor,
-  ];
-
-  return { shared, onlyA, onlyB, text: sentences.filter(Boolean).join("") };
+  return { shared, onlyA, onlyB, text: lookFor };
 }
 
 // 某一部位的左右对比：每侧第一张大图，其余为小图；没有照片的一侧显示占位卡片
@@ -172,7 +163,7 @@ export default function PartCompare({
       {bothHavePhotos && (
         <ul className="tag-diff">
           <li>
-            <strong>共同特征：</strong>
+            <strong>共同：</strong>
             {joinCn(shared)}
           </li>
           <li>

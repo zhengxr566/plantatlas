@@ -156,7 +156,7 @@ export default async function TwPlantPage({ params }: Props) {
         </p>
       ))}
 
-      <h2>如何辨識{tw.name}</h2>
+      <h2>形態特徵</h2>
       <dl className="plant-keys">
         {tw.points.map((row) => (
           <div key={row.label} className="plant-key">
@@ -168,7 +168,7 @@ export default async function TwPlantPage({ params }: Props) {
 
       {photos.length > 0 && (
         <>
-          <h2 id="photos">{tw.name}的照片</h2>
+          <h2 id="photos">照片</h2>
           <p className="muted ja-note">所有照片皆為本站實地拍攝，點擊可看大圖。</p>
           <div className="photo-gallery ja-gallery">
             {(gallery.length > 0 ? gallery : photos).map((photo) => (
@@ -200,7 +200,7 @@ export default async function TwPlantPage({ params }: Props) {
 
       {externalPhotosFor(slug, photos).length > 0 && (
         <>
-          <h2 id="external-photos">{tw.name}的其他部位（外部圖片）</h2>
+          <h2 id="external-photos">其他部位（外部圖片）</h2>
           <p className="muted ja-note">本站尚未拍到的部位，暫用 Wikimedia Commons 上的授權圖片，作者和授權條款見圖片下方。拍到後會換成本站實拍。</p>
           <div className="photo-gallery ja-gallery">
             {externalPhotosFor(slug, photos).map((photo) => (
@@ -212,7 +212,7 @@ export default async function TwPlantPage({ params }: Props) {
 
       {tw.similar.length > 0 && (
         <>
-          <h2>{tw.name}和相似植物的區別</h2>
+          <h2>相似種</h2>
           <dl className="plant-keys">
             {tw.similar.map((s) => (
               <div key={s.name} className="plant-key">
@@ -232,7 +232,7 @@ export default async function TwPlantPage({ params }: Props) {
         </>
       )}
 
-      <h2>四季看點</h2>
+      <h2>物候</h2>
       <dl className="plant-keys">
         {tw.seasons.map((s) => (
           <div key={s.label} className="plant-key">
@@ -242,12 +242,12 @@ export default async function TwPlantPage({ params }: Props) {
         ))}
       </dl>
 
-      <h2>在哪裡看得到</h2>
+      <h2>分布與生育地</h2>
       <p>{tw.where}</p>
 
       {tw.notes.length > 0 && (
         <>
-          <h2>小知識</h2>
+          <h2>備註</h2>
           <ul className="plant-tips">
             {tw.notes.map((note) => (
               <li key={note}>{note}</li>
@@ -259,12 +259,12 @@ export default async function TwPlantPage({ params }: Props) {
       <h2>分類</h2>
       <p>
         {tw.name}（<i>{tw.latin}</i>）是{tw.family}
-        {tw.genus}的{tw.habit || "植物"}。分類依據現代分子親緣分類（被子植物採用 APG IV）。
+        {tw.genus}的{tw.habit || "植物"}。被子植物採用 APG IV 分類系統。
       </p>
 
       {others.length > 0 && (
         <>
-          <h2>其他植物的辨識方法</h2>
+          <h2>其他植物</h2>
           <ul className="plant-link-chips">
             {others.map((p) => (
               <li key={p.slug}>

@@ -330,7 +330,7 @@ export default async function PlantPage({
       {/* 识别要点：有手写内容时用手写的，否则用 plants.csv 中的字段 */}
       {(zh ? zh.points.length > 0 : keyRows.length > 0) && (
         <>
-          <h2>如何识别{plant.nameCn}</h2>
+          <h2>形态特征</h2>
           <dl className="plant-keys">
             {(zh ? zh.points.map((p) => ({ label: p.label, value: p.text })) : keyRows).map((row) => (
               <div key={row.label} className="plant-key">
@@ -344,7 +344,7 @@ export default async function PlantPage({
 
       {shownParts.length > 0 && (
         <>
-          <h2 id="plant-photos">{plant.nameCn}各部位图片</h2>
+          <h2 id="plant-photos">图片</h2>
           <div className="photo-gallery plant-part-gallery">
             {shownParts.map((part) => {
               const partPhotos = photos.filter((p) => p.part === part.slug);
@@ -378,7 +378,7 @@ export default async function PlantPage({
             })}
           </div>
           {externals.length > 0 && (
-            <p className="muted">标注“外部图片”的是本站尚未拍到的部位，暂用 Wikimedia Commons 上的授权图片，作者和许可协议见图片下方。拍到后会换成本站实拍。</p>
+            <p className="muted">“外部图片”来自 Wikimedia Commons，作者和许可见各图下方。</p>
           )}
           <AdSlot />
         </>
@@ -386,7 +386,7 @@ export default async function PlantPage({
 
       {zh && zh.similar.length > 0 && (
         <>
-          <h2>{plant.nameCn}和相似植物的区别</h2>
+          <h2>相似种</h2>
           <dl className="plant-keys">
             {zh.similar.map((s) => (
               <div key={s.name} className="plant-key">
@@ -408,7 +408,7 @@ export default async function PlantPage({
 
       {comparePairs.length > 0 && (
         <>
-          <h2>{zh ? `${plant.nameCn}的对比页` : `${plant.nameCn}和哪些植物容易混淆`}</h2>
+          <h2>对比</h2>
           <ul className="plant-link-chips">
             {comparePairs.map((pair) => {
               const other = pair.plantA.slug === plant.slug ? pair.plantB : pair.plantA;
@@ -427,7 +427,7 @@ export default async function PlantPage({
 
       {sameGenusPlants.length > 0 && (
         <>
-          <h2>同属的其他植物</h2>
+          <h2>同属植物</h2>
           <ul className="plant-link-chips">
             {sameGenusPlants.slice(0, 12).map((p) => (
               <li key={p.slug}>
@@ -443,7 +443,7 @@ export default async function PlantPage({
 
       {otherFamilyPlants.length > 0 && (
         <>
-          <h2>{plant.family}的其他植物</h2>
+          <h2>同科植物</h2>
           <ul className="plant-link-chips">
             {otherFamilyPlants.slice(0, 12).map((p) => (
               <li key={p.slug}>
@@ -457,12 +457,12 @@ export default async function PlantPage({
         </>
       )}
 
-      <h2>{plant.nameCn}是什么植物</h2>
+      <h2>分类</h2>
       <TaxonPath steps={[...taxonomyCrumbs(plant, "genus").slice(1), { name: plant.nameCn }]} />
       <p>
-        分类依据现代分子系统学（被子植物采用 APG IV）。和其他植物的亲缘关系可以在
+        分类系统：被子植物采用 APG IV。见
         <Link href="/lineage" className="link">谱系地图</Link>
-        中查看。
+        。
       </p>
       {articlesForPlant(plant.slug).length > 0 && (
         <ul className="plant-tips">
@@ -479,7 +479,7 @@ export default async function PlantPage({
 
       {zh && (
         <>
-          <h2>四季看点</h2>
+          <h2>物候</h2>
           <dl className="plant-keys">
             {zh.seasons.map((row) => (
               <div key={row.label} className="plant-key">
@@ -488,11 +488,11 @@ export default async function PlantPage({
               </div>
             ))}
           </dl>
-          <h2>在哪里能看到</h2>
+          <h2>分布与生境</h2>
           <p>{zh.where}</p>
           {zh.notes.length > 0 && (
             <>
-              <h2>小知识</h2>
+              <h2>备注</h2>
               <ul className="plant-tips">
                 {zh.notes.map((note) => (
                   <li key={note}>{note}</li>

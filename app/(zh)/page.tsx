@@ -17,7 +17,7 @@ import { loadShowcasePlants } from "@/lib/showcase";
 export const metadata: Metadata = {
   title: "植物谱系图谱｜实拍照片识别身边的植物",
   description:
-    "Plant Atlas World 用在公园和街头实地拍摄的照片，逐种讲解身边常见植物的识别要点、相似植物的区别和四季看点，并按现代分类（APG IV）展示植物之间的亲缘关系。",
+    "Plant Atlas World 收录城市中常见的植物，按种整理实拍照片、形态特征、相似种、物候和分布，并按 APG IV 分类系统展示亲缘关系。",
   alternates: {
     canonical: "https://plantatlasworld.com",
     languages: HOME_ALTERNATES,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "植物谱系图谱｜实拍照片识别身边的植物",
     description:
-      "用实拍照片逐种讲解身边常见植物的识别要点和相似植物的区别，并按现代分类（APG IV）展示亲缘关系。",
+      "按种整理城市常见植物的实拍照片、形态特征、相似种和物候，并按 APG IV 展示亲缘关系。",
     url: "https://plantatlasworld.com",
     siteName: "Plant Atlas World",
     type: "website",
@@ -50,9 +50,8 @@ export default function Home() {
         <div className="home-hero-text">
           <h1>植物谱系图谱</h1>
           <p>
-            公园、街道和庭院里常见的植物，该看叶子、花、果实还是树皮才能认出来？和长得很像的植物差在哪里？
-            本站用在东京实地拍摄的照片，逐种写下识别要点、相似植物的区别和四季看点，
-            并按现代植物分类（被子植物采用 APG IV）把它们放进同一张谱系图里。
+            收录公园、街道和庭院中常见的植物。每种植物列出在东京拍摄的各部位照片、形态特征、相似种、物候和分布，
+            分类按 APG IV（被子植物），全部植物排列在同一张谱系图中。
           </p>
           <div className="home-hero-actions">
             <a href="#plants" className="home-hero-button home-hero-button-primary">
@@ -66,7 +65,7 @@ export default function Home() {
             </Link>
           </div>
           <p className="home-hero-stats">
-            <strong>{plants.length}</strong> 种植物 · <strong>{photos.length}</strong> 张实拍图，持续增加中
+            <strong>{plants.length}</strong> 种植物 · <strong>{photos.length}</strong> 张实拍图
           </p>
         </div>
 
@@ -93,8 +92,7 @@ export default function Home() {
 
       <h2 id="plants">植物图鉴</h2>
       <p>
-        每种植物都有实拍照片和逐条写成的识别要点。点进去可以看到它和相似植物的区别、
-        一年四季的变化，以及在哪里能看到它。
+        每种植物页包括实拍照片、形态特征、相似种、物候和分布。
       </p>
       <div className="photo-card-grid">
         {plants.map((plant) => {
@@ -115,7 +113,7 @@ export default function Home() {
       {recentPhotos.length > 0 && (
         <>
           <h2>最新实拍</h2>
-          <p>照片按叶片、花、果实、树皮、树形等部位整理，点击可以查看同一部位的全部照片。</p>
+          <p>照片按叶片、花、果实、树皮、树形等部位分类。</p>
           <div className="photo-card-grid">
             {recentPhotos.map(({ photo, plant }) => (
               <PhotoCard
@@ -135,7 +133,7 @@ export default function Home() {
       {comparePairs.length > 0 && (
         <>
           <h2>相似植物对比</h2>
-          <p>把容易混淆的两种植物的同一部位照片并排放在一起，逐项对比叶片、花、果实和树皮。</p>
+          <p>外形相近的两种植物，同一部位的照片并排比较。</p>
           <ul>
             {comparePairs.map((item) => (
               <li key={item.slug}>
@@ -161,8 +159,7 @@ export default function Home() {
 
       <h2>关于本站</h2>
       <p>
-        所有照片都由站长在东京的公园和街头实地拍摄，植物介绍逐种撰写，没有使用来源不明的网络图片。
-        新的植物会在拍到照片、整理好内容后再加入。详见
+        实拍照片均由站长在东京拍摄；本站尚未拍到的部位使用 Wikimedia Commons 的授权图片，并注明作者和许可。详见
         <Link href="/about" className="link">
           关于本站
         </Link>

@@ -12,11 +12,11 @@ import { photoByPlant, themePhotos } from "@/lib/photoPicks";
 import PhotoCard from "@/app/components/PhotoCard";
 
 function buildTitle(page: any) {
-  return `${page.title}｜常见植物识别方法`;
+  return `${page.title}｜Plant Atlas World`;
 }
 
 function buildDescription(page: any) {
-  return `${page.description}。通过叶片、花果、树皮、季节变化和生长环境识别常见植物。`;
+  return `${page.description}。`;
 }
 
 export async function generateMetadata({
@@ -111,15 +111,6 @@ export default async function IdentifyPage({
 
       {page.intro && <p>{page.intro}</p>}
 
-      <h2>直接答案</h2>
-      <p>
-        {page.title.replace("有哪些", "")}
-        常见植物包括：
-        {matchedPlants.length > 0
-          ? matchedPlants.slice(0, 8).map((p) => p.nameCn).join("、")
-          : "当前暂无匹配植物"}。
-      </p>
-
       {gallery.length > 0 && (
         <>
           <h2>实拍示例</h2>
@@ -146,7 +137,7 @@ export default async function IdentifyPage({
 
       {page.quickIdentify && page.quickIdentify.length > 0 && (
         <>
-          <h2>如何快速识别</h2>
+          <h2>识别步骤</h2>
           <ol>
             {page.quickIdentify.map((item: string) => (
               <li key={item}>{item}</li>
@@ -155,16 +146,9 @@ export default async function IdentifyPage({
         </>
       )}
 
-      <h2>常见识别特征</h2>
-      <p>
-        识别这类植物时，可以重点观察叶片形状、叶片排列、花和果实、
-        树皮纹理、季节变化以及生长环境。单一特征有时会误导判断，
-        更可靠的方法是把多个特征组合起来观察。
-      </p>
-
       {page.seoText && <p>{page.seoText}</p>}
 
-      <h2>匹配植物</h2>
+      <h2>本站收录的植物</h2>
 
       {matchedPlants.length > 0 ? (
         <div className="photo-card-grid">
@@ -181,22 +165,18 @@ export default async function IdentifyPage({
         </div>
       ) : (
         <p className="meta">
-          当前没有匹配植物。后续可以通过补充 tags 扩展本识别页面。
+          本站暂无收录。
         </p>
       )}
 
       {page.confuseWith && page.confuseWith.length > 0 && (
         <>
           <h2>容易混淆的植物</h2>
-          <p>
-            这类植物常容易与
-            {page.confuseWith.join("、")}
-            等植物混淆。实际判断时，应优先比较叶片、花果、树皮和生长环境。
-          </p>
+          <p>{page.confuseWith.join("、")}</p>
         </>
       )}
 
-      <h2>相关识别页面</h2>
+      <h2>其他识别页</h2>
 
       {relatedIdentifyPages.length > 0 ? (
         <ul>
