@@ -7,6 +7,7 @@ import GinkgoLivingFossil from "./ginkgo-living-fossil";
 import LookalikesConvergentEvolution from "./lookalikes-convergent-evolution";
 import MisleadingPlantNames from "./misleading-plant-names";
 import SimilarityAndKinship from "./similarity-and-kinship";
+import CoffeeAndCacao from "./coffee-and-cacao";
 
 // slug → 正文组件
 export const articleBodies: Record<string, ComponentType> = {
@@ -18,4 +19,5 @@ export const articleBodies: Record<string, ComponentType> = {
   "autumn-leaf-colors": AutumnLeafColors,
   "bracts-and-flower-heads": BractsAndFlowerHeads,
   "similarity-and-kinship": SimilarityAndKinship,
+  "coffee-and-cacao": CoffeeAndCacao,
 };

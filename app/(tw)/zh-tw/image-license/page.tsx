@@ -46,6 +46,9 @@ export default function TwImageLicense() {
       <p>
         除另有註明外，照片著作權屬於 {DEFAULT_PHOTO_AUTHOR}，保留一切權利。每張圖片檔案中都寫入了作者、著作權聲明和本頁網址（EXIF / IPTC 資訊）。
       </p>
+      <p>
+        少數本站尚未拍到的植物，使用了 Wikimedia Commons 等網站以 CC0、CC BY、CC BY-SA 等授權公開的圖片。這些圖片的著作權屬於原作者，圖片下方註明了作者、授權條款和來源，使用時請遵守原授權條款，不適用本頁的規定。
+      </p>
 
       <h2>不必申請即可使用的情況</h2>
       <p>下列非商業用途可以直接使用：</p>

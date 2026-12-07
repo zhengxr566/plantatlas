@@ -43,10 +43,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const related = article.plants
     .map((s) => showcase.find((p) => p.slug === s))
     .filter((p) => p !== undefined);
-  const images = loadPhotos()
-    .filter((p) => article.plants.includes(p.plant))
-    .slice(0, 6)
-    .map((p) => absoluteUrl(p.src));
+  const images = article.image
+    ? [absoluteUrl(article.image)]
+    : loadPhotos()
+        .filter((p) => article.plants.includes(p.plant))
+        .slice(0, 6)
+        .map((p) => absoluteUrl(p.src));
 
   const jsonLd = {
     "@context": "https://schema.org",

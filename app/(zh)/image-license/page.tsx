@@ -52,6 +52,9 @@ export default function ImageLicensePage() {
         除特别注明外，本站照片的版权归 {DEFAULT_PHOTO_AUTHOR} 所有，保留所有权利。
         每张图片文件中都写有作者、版权声明和本页地址（EXIF / IPTC 信息），转存后仍可查到来源。
       </p>
+      <p>
+        少数本站尚未拍到的植物，使用了 Wikimedia Commons 等网站以 CC0、CC BY、CC BY-SA 等许可公开的图片。这些图片的版权属于原作者，图片下方注明了作者、许可协议和来源，使用时请遵守原许可协议，不适用本页的规定。
+      </p>
 
       <h2>可以免费使用的情况</h2>
       <p>以下非商业用途可以直接使用网站上的图片，无需另行申请：</p>

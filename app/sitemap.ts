@@ -10,6 +10,7 @@ import {
 } from "@/lib/loadPhotos";
 import { isTaxonomyIndexable } from "@/lib/taxonomy";
 import { isAboutReady } from "@/data/about";
+import { externalPhotosFor } from "@/lib/externalPhotos";
 import { articles } from "@/data/articles";
 import { HOME_ALTERNATES, jaPlantPath, jaPlants } from "@/lib/ja";
 import { pageLanguages, plantLanguages } from "@/lib/i18n";
@@ -123,9 +124,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // data/about.ts 填写完成后才提交“关于本站”
     ...(isAboutReady() ? [{ url: `${baseUrl}/about`, priority: 0.4 }] : []),
 
-    // 日语版：只有写了日语内容、且有实拍图的植物（无图页为 noindex）
+    // 日语版：只有写了日语内容、且有图片（实拍图或注明出处的外部图片）的植物（无图页为 noindex）
     { url: `${baseUrl}/ja`, priority: 0.95, alternates: { languages: HOME_ALTERNATES } },
-    ...jaPlants.filter((ja) => photosByPlant.has(ja.slug)).map((ja) => ({
+    ...jaPlants.filter((ja) => photosByPlant.has(ja.slug) || externalPhotosFor(ja.slug).length > 0).map((ja) => ({
       url: `${baseUrl}${jaPlantPath(ja.slug)}`,
       priority: 0.85,
       images: photoUrls(ja.slug),

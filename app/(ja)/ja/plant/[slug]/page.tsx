@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/app/components/AdSlot";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
 import JsonLd from "@/app/components/JsonLd";
 import TaxonPath from "@/app/components/TaxonPath";
 import { loadPlants } from "@/lib/loadPlants";
@@ -11,6 +12,7 @@ import { hasTwPlant, twPlantPath } from "@/lib/tw";
 import { isShowcasePlant } from "@/lib/showcase";
 import { absoluteUrl, loadPhotos, photoCreator } from "@/lib/loadPhotos";
 import { copyrightNotice } from "@/lib/imageRights";
+import { externalPhotosFor } from "@/lib/externalPhotos";
 import {
   JA_IMAGE_LICENSE_URL,
   SITE_URL,
@@ -42,22 +44,24 @@ function plantData(slug: string) {
   const photos = loadPhotos()
     .filter((p) => p.plant === slug)
     .sort((a, b) => PART_ORDER.indexOf(a.part) - PART_ORDER.indexOf(b.part));
-  return { ja, base, photos };
+  // 当サイトの写真がない部位だけ、外部のフリー写真で補う（自分の写真を優先）
+  const externals = externalPhotosFor(slug);
+  return { ja, base, photos, externals };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const data = plantData(slug);
   if (!data) return {};
-  const { ja, photos } = data;
+  const { ja, photos, externals } = data;
   const url = `${SITE_URL}${jaPlantPath(slug)}`;
   const image = photos[0] ? absoluteUrl(photos[0].src) : undefined;
   return {
     title: ja.title,
     description: ja.description,
     alternates: jaPlantAlternates(slug),
-    // 写真がまだないページは収録しない（中国語版と同じ扱い）
-    ...(photos.length === 0 ? { robots: { index: false, follow: true } } : {}),
+    // 写真が1枚もないページは収録しない（中国語版と同じ扱い）。出典を明記した外部写真があれば収録する
+    ...(photos.length === 0 && externals.length === 0 ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: ja.title,
       description: ja.description,
@@ -74,7 +78,7 @@ export default async function JaPlantPage({ params }: Props) {
   const { slug } = await params;
   const data = plantData(slug);
   if (!data) notFound();
-  const { ja, base, photos } = data;
+  const { ja, base, photos, externals } = data;
   const url = `${SITE_URL}${jaPlantPath(slug)}`;
   const hero = photos.find((p) => p.part === "habit") ?? photos.find((p) => p.part === "leaf") ?? photos[0];
   const gallery = photos.filter((p) => p !== hero);
@@ -205,6 +209,27 @@ export default async function JaPlantPage({ params }: Props) {
             ))}
           </div>
           <AdSlot label="広告" />
+        </>
+      )}
+
+      {externals.length > 0 && (
+        <>
+          <h2 id={photos.length > 0 ? "external-photos" : "photos"}>
+            {photos.length > 0 ? `${ja.name}の写真（外部）` : `${ja.name}の写真`}
+          </h2>
+          <p className="muted ja-note">
+            当サイトでまだ撮影できていない部分は、Wikimedia Commons で公開されている写真で補っています。作者とライセンスは各写真の下に表示しています。撮影でき次第、当サイトの写真に差し替えます。
+          </p>
+          <div className="photo-gallery ja-gallery">
+            {externals.map((photo) => (
+              <ExternalPhotoFigure
+                key={photo.id}
+                photo={photo}
+                lang="ja"
+                alt={`${ja.name}の${partJa(photo.part, ja)}（${base.nameLatin}）`}
+              />
+            ))}
+          </div>
         </>
       )}
 

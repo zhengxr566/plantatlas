@@ -9,6 +9,8 @@ export type Article = {
   published: string;
   updated: string;
   plants: string[];
+  // 结构化数据用的代表图（省略时用 plants 的实拍图）。文章主角没有实拍图时填外部图片
+  image?: string;
 };
 
 export const articles: Article[] = [
@@ -128,6 +130,16 @@ export const articles: Article[] = [
       "pittosporum-tobira",
       "hedera-rhombea",
     ],
+  },
+  {
+    slug: "coffee-and-cacao",
+    title: "咖啡和巧克力分别来自什么植物？茜草科的咖啡与锦葵科的可可",
+    description:
+      "咖啡豆是茜草科咖啡树红色核果里的种子，可可豆是锦葵科可可树干上大果实里的种子。介绍两种植物的花果、谱系位置和亲戚，以及咖啡因在咖啡、茶、可可中各自独立演化的故事。",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    plants: ["camellia-japonica", "acer-palmatum", "osmanthus-heterophyllus", "chrysanthemum-morifolium"],
+    image: "/external/coffea-arabica-fruit.jpg",
   },
 ];
 
