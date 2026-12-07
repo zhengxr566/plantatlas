@@ -3,7 +3,7 @@ import * as OpenCC from "opencc-js";
 import { getZhPlant, zhPlants, type ZhPlant } from "@/data/zh/plants";
 import { twOverrides } from "@/data/tw/overrides";
 import { loadPlants, type Plant } from "@/lib/loadPlants";
-import { plantsWithPhotos } from "@/lib/loadPhotos";
+import { isShowcasePlant } from "@/lib/showcase";
 
 export const SITE_URL = "https://plantatlasworld.com";
 export const TW_BASE = "/zh-tw";
@@ -73,10 +73,9 @@ export type TwPlant = {
   updated: string;
 };
 
-// 台灣版只收錄有手寫內容、且有實拍圖的植物
+// 台灣版只收錄有手寫內容、且有圖片（實拍或外部授權圖片）的植物
 export function twPlantSlugs() {
-  const photos = plantsWithPhotos();
-  return zhPlants.filter((p) => photos.has(p.slug)).map((p) => p.slug);
+  return zhPlants.filter((p) => isShowcasePlant(p.slug)).map((p) => p.slug);
 }
 
 export function hasTwPlant(slug: string) {

@@ -13,6 +13,7 @@ import PhotoCard from "@/app/components/PhotoCard";
 import { siteJsonLd } from "@/lib/structuredData";
 import { HOME_ALTERNATES } from "@/lib/ja";
 import { loadShowcasePlants } from "@/lib/showcase";
+import { externalPhotosFor } from "@/lib/externalPhotos";
 
 export const metadata: Metadata = {
   title: "植物谱系图谱｜实拍照片识别身边的植物",
@@ -31,6 +32,12 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+// 没有实拍图的植物，卡片用外部图片：优先树形，其次叶、花
+function cardExternal(slug: string) {
+  const list = externalPhotosFor(slug);
+  return ["habit", "leaf", "flower"].map((part) => list.find((p) => p.part === part)).find(Boolean) ?? list[0];
+}
 
 export default function Home() {
   const plants = loadShowcasePlants();
@@ -92,7 +99,7 @@ export default function Home() {
 
       <h2 id="plants">植物图鉴</h2>
       <p>
-        每种植物页包括实拍照片、形态特征、相似种、物候和分布。
+        每种植物页包括各部位图片、形态特征、相似种、物候和分布。
       </p>
       <div className="photo-card-grid">
         {plants.map((plant) => {
@@ -104,6 +111,7 @@ export default function Home() {
               title={plant.nameCn}
               subtitle={zh?.points[0] ? `${zh.points[0].label}：${zh.points[0].text.split("。")[0]}` : `${plant.nameLatin} · ${plant.family}`}
               photo={plantPhoto.get(plant.slug)}
+              externalPhoto={cardExternal(plant.slug)}
               plant={plant}
             />
           );
@@ -159,7 +167,7 @@ export default function Home() {
 
       <h2>关于本站</h2>
       <p>
-        实拍照片均由站长在东京拍摄；本站尚未拍到的部位使用 Wikimedia Commons 的授权图片，并注明作者和许可。详见
+        实拍照片均由站长在东京拍摄；本站尚未拍到的植物或部位使用 Wikimedia Commons 的授权图片，并注明作者和许可。详见
         <Link href="/about" className="link">
           关于本站
         </Link>

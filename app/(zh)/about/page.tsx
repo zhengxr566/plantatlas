@@ -91,7 +91,7 @@ export default function AboutPage() {
           上传前会去除照片中的 GPS 等位置信息。
         </li>
         <li>
-          只发布已有实拍图的植物。尚未拍到的部位使用 Wikimedia Commons 上的授权图片，标注“外部图片”并注明作者、许可和来源，拍到后替换为实拍。
+          本站尚未拍到的植物或部位，使用 Wikimedia Commons 上的授权图片，标注“外部图片”并注明作者、许可和来源；拍到后替换为实拍。
         </li>
       </ul>
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
 
       <h2>目前收录</h2>
       <ul>
-        <li>{plants.length} 种植物，每种都有实拍图和逐种撰写的介绍</li>
+        <li>{plants.length} 种植物</li>
         <li>{photos.length} 张实拍照片</li>
         {indexablePairs > 0 && <li>{indexablePairs} 组植物对比</li>}
       </ul>

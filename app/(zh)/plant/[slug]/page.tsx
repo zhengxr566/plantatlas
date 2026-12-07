@@ -14,14 +14,13 @@ import { plantPart, plantParts } from "@/data/parts";
 import AdSlot from "@/app/components/AdSlot";
 import { getZhPlant } from "@/data/zh/plants";
 import { articlesForPlant } from "@/data/articles";
-import { isShowcasePlant } from "@/lib/showcase";
+import { isIndexablePlant, isShowcasePlant } from "@/lib/showcase";
 import { getJaPlant, jaPlantPath, zhPlantAlternates } from "@/lib/ja";
 import { hasTwPlant, twPlantPath } from "@/lib/tw";
 import {
   buildImageObjectJsonLd,
   buildPhotoAlt,
   loadPhotos,
-  plantsWithPhotos,
 } from "@/lib/loadPhotos";
 import {
   publicComparePairs,
@@ -176,8 +175,8 @@ export async function generateMetadata({
     description,
     // 有日语版时互相标注 hreflang
     alternates: zhPlantAlternates(plant.slug),
-    // 还没有实拍图的植物页只有模板文字：暂不收录，有图后自动恢复
-    ...(plantsWithPhotos().has(plant.slug) ? {} : { robots: { index: false, follow: true } }),
+    // 只有外部图片、又没有手写内容的植物页只有模板文字：暂不收录
+    ...(isIndexablePlant(plant.slug) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title,
       description,
@@ -342,7 +341,7 @@ export default async function PlantPage({
         </>
       )}
 
-      {shownParts.length > 0 && (
+      {(shownParts.length > 0 || externals.length > 0) && (
         <>
           <h2 id="plant-photos">图片</h2>
           <div className="photo-gallery plant-part-gallery">

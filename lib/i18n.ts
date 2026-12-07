@@ -1,7 +1,7 @@
 // 三種語言（簡體中文、日文、繁體中文）之間的 hreflang
 // 只把會被收錄的頁面放進 hreflang（noindex 的頁面放進去，Google 會判定為錯誤）
 import { getJaPlant } from "@/data/ja/plants";
-import { plantsWithPhotos } from "@/lib/loadPhotos";
+import { isIndexablePlant } from "@/lib/showcase";
 import { hasTwPlant } from "@/lib/tw";
 
 export const SITE_URL = "https://plantatlasworld.com";
@@ -18,7 +18,7 @@ export function plantUrls(slug: string) {
 // 某種植物在各語言中可被收錄的版本
 function indexableLangs(slug: string): Lang[] {
   const langs: Lang[] = [];
-  if (plantsWithPhotos().has(slug)) langs.push("zh-CN");
+  if (isIndexablePlant(slug)) langs.push("zh-CN");
   if (getJaPlant(slug)) langs.push("ja");
   if (hasTwPlant(slug)) langs.push("zh-TW");
   return langs;

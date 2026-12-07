@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import type { Plant } from "@/lib/loadPlants";
-import { loadShowcasePlants } from "@/lib/showcase";
+import { isIndexablePlant, loadShowcasePlants } from "@/lib/showcase";
 import { publicComparePairs } from "@/lib/generateComparePairs";
 import {
   absoluteUrl,
@@ -78,13 +78,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: a.updated,
     })),
 
-    // 只提交有实拍图的植物页（其余为 noindex）
-    ...plants.filter((p) => photosByPlant.has(p.slug)).map((p) => ({
+    // 只提交可收录的植物页：有实拍图，或有外部图片且有手写内容（其余为 noindex）
+    ...plants.filter((p) => isIndexablePlant(p.slug)).map((p) => ({
       url: `${baseUrl}/plant/${p.slug}`,
       priority: 0.8,
       // 有日语版的植物：标注 hreflang
       ...(plantLanguages(p.slug) ? { alternates: { languages: plantLanguages(p.slug)! } } : {}),
-      images: photoUrls(p.slug),
+      images: [...photoUrls(p.slug), ...externalPhotosFor(p.slug).map((e) => absoluteUrl(e.src))],
       ...lastModified(photoDates(photosOf(p.slug))),
     })),
 
