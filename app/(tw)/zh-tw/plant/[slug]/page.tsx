@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/app/components/AdSlot";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
+import { externalPhotosFor } from "@/lib/externalPhotos";
 import JsonLd from "@/app/components/JsonLd";
 import { getPart } from "@/data/parts";
 import { copyrightNotice } from "@/lib/imageRights";
@@ -193,6 +195,18 @@ export default async function TwPlantPage({ params }: Props) {
             ))}
           </div>
           <AdSlot label="廣告" />
+        </>
+      )}
+
+      {externalPhotosFor(slug, photos).length > 0 && (
+        <>
+          <h2 id="external-photos">{tw.name}的其他部位（外部圖片）</h2>
+          <p className="muted ja-note">本站尚未拍到的部位，暫用 Wikimedia Commons 上的授權圖片，作者和授權條款見圖片下方。拍到後會換成本站實拍。</p>
+          <div className="photo-gallery ja-gallery">
+            {externalPhotosFor(slug, photos).map((photo) => (
+              <ExternalPhotoFigure key={photo.id} photo={photo} lang="tw" alt={`${tw.name}的${partName(photo.part)}`} />
+            ))}
+          </div>
         </>
       )}
 

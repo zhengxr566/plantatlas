@@ -8,6 +8,8 @@ import { articleMeta, taxonomyCrumbs } from "@/lib/structuredData";
 import TaxonPath from "@/app/components/TaxonPath";
 import Image from "next/image";
 import PhotoFigure from "@/app/components/PhotoFigure";
+import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
+import { externalPhotosFor } from "@/lib/externalPhotos";
 import { plantPart, plantParts } from "@/data/parts";
 import AdSlot from "@/app/components/AdSlot";
 import { getZhPlant } from "@/data/zh/plants";
@@ -201,6 +203,10 @@ export default async function PlantPage({
   const photos = loadPhotos().filter((p) => p.plant === plant.slug);
   // 只展示有实拍图的部位（不显示“整理中”的空占位）
   const shownParts = plantParts.filter((part) => photos.some((p) => p.part === part.slug));
+  // 本站还没拍到的部位，用注明出处的外部授权图片补上（实拍图优先，拍到后自动替换）
+  const externals = externalPhotosFor(plant.slug, photos).sort(
+    (a, b) => plantParts.findIndex((x) => x.slug === a.part) - plantParts.findIndex((x) => x.slug === b.part)
+  );
   const heroPhoto =
     photos.find((p) => p.part === "habit") ??
     photos.find((p) => p.part === "leaf") ??
@@ -356,7 +362,24 @@ export default async function PlantPage({
                 </div>
               );
             })}
+            {externals.map((photo) => {
+              const part = plantParts.find((x) => x.slug === photo.part);
+              const label = part ? plantPart(plant.nameCn, part.noun) : plant.nameCn;
+              return (
+                <div key={photo.id}>
+                  <ExternalPhotoFigure
+                    photo={photo}
+                    alt={`${label}（${plant.nameLatin}）`}
+                    caption={`${label}（外部图片）`}
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                  />
+                </div>
+              );
+            })}
           </div>
+          {externals.length > 0 && (
+            <p className="muted">标注“外部图片”的是本站尚未拍到的部位，暂用 Wikimedia Commons 上的授权图片，作者和许可协议见图片下方。拍到后会换成本站实拍。</p>
+          )}
           <AdSlot />
         </>
       )}
