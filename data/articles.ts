@@ -177,6 +177,60 @@ export const articles: Article[] = [
     updated: "2026-12-20",
     plants: ["prunus-jamasakura"],
   },
+  {
+    slug: "jomon-sugi",
+    title: "屋久岛的绳文杉：一棵日本柳杉到底有多老",
+    description:
+      "屋久岛绳文杉的树高、周长和树龄：“7,200 年”只是上限，放射性碳测定至少 2,170 年，林野厅 2023 年推定约 2,400 年。整理发现与命名、保护历史、登山路线和柳杉的识别特征。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: [],
+  },
+  {
+    slug: "general-sherman-sequoia",
+    title: "谢尔曼将军树：世界上体积最大的树",
+    description:
+      "美国红杉国家公园的巨杉“谢尔曼将军树”：树干体积约 1,487 立方米、树高 83.8 米、约 2,200 岁。整理命名传说、2021 年山火中的防火布、巨杉与火的关系，以及巨杉和北美红杉的区别。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["metasequoia-glyptostroboides"],
+  },
+  {
+    slug: "sri-maha-bodhi",
+    title: "斯里兰卡的室利摩诃菩提树：已知最早的人工栽种树木",
+    description:
+      "阿努拉德普勒的菩提树相传来自佛陀悟道的那棵树，传统年代为公元前 3 世纪。整理《大史》的记载与其局限、支柱与栏杆、1985 年袭击，以及菩提树的识别特征。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["ficus-microcarpa"],
+  },
+  {
+    slug: "woolsthorpe-newton-apple",
+    title: "牛顿的苹果树：伍尔斯索普庄园的原树和它的后代",
+    description:
+      "牛顿苹果故事哪些有记录、哪些是附会；伍尔斯索普庄园的“肯特之花”苹果树 19 世纪初被风吹倒后重新生根，后代经嫁接传到剑桥、美国和东京。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["malus-halliana"],
+  },
+  {
+    slug: "survivor-tree-911",
+    title: "9·11 幸存者之树：从瓦砾中救出的豆梨",
+    description:
+      "2001 年在世贸中心瓦砾中发现的豆梨，被移到苗圃养护 9 年，2010 年种回纪念广场；之后送出幼苗给受灾社区。同时介绍豆梨在美国从行道树变成入侵植物的经过。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: [],
+  },
+  {
+    slug: "tenere-tree",
+    title: "泰内雷之树：撒哈拉沙漠里“最孤独的树”",
+    description:
+      "尼日尔泰内雷沙漠的金合欢曾是商队路标，根深达 33～36 米，1973 年被卡车撞倒，残骸存于尼亚美国家博物馆。辨析“方圆 400 公里无树”的说法，并介绍这种金合欢的识别特征。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["albizia-julibrissin"],
+  },
 ];
 
 export function getArticle(slug: string) {

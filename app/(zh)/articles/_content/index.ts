@@ -12,6 +12,12 @@ import HiroshimaGinkgo from "./hiroshima-ginkgo";
 import KoishikawaNewtonAppleGinkgo from "./koishikawa-newton-apple-ginkgo";
 import HibiyaKubikakeGinkgo from "./hibiya-kubikake-ginkgo";
 import YasukuniSakuraStandardTree from "./yasukuni-sakura-standard-tree";
+import JomonSugi from "./jomon-sugi";
+import GeneralShermanSequoia from "./general-sherman-sequoia";
+import SriMahaBodhi from "./sri-maha-bodhi";
+import WoolsthorpeNewtonApple from "./woolsthorpe-newton-apple";
+import SurvivorTree911 from "./survivor-tree-911";
+import TenereTree from "./tenere-tree";
 
 // slug → 正文组件
 export const articleBodies: Record<string, ComponentType> = {
@@ -28,4 +34,10 @@ export const articleBodies: Record<string, ComponentType> = {
   "koishikawa-newton-apple-ginkgo": KoishikawaNewtonAppleGinkgo,
   "hibiya-kubikake-ginkgo": HibiyaKubikakeGinkgo,
   "yasukuni-sakura-standard-tree": YasukuniSakuraStandardTree,
+  "jomon-sugi": JomonSugi,
+  "general-sherman-sequoia": GeneralShermanSequoia,
+  "sri-maha-bodhi": SriMahaBodhi,
+  "woolsthorpe-newton-apple": WoolsthorpeNewtonApple,
+  "survivor-tree-911": SurvivorTree911,
+  "tenere-tree": TenereTree,
 };
