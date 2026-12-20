@@ -141,6 +141,15 @@ export const articles: Article[] = [
     plants: ["camellia-japonica", "acer-palmatum", "osmanthus-heterophyllus", "chrysanthemum-morifolium"],
     image: "/external/coffea-arabica-fruit.jpg",
   },
+  {
+    slug: "hiroshima-ginkgo",
+    title: "广岛原爆后重新发芽的银杏：被爆树木名单上的 7 棵",
+    description:
+      "广岛市登记的被爆树木中有 7 棵银杏，距爆心地 1,120 至 2,160 米。整理各树的地点和距离、安乐寺银杏烧剩树干后次年发芽的记录、和平纪念公园银杏的来历，以及烧过的树为什么还能萌芽。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["ginkgo-biloba"],
+  },
 ];
 
 export function getArticle(slug: string) {
