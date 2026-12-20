@@ -53,15 +53,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const data = plantData(slug);
   if (!data) return {};
-  const { ja, photos, externals } = data;
+  const { ja, photos } = data;
   const url = `${SITE_URL}${jaPlantPath(slug)}`;
   const image = photos[0] ? absoluteUrl(photos[0].src) : undefined;
   return {
     title: ja.title,
     description: ja.description,
     alternates: jaPlantAlternates(slug),
-    // 写真が1枚もないページは収録しない（中国語版と同じ扱い）。出典を明記した外部写真があれば収録する
-    ...(photos.length === 0 && externals.length === 0 ? { robots: { index: false, follow: true } } : {}),
+    // 本サイトの実物写真がないページ（外部写真のみ）は収録しない（中国語版と同じ扱い）
+    ...(photos.length === 0 ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: ja.title,
       description: ja.description,

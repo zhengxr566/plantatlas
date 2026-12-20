@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { isShowcasePlant, retiredPlantTarget } from "@/lib/showcase";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import { articleMeta, taxonomyCrumbs } from "@/lib/structuredData";
@@ -83,7 +84,13 @@ export async function generateMetadata({
 export default async function PlantPartPage({ params }: { params: Params }) {
   const { slug, part: partSlug } = await params;
   const data = resolve(slug, partSlug);
-  if (!data) notFound();
+  if (!data) {
+    // 已下线植物的部位页跳到同科页面；植物还在但这个部位没有实拍图时跳回植物页
+    const retired = retiredPlantTarget(slug);
+    if (retired) permanentRedirect(retired);
+    if (isShowcasePlant(slug)) permanentRedirect(`/plant/${slug}`);
+    notFound();
+  }
 
   const { part, plant, photos, allPhotos } = data;
   const tags = getPartTags(photos, part.slug);

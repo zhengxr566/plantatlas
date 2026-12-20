@@ -2,7 +2,6 @@
 // 只把會被收錄的頁面放進 hreflang（noindex 的頁面放進去，Google 會判定為錯誤）
 import { getJaPlant } from "@/data/ja/plants";
 import { isIndexablePlant } from "@/lib/showcase";
-import { hasTwPlant } from "@/lib/tw";
 
 export const SITE_URL = "https://plantatlasworld.com";
 export type Lang = "zh-CN" | "ja" | "zh-TW";
@@ -19,8 +18,8 @@ export function plantUrls(slug: string) {
 function indexableLangs(slug: string): Lang[] {
   const langs: Lang[] = [];
   if (isIndexablePlant(slug)) langs.push("zh-CN");
-  if (getJaPlant(slug)) langs.push("ja");
-  if (hasTwPlant(slug)) langs.push("zh-TW");
+  // 日语页同样要有实拍图才收录；繁体版整体 noindex（由简体机械转换），不放进 hreflang
+  if (getJaPlant(slug) && isIndexablePlant(slug)) langs.push("ja");
   return langs;
 }
 
@@ -46,7 +45,6 @@ export function pageLanguages(path: { zh: string; ja: string; tw: string }) {
   return {
     "zh-CN": `${SITE_URL}${path.zh}`,
     ja: `${SITE_URL}${path.ja}`,
-    "zh-TW": `${SITE_URL}${path.tw}`,
     "x-default": `${SITE_URL}${path.zh}`,
   };
 }

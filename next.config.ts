@@ -18,6 +18,17 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 960, 1600],
     imageSizes: [320],
   },
+  // www 子域名永久跳转到主域名，避免同一内容出现在两个网址
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.plantatlasworld.com" }],
+        destination: "https://plantatlasworld.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

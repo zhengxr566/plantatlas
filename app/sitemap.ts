@@ -13,8 +13,7 @@ import { isAboutReady } from "@/data/about";
 import { externalPhotosFor } from "@/lib/externalPhotos";
 import { articles } from "@/data/articles";
 import { HOME_ALTERNATES, jaPlantPath, jaPlants } from "@/lib/ja";
-import { pageLanguages, plantLanguages } from "@/lib/i18n";
-import { twPlantPath, twPlantSlugs } from "@/lib/tw";
+import { plantLanguages } from "@/lib/i18n";
 
 // lastmod 只使用真实日期（图片或手写对比的 updated 列）；没有真实日期时不写，
 // 避免每次部署都把所有页面标成“刚更新”，导致 Google 忽略整个 sitemap 的 lastmod
@@ -78,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: a.updated,
     })),
 
-    // 只提交可收录的植物页：有实拍图，或有外部图片且有手写内容（其余为 noindex）
+    // 只提交有实拍图的植物页（只有外部图片的为 noindex）
     ...plants.filter((p) => isIndexablePlant(p.slug)).map((p) => ({
       url: `${baseUrl}/plant/${p.slug}`,
       priority: 0.8,
@@ -124,9 +123,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // data/about.ts 填写完成后才提交“关于本站”
     ...(isAboutReady() ? [{ url: `${baseUrl}/about`, priority: 0.4 }] : []),
 
-    // 日语版：只有写了日语内容、且有图片（实拍图或注明出处的外部图片）的植物（无图页为 noindex）
+    // 日语版：只提交写了日语内容、且有实拍图的植物（其余为 noindex）
     { url: `${baseUrl}/ja`, priority: 0.95, alternates: { languages: HOME_ALTERNATES } },
-    ...jaPlants.filter((ja) => photosByPlant.has(ja.slug) || externalPhotosFor(ja.slug).length > 0).map((ja) => ({
+    ...jaPlants.filter((ja) => photosByPlant.has(ja.slug)).map((ja) => ({
       url: `${baseUrl}${jaPlantPath(ja.slug)}`,
       priority: 0.85,
       images: photoUrls(ja.slug),
@@ -137,17 +136,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ja/image-license`, priority: 0.3 },
     { url: `${baseUrl}/ja/privacy`, priority: 0.2 },
 
-    // 繁體中文版（台灣）
-    { url: `${baseUrl}/zh-tw`, priority: 0.95, alternates: { languages: HOME_ALTERNATES } },
-    ...twPlantSlugs().map((slug) => ({
-      url: `${baseUrl}${twPlantPath(slug)}`,
-      priority: 0.85,
-      images: photoUrls(slug),
-      ...(plantLanguages(slug) ? { alternates: { languages: plantLanguages(slug)! } } : {}),
-      ...lastModified(photoDates(photosOf(slug))),
-    })),
-    { url: `${baseUrl}/zh-tw/about`, priority: 0.4, alternates: { languages: pageLanguages({ zh: "/about", ja: "/ja/about", tw: "/zh-tw/about" }) } },
-    { url: `${baseUrl}/zh-tw/image-license`, priority: 0.3 },
-    { url: `${baseUrl}/zh-tw/privacy`, priority: 0.2 },
+    // 繁體中文版（/zh-tw）由簡體自動轉換，整站 noindex，不提交
   ];
 }

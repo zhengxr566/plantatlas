@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { loadShowcasePlants } from "@/lib/showcase";
+import { loadPlants } from "@/lib/loadPlants";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import AtlasLayout from "@/app/components/AtlasLayout";
@@ -183,11 +184,15 @@ export default async function ComparePage({
   const plant1 = plants.find((p) => p.slug === slug1);
   const plant2 = plants.find((p) => p.slug === slug2);
 
-  if (!plant1 || !plant2) notFound();
+  // 已下线的对比页：永久跳转到其中仍公开的植物页，都不公开时跳到对比列表
+  const fallback = plant1 ? `/plant/${plant1.slug}` : plant2 ? `/plant/${plant2.slug}` : "/compare";
+  const known = loadPlants().some((p) => p.slug === slug1 || p.slug === slug2);
+  if ((!plant1 || !plant2) && !known) notFound();
+  if (!plant1 || !plant2) permanentRedirect(fallback);
 
   // 只公开有实拍对比或手写要点的对比；反向 URL（b-vs-a）永久跳转到规范 URL
   const pair = findComparePair(publicComparePairs(), slug1, slug2);
-  if (!pair) notFound();
+  if (!pair) permanentRedirect(fallback);
   if (pair.slug !== slug) permanentRedirect(`/compare/${pair.slug}`);
 
   const photosByPlant = groupPhotosByPlant(loadPhotos());

@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: "Plant Atlas World 植物圖鑑",
   description: "用實拍照片和現代分類（APG IV）介紹身邊常見植物的辨識方法。",
   other: { "google-adsense-account": ADSENSE_CLIENT },
+  // 繁體版由簡體內容自動轉換，整站不收錄（避免被判定為自動生成的重複內容），也不放進 sitemap 和 hreflang
+  robots: { index: false, follow: true },
 };
 
 export default function TwRootLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { loadPlants, type Plant } from "@/lib/loadPlants";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import Breadcrumb from "@/app/components/Breadcrumb";
@@ -14,7 +14,7 @@ import { plantPart, plantParts } from "@/data/parts";
 import AdSlot from "@/app/components/AdSlot";
 import { getZhPlant } from "@/data/zh/plants";
 import { articlesForPlant } from "@/data/articles";
-import { isIndexablePlant, isShowcasePlant } from "@/lib/showcase";
+import { isIndexablePlant, isShowcasePlant, retiredPlantTarget } from "@/lib/showcase";
 import { getJaPlant, jaPlantPath, zhPlantAlternates } from "@/lib/ja";
 import { hasTwPlant, twPlantPath } from "@/lib/tw";
 import {
@@ -175,7 +175,7 @@ export async function generateMetadata({
     description,
     // 有日语版时互相标注 hreflang
     alternates: zhPlantAlternates(plant.slug),
-    // 只有外部图片、又没有手写内容的植物页只有模板文字：暂不收录
+    // 没有实拍图（只有外部图片）的植物页暂不收录
     ...(isIndexablePlant(plant.slug) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title,
@@ -196,7 +196,9 @@ export default async function PlantPage({
   const plants = loadPlants();
 
   const plant = plants.find((p) => p.slug === slug);
-  // 没有实拍图的植物不生成页面（只有模板信息，见 lib/showcase.ts）
+  // 没有图片的植物不生成页面（见 lib/showcase.ts）；已下线植物的旧网址永久跳转到同科页面
+  const retired = retiredPlantTarget(slug);
+  if (retired) permanentRedirect(retired);
   if (!plant || !isShowcasePlant(plant.slug)) notFound();
   const zh = getZhPlant(plant.slug);
   const photos = loadPhotos().filter((p) => p.plant === plant.slug);
