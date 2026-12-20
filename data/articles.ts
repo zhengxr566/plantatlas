@@ -150,6 +150,33 @@ export const articles: Article[] = [
     updated: "2026-12-20",
     plants: ["ginkgo-biloba"],
   },
+  {
+    slug: "koishikawa-newton-apple-ginkgo",
+    title: "小石川植物园的两棵名树：发现精子的银杏与牛顿的苹果",
+    description:
+      "1896 年平濑作五郎在小石川植物园一棵雌株银杏中发现游动精子；1964 年从英国送来的牛顿苹果嫁接苗因病毒隔离处理，1981 年种入园内。整理两棵树的来历、大小和参观信息。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["ginkgo-biloba"],
+  },
+  {
+    slug: "hibiya-kubikake-ginkgo",
+    title: "日比谷公园的“首挂银杏”：本多静六“赌上脑袋”移植的大树",
+    description:
+      "明治时代拓宽道路时险被砍伐的银杏，1902 年由本多静六移植进日比谷公园，约 450 米、历时 25 天。整理移植经过、树的大小与松本楼的关系，以及哪些说法缺少可靠记录。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["ginkgo-biloba"],
+  },
+  {
+    slug: "yasukuni-sakura-standard-tree",
+    title: "东京樱花开花怎么判定：靖国神社的染井吉野标本木",
+    description:
+      "气象厅以靖国神社的一棵染井吉野判定东京的开花（5～6 朵）与满开（约 80%）。整理 1966 年以来的标本木历史、平年值与最早纪录，以及染井吉野为何适合当标本、怎样与山樱区分。",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    plants: ["prunus-jamasakura"],
+  },
 ];
 
 export function getArticle(slug: string) {

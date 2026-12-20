@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TreeLocation from "@/app/components/TreeLocation";
 import { ArticlePhoto, PlantLink } from "@/app/components/ArticleBits";
 
 export default function HiroshimaGinkgo() {
@@ -50,6 +51,8 @@ export default function HiroshimaGinkgo() {
       </ul>
       <ArticlePhoto file="ginkgo-biloba/bark-01.jpg" note="银杏的树干：灰褐色，树皮纵裂。" />
       <p>银杏的分类位置、“活化石”的含义以及种子的结构，见<Link href="/articles/ginkgo-living-fossil" className="link">银杏为什么叫“活化石”</Link>。</p>
+
+      <TreeLocation id="hiroshima-ginkgo" />
 
       <h2>参考资料</h2>
       <ul className="article-refs">

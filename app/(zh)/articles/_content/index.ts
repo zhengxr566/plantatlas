@@ -9,6 +9,9 @@ import MisleadingPlantNames from "./misleading-plant-names";
 import SimilarityAndKinship from "./similarity-and-kinship";
 import CoffeeAndCacao from "./coffee-and-cacao";
 import HiroshimaGinkgo from "./hiroshima-ginkgo";
+import KoishikawaNewtonAppleGinkgo from "./koishikawa-newton-apple-ginkgo";
+import HibiyaKubikakeGinkgo from "./hibiya-kubikake-ginkgo";
+import YasukuniSakuraStandardTree from "./yasukuni-sakura-standard-tree";
 
 // slug → 正文组件
 export const articleBodies: Record<string, ComponentType> = {
@@ -22,4 +25,7 @@ export const articleBodies: Record<string, ComponentType> = {
   "similarity-and-kinship": SimilarityAndKinship,
   "coffee-and-cacao": CoffeeAndCacao,
   "hiroshima-ginkgo": HiroshimaGinkgo,
+  "koishikawa-newton-apple-ginkgo": KoishikawaNewtonAppleGinkgo,
+  "hibiya-kubikake-ginkgo": HibiyaKubikakeGinkgo,
+  "yasukuni-sakura-standard-tree": YasukuniSakuraStandardTree,
 };

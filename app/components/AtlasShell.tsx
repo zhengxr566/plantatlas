@@ -97,6 +97,8 @@ export default function AtlasShell({
         <span>·</span>
         <Link href="/articles">文章</Link>
         <span>·</span>
+        <Link href="/trees">名树地图</Link>
+        <span>·</span>
         <Link href="/image-license">图片授权</Link>
         <span>·</span>
         <Link href="/privacy">隐私政策</Link>

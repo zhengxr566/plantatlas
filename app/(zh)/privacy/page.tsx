@@ -72,6 +72,20 @@ export default function PrivacyPage() {
         。
       </p>
 
+      <h2>地图</h2>
+      <p>
+        名树地图和文章中的位置地图使用
+        <a href="https://www.openstreetmap.org/copyright" className="link" rel="noopener">
+          OpenStreetMap
+        </a>
+        的地图图块。显示地图时，浏览器会直接向 OpenStreetMap 的服务器请求图块，对方会收到您的 IP 地址等访问信息，
+        处理方式见
+        <a href="https://osmfoundation.org/wiki/Privacy_Policy" className="link" rel="noopener">
+          OpenStreetMap 基金会隐私政策
+        </a>
+        。本网站不在地图中记录您的位置。
+      </p>
+
       <h2>照片中的个人信息</h2>
       <p>
         本站照片拍摄于公园、街道等公共场所，以植物为主体。若照片中出现可识别的人脸、车牌等个人信息，

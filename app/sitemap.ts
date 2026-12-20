@@ -71,6 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/compare`, priority: 0.95 },
     { url: `${baseUrl}/lineage`, priority: 0.9 },
     { url: `${baseUrl}/articles`, priority: 0.8 },
+    { url: `${baseUrl}/trees`, priority: 0.8 },
     ...articles.map((a) => ({
       url: `${baseUrl}/articles/${a.slug}`,
       priority: 0.85,
