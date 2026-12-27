@@ -133,7 +133,6 @@ export default async function JaPlantPage({ params }: Props) {
         <span className="ja-kanji">（{ja.kanji}）</span>
       </h1>
       <p className="latin">{base.nameLatin}</p>
-      {ja.aliases.length > 0 && <p className="plant-aliases">別名：{ja.aliases.join("、")}</p>}
 
       <div className="plant-facts">
         <span className="plant-fact">{ja.family}</span>
@@ -162,11 +161,29 @@ export default async function JaPlantPage({ params }: Props) {
         </figure>
       )}
 
+      <h2>{ja.name}とは</h2>
       {ja.lead.map((text) => (
         <p key={text} className="plant-intro">
           {text}
         </p>
       ))}
+
+      <h2>{ja.name}の基本データ</h2>
+      <dl className="plant-keys">
+        {[
+          { label: "和名", text: ja.name },
+          { label: "漢字", text: ja.kanji },
+          { label: "学名", text: base.nameLatin },
+          ...(ja.aliases.length > 0 ? [{ label: "別名", text: ja.aliases.join("、") }] : []),
+          { label: "分類", text: `${ja.family} ${ja.genus}` },
+          { label: "性質", text: ja.habit },
+        ].map((row) => (
+          <div key={row.label} className="plant-key">
+            <dt>{row.label}</dt>
+            <dd>{row.label === "学名" ? <i>{row.text}</i> : row.text}</dd>
+          </div>
+        ))}
+      </dl>
 
       <h2>{ja.name}の見分け方</h2>
       <dl className="plant-keys">
