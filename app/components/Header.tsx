@@ -10,6 +10,7 @@ const NAV = [
   { href: "/compare", label: "植物对比" },
   { href: "/articles", label: "文章" },
   { href: "/trees", label: "名树地图" },
+  { href: "/street-trees", label: "行道树地图" },
 ];
 
 export default function Header({

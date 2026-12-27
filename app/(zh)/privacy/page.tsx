@@ -74,7 +74,7 @@ export default function PrivacyPage() {
 
       <h2>地图</h2>
       <p>
-        名树地图和文章中的位置地图使用
+        名树地图、行道树地图和文章中的位置地图使用
         <a href="https://www.openstreetmap.org/copyright" className="link" rel="noopener">
           OpenStreetMap
         </a>
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
       </p>
       <h2>政策更新</h2>
       <p>本政策可能会随网站功能调整而更新，更新后将在本页面发布。</p>
-      <p className="meta">最后更新：2026 年 11 月 19 日</p>
+      <p className="meta">最后更新：2026 年 12 月 27 日</p>
     </AtlasLayout>
   );
 }

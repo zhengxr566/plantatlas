@@ -73,6 +73,11 @@ export default function JaHome() {
         </li>
       </ul>
 
+      <p>
+        <Link href="/ja/street-trees" className="link">東京の街路樹マップ</Link>
+        では、イチョウ、サクラ、ケヤキなどの街路樹がどの通りに多いかを探せます。
+      </p>
+
       <h2 id="plants">植物一覧</h2>
       {groups.map((group) => (
         <section key={group.title}>

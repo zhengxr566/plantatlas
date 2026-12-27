@@ -36,6 +36,9 @@ export default function JaRootLayout({ children }: { children: React.ReactNode }
             <Link href="/ja#plants" className="header-link">
               植物一覧
             </Link>
+            <Link href="/ja/street-trees" className="header-link">
+              街路樹マップ
+            </Link>
             <Link href="/ja/about" className="header-link">
               このサイトについて
             </Link>
@@ -56,6 +59,8 @@ export default function JaRootLayout({ children }: { children: React.ReactNode }
 
         <footer className="site-footer">
           <Link href="/ja">植物一覧</Link>
+          <span>·</span>
+          <Link href="/ja/street-trees">街路樹マップ</Link>
           <span>·</span>
           <Link href="/ja/about">このサイトについて</Link>
           <span>·</span>

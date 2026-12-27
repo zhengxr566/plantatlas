@@ -2666,3 +2666,126 @@ body.tw {
   color: #7a8a7d;
   font-size: 0.85rem;
 }
+
+/* 东京行道树地图（app/components/StreetTreeMap.tsx） */
+.street-tree .tree-map-regions {
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+}
+.street-tree-map {
+  height: 520px;
+  margin: 8px 0 10px;
+}
+/* 底图调淡，让树的点更清楚 */
+.street-tree-base {
+  filter: grayscale(0.85) brightness(1.06) contrast(0.85);
+}
+.street-tree {
+  scroll-margin-top: 80px;
+}
+.street-tree-species select {
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid #b9d8b6;
+  border-radius: 999px;
+  background: #fff;
+  color: #2f5d34;
+  font: inherit;
+  font-size: 0.88rem;
+}
+.street-tree-info {
+  padding: 12px 16px;
+  border: 1px solid #dce8da;
+  border-radius: 10px;
+  background: #f9fcf8;
+}
+.street-tree-info p {
+  margin: 0;
+}
+.street-tree-info .link {
+  margin-left: 10px;
+}
+.street-tree-info dl {
+  margin: 8px 0 0;
+}
+.street-tree-info dl div {
+  display: flex;
+  gap: 10px;
+}
+.street-tree-info dt {
+  flex: 0 0 2.4em;
+  color: #7a8a7d;
+}
+.street-tree-info dd {
+  margin: 0;
+}
+.street-tree-more summary {
+  cursor: pointer;
+  color: #2f5d34;
+}
+.street-tree-table small {
+  display: block;
+  color: #7a8a7d;
+  font-weight: 400;
+}
+.street-tree-roads-title {
+  margin: 14px 0 6px;
+  font-weight: 700;
+}
+.street-tree ul.street-tree-roads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.street-tree-roads li {
+  margin: 0;
+}
+.street-tree-roads button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #dce8da;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.street-tree-roads button:hover {
+  background: #f6faf5;
+}
+.street-tree-roads button[aria-pressed="true"] {
+  border-color: #d9480f;
+  background: #fff4ee;
+}
+.street-tree-table {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+.street-tree-table table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+.street-tree-table th,
+.street-tree-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #dce8da;
+  text-align: right;
+}
+.street-tree-table th:first-child {
+  text-align: left;
+}
+@media (max-width: 768px) {
+  .street-tree-map {
+    height: 420px;
+  }
+}

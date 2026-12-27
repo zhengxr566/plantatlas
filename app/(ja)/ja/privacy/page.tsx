@@ -68,6 +68,19 @@ export default function JaPrivacy() {
         提案は運営者が確認してから反映し、確認後に削除します。補足コメントには個人情報を書かないでください。
       </p>
 
+      <h2>地図</h2>
+      <p>
+        街路樹マップでは
+        <a href="https://www.openstreetmap.org/copyright" className="link" rel="noopener">
+          OpenStreetMap
+        </a>
+        の地図画像を使用しています。地図を表示すると、ブラウザが OpenStreetMap のサーバーから直接画像を読み込むため、IP アドレスなどのアクセス情報が送信されます。取り扱いについては
+        <a href="https://osmfoundation.org/wiki/Privacy_Policy" className="link" rel="noopener">
+          OpenStreetMap 財団のプライバシーポリシー
+        </a>
+        をご覧ください。当サイトが地図で利用者の位置情報を取得することはありません。
+      </p>
+
       <h2>写真に写り込んだ個人情報</h2>
       <p>
         当サイトの写真は、公園や街路などで植物を主な被写体として撮影したものです。人物の顔や車のナンバープレートなど、
@@ -92,7 +105,7 @@ export default function JaPrivacy() {
 
       <h2>改定</h2>
       <p>本ポリシーは、サイトの機能の変更などに応じて改定することがあります。改定後の内容はこのページで公開します。</p>
-      <p className="muted ja-updated">制定・最終更新：2026年11月19日</p>
+      <p className="muted ja-updated">制定：2026年11月19日／最終更新：2026年12月27日</p>
     </>
   );
 }

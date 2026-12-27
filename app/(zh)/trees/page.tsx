@@ -41,6 +41,7 @@ export default function TreesPage() {
           </li>
         ))}
       </ol>
+      <p>想找街上的银杏、樱花、榉树等行道树，见<Link href="/street-trees" className="link">东京行道树地图</Link>。</p>
     </AtlasLayout>
   );
 }

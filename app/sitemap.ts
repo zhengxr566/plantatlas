@@ -13,7 +13,9 @@ import { isAboutReady } from "@/data/about";
 import { externalPhotosFor } from "@/lib/externalPhotos";
 import { articles } from "@/data/articles";
 import { HOME_ALTERNATES, jaPlantPath, jaPlants } from "@/lib/ja";
-import { plantLanguages } from "@/lib/i18n";
+import { pageLanguages, plantLanguages } from "@/lib/i18n";
+
+const STREET_TREE_LANGUAGES = pageLanguages({ zh: "/street-trees", ja: "/ja/street-trees", tw: "" });
 
 // lastmod 只使用真实日期（图片或手写对比的 updated 列）；没有真实日期时不写，
 // 避免每次部署都把所有页面标成“刚更新”，导致 Google 忽略整个 sitemap 的 lastmod
@@ -72,6 +74,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/lineage`, priority: 0.9 },
     { url: `${baseUrl}/articles`, priority: 0.8 },
     { url: `${baseUrl}/trees`, priority: 0.8 },
+    { url: `${baseUrl}/street-trees`, priority: 0.85, alternates: { languages: STREET_TREE_LANGUAGES } },
+    { url: `${baseUrl}/ja/street-trees`, priority: 0.9, alternates: { languages: STREET_TREE_LANGUAGES } },
     ...articles.map((a) => ({
       url: `${baseUrl}/articles/${a.slug}`,
       priority: 0.85,

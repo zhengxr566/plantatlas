@@ -6,6 +6,7 @@ import AdSlot from "@/app/components/AdSlot";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
 import JsonLd from "@/app/components/JsonLd";
+import StreetTreeSummary from "@/app/components/StreetTreeSummary";
 import TaxonPath from "@/app/components/TaxonPath";
 import { loadPlants } from "@/lib/loadPlants";
 import { hasTwPlant, twPlantPath } from "@/lib/tw";
@@ -276,6 +277,8 @@ export default async function JaPlantPage({ params }: Props) {
 
       <h2>どこで見られる？</h2>
       <p>{ja.where}</p>
+
+      <StreetTreeSummary slug={slug} name={ja.name} lang="ja" />
 
       <h2>分類</h2>
       <TaxonPath steps={[{ name: "植物界" }, ...ja.lineage.map((name) => ({ name })), { name: ja.name }]} />
