@@ -75,7 +75,9 @@ export default function JaHome() {
 
       <p>
         <Link href="/ja/street-trees" className="link">東京の街路樹マップ</Link>
-        では、イチョウ、サクラ、ケヤキなどの街路樹がどの通りに多いかを探せます。
+        では、イチョウ、サクラ、ケヤキなどの街路樹がどの通りに多いかを探せます。桜の開花やイチョウの黄葉の時期は、
+        <Link href="/ja/bloom-calendar" className="link">東京の花と紅葉カレンダー</Link>
+        をご覧ください。
       </p>
 
       <h2 id="plants">植物一覧</h2>

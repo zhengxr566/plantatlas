@@ -11,6 +11,7 @@ const NAV = [
   { href: "/articles", label: "文章" },
   { href: "/trees", label: "名树地图" },
   { href: "/street-trees", label: "行道树地图" },
+  { href: "/bloom-calendar", label: "花期日历" },
 ];
 
 export default function Header({

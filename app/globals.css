@@ -2789,3 +2789,145 @@ body.tw {
     height: 420px;
   }
 }
+
+/* 东京花期与红叶日历（app/components/BloomCalendar.tsx、BloomTrend.tsx） */
+.bloom-flower { --bloom: #d0508a; }
+.bloom-leaf { --bloom: #1f6b3a; }
+.bloom-tone-flower { --bloom: #d0508a; }
+.bloom-tone-leaf { --bloom: #1f6b3a; }
+.bloom-next {
+  min-height: 92px;
+  padding: 12px 16px;
+  border: 1px solid #dce8da;
+  border-radius: 10px;
+  background: #f9fcf8;
+}
+.bloom-next ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 6px 16px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bloom-next li { margin: 0; }
+.bloom-next small { display: block; padding-left: 18px; color: #5d6d60; }
+.bloom-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--bloom);
+}
+.bloom-key.bloom-leaf { border-radius: 2px; }
+.bloom-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0 8px;
+  color: #5d6d60;
+  font-size: 0.86rem;
+}
+.bloom-chart { position: relative; margin-bottom: 18px; }
+.bloom-axis {
+  position: relative;
+  height: 20px;
+  margin: 0 76px 0 196px;
+  color: #5d6d60;
+  font-size: 0.76rem;
+}
+.bloom-axis span { position: absolute; white-space: nowrap; }
+.bloom ul.bloom-rows { margin: 0; padding: 0; list-style: none; }
+.bloom-rows li {
+  display: grid;
+  grid-template-columns: 184px 1fr 64px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.bloom-rows li:hover { background: #f6faf5; }
+.bloom-name { line-height: 1.3; }
+.bloom-name b { margin-left: 6px; font-weight: 400; color: #5d6d60; }
+.bloom-date { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bloom-track { position: relative; display: block; height: 32px; }
+.bloom-track i { position: absolute; }
+.bloom-grid { top: 0; bottom: 0; width: 1px; background: #e8efe6; }
+.bloom-today { top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #55635a; }
+.bloom-range {
+  top: 11px;
+  height: 10px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--bloom) 30%, #fff);
+}
+.bloom-mark {
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--bloom);
+  box-shadow: 0 0 0 2px #fff;
+}
+.bloom-mark.bloom-leaf { border-radius: 2px; }
+.bloom-today-note { margin: 6px 0 0; color: #5d6d60; font-size: 0.86rem; }
+.bloom-today-note i {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  margin-right: 8px;
+  background: #55635a;
+  vertical-align: -2px;
+}
+.bloom-trend { margin: 12px 0 16px; }
+.bloom-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.bloom-tabs button {
+  padding: 5px 12px;
+  border: 1px solid #b9d8b6;
+  border-radius: 999px;
+  background: #fff;
+  color: #2f5d34;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.bloom-tabs button[aria-pressed="true"] { border-color: #2f5d34; background: #2f5d34; color: #fff; }
+.bloom-readout { min-height: 1.8em; margin: 12px 0 4px; }
+.bloom-readout small { margin-left: 12px; color: #5d6d60; }
+.bloom-trend svg { display: block; max-width: 100%; touch-action: pan-y; }
+.bloom-trend svg text { fill: #5d6d60; font-size: 12px; }
+.bloom-line { stroke: #e8efe6; }
+.bloom-normal { stroke: #55635a; stroke-dasharray: 5 4; }
+.bloom-cross { stroke: #9aa89d; }
+.bloom-dot { fill: color-mix(in srgb, var(--bloom) 45%, #fff); stroke: #fff; stroke-width: 1; }
+.bloom-decade { stroke: var(--bloom); stroke-width: 3; stroke-linecap: round; }
+.bloom-legend-dot,
+.bloom-legend-decade,
+.bloom-legend-normal { display: inline-block; margin-right: 8px; vertical-align: middle; }
+.bloom-legend-dot { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--bloom) 45%, #fff); }
+.bloom-legend-decade { width: 20px; height: 3px; border-radius: 2px; background: var(--bloom); }
+.bloom-legend-normal { width: 20px; border-top: 2px dashed #55635a; }
+.bloom-trend ul.bloom-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+.bloom-years li { margin: 0; }
+.bloom-table td.bloom-def { min-width: 180px; text-align: left; white-space: normal; }
+.bloom-table th,
+.bloom-table td { padding: 8px 10px; }
+.bloom-dates th:last-child { text-align: left; }
+.bloom-dates tbody th small { white-space: normal; }
+@media (max-width: 768px) {
+  .bloom-axis { margin: 0; }
+  .bloom-axis span:nth-child(even) { display: none; }
+  .bloom-rows li { grid-template-columns: 1fr auto; gap: 0 12px; padding: 4px 0; }
+  .bloom-track { grid-row: 2; grid-column: 1 / -1; height: 24px; }
+  .bloom-range { top: 7px; }
+  .bloom-mark { top: 6px; }
+}

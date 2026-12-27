@@ -6,6 +6,7 @@ import AdSlot from "@/app/components/AdSlot";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
 import JsonLd from "@/app/components/JsonLd";
+import BloomSummary from "@/app/components/BloomSummary";
 import StreetTreeSummary from "@/app/components/StreetTreeSummary";
 import TaxonPath from "@/app/components/TaxonPath";
 import { loadPlants } from "@/lib/loadPlants";
@@ -277,6 +278,8 @@ export default async function JaPlantPage({ params }: Props) {
 
       <h2>どこで見られる？</h2>
       <p>{ja.where}</p>
+
+      <BloomSummary slug={slug} name={ja.name} lang="ja" />
 
       <StreetTreeSummary slug={slug} name={ja.name} lang="ja" />
 

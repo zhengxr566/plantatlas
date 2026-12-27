@@ -12,6 +12,7 @@ import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
 import { externalPhotosFor } from "@/lib/externalPhotos";
 import { plantPart, plantParts } from "@/data/parts";
 import AdSlot from "@/app/components/AdSlot";
+import BloomSummary from "@/app/components/BloomSummary";
 import StreetTreeSummary from "@/app/components/StreetTreeSummary";
 import { getZhPlant } from "@/data/zh/plants";
 import { articlesForPlant } from "@/data/articles";
@@ -385,6 +386,8 @@ export default async function PlantPage({
           <AdSlot />
         </>
       )}
+
+      <BloomSummary slug={plant.slug} name={plant.nameCn} lang="zh" />
 
       <StreetTreeSummary slug={plant.slug} name={plant.nameCn} lang="zh" />
 

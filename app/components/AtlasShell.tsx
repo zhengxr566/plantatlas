@@ -101,6 +101,8 @@ export default function AtlasShell({
         <span>·</span>
         <Link href="/street-trees">行道树地图</Link>
         <span>·</span>
+        <Link href="/bloom-calendar">花期日历</Link>
+        <span>·</span>
         <Link href="/image-license">图片授权</Link>
         <span>·</span>
         <Link href="/privacy">隐私政策</Link>

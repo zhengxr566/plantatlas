@@ -15,6 +15,7 @@ import { articles } from "@/data/articles";
 import { HOME_ALTERNATES, jaPlantPath, jaPlants } from "@/lib/ja";
 import { pageLanguages, plantLanguages } from "@/lib/i18n";
 
+const BLOOM_LANGUAGES = pageLanguages({ zh: "/bloom-calendar", ja: "/ja/bloom-calendar", tw: "" });
 const STREET_TREE_LANGUAGES = pageLanguages({ zh: "/street-trees", ja: "/ja/street-trees", tw: "" });
 
 // lastmod 只使用真实日期（图片或手写对比的 updated 列）；没有真实日期时不写，
@@ -76,6 +77,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/trees`, priority: 0.8 },
     { url: `${baseUrl}/street-trees`, priority: 0.85, alternates: { languages: STREET_TREE_LANGUAGES } },
     { url: `${baseUrl}/ja/street-trees`, priority: 0.9, alternates: { languages: STREET_TREE_LANGUAGES } },
+    { url: `${baseUrl}/bloom-calendar`, priority: 0.85, alternates: { languages: BLOOM_LANGUAGES } },
+    { url: `${baseUrl}/ja/bloom-calendar`, priority: 0.9, alternates: { languages: BLOOM_LANGUAGES } },
     ...articles.map((a) => ({
       url: `${baseUrl}/articles/${a.slug}`,
       priority: 0.85,
