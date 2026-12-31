@@ -14,6 +14,7 @@ import { externalPhotosFor } from "@/lib/externalPhotos";
 import { articles } from "@/data/articles";
 import { HOME_ALTERNATES, jaPlantPath, jaPlants } from "@/lib/ja";
 import { pageLanguages, plantLanguages } from "@/lib/i18n";
+import { isIndexableTwPlant, twPlantPath, twPlantSlugs } from "@/lib/tw";
 
 const BLOOM_LANGUAGES = pageLanguages({ zh: "/bloom-calendar", ja: "/ja/bloom-calendar", tw: "" });
 const STREET_TREE_LANGUAGES = pageLanguages({ zh: "/street-trees", ja: "/ja/street-trees", tw: "" });
@@ -144,6 +145,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ja/image-license`, priority: 0.3 },
     { url: `${baseUrl}/ja/privacy`, priority: 0.2 },
 
-    // 繁體中文版（/zh-tw）由簡體自動轉換，整站 noindex，不提交
+    // 繁體中文版（台灣）：只提交有實拍圖的植物頁（其餘頁面為 noindex）
+    ...twPlantSlugs().filter(isIndexableTwPlant).map((slug) => ({
+      url: `${baseUrl}${twPlantPath(slug)}`,
+      priority: 0.8,
+      images: photoUrls(slug),
+      ...(plantLanguages(slug) ? { alternates: { languages: plantLanguages(slug)! } } : {}),
+      ...lastModified(photoDates(photosOf(slug))),
+    })),
   ];
 }

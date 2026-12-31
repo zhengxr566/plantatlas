@@ -3,7 +3,7 @@ import * as OpenCC from "opencc-js";
 import { getZhPlant, zhPlants, type ZhPlant } from "@/data/zh/plants";
 import { twOverrides } from "@/data/tw/overrides";
 import { loadPlants, type Plant } from "@/lib/loadPlants";
-import { isShowcasePlant } from "@/lib/showcase";
+import { isIndexablePlant, isShowcasePlant } from "@/lib/showcase";
 
 export const SITE_URL = "https://plantatlasworld.com";
 export const TW_BASE = "/zh-tw";
@@ -80,6 +80,11 @@ export function twPlantSlugs() {
 
 export function hasTwPlant(slug: string) {
   return twPlantSlugs().includes(slug);
+}
+
+// 可被搜尋引擎收錄的台灣版植物頁：必須有本站實拍圖（與簡體版、日文版相同）
+export function isIndexableTwPlant(slug: string) {
+  return hasTwPlant(slug) && isIndexablePlant(slug);
 }
 
 // 其他植物在台灣版中的名稱（用於連結和清單）

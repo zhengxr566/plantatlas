@@ -17,6 +17,7 @@ import {
   TW_IMAGE_LICENSE_URL,
   getTwPlant,
   hasTwPlant,
+  isIndexableTwPlant,
   toTw,
   twName,
   twPlantPath,
@@ -62,6 +63,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: tw.title,
     description: tw.description,
     alternates: plantAlternates(slug, "zh-TW"),
+    // 版面預設 noindex，有實拍圖的植物頁在此覆蓋
+    ...(isIndexableTwPlant(slug) ? { robots: { index: true, follow: true } } : {}),
     openGraph: {
       title: tw.title,
       description: tw.description,
