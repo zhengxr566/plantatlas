@@ -19,6 +19,9 @@ export const twOverrides: Record<string, TwOverride> = {
   "ginkgo-biloba": {
     whereTw: "在台灣，南投溪頭（台大實驗林）的銀杏林最有名，秋末冬初可以看到一片金黃。",
   },
+  "miscanthus-sinensis": {
+    whereTw: "台灣從平地到山區都很常見，秋冬時節陽明山、草嶺古道的芒花最有名。",
+  },
   "acer-palmatum": {
     whereTw:
       "台灣平地的雞爪槭多為紅楓等園藝品種；賞楓名所奧萬大、太平山等地的「楓紅」主要是台灣原生的青楓和楓香。",
