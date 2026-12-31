@@ -110,6 +110,8 @@ export default function AtlasShell({
           <>
             <span>·</span>
             <Link href="/about">关于本站</Link>
+            <span>·</span>
+            <Link href="/about#links">友情链接</Link>
           </>
         )}
         <span>·</span>

@@ -60,7 +60,7 @@ export default function TwHome() {
       <ul className="ja-features">
         <li>
           <strong>實拍照片</strong>
-          <span>所有照片都是本站在公園和街頭實地拍攝，按葉、花、果、樹皮等部位整理。</span>
+          <span>照片由本站在公園和街頭實地拍攝，按葉、花、果、樹皮等部位整理。</span>
         </li>
         <li>
           <strong>相似植物比較</strong>

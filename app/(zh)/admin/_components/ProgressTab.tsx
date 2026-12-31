@@ -14,16 +14,19 @@ export default function ProgressTab({
   const [query, setQuery] = useState("");
   const [onlyWithPhotos, setOnlyWithPhotos] = useState(false);
 
+  // 读者投稿的照片（有署名）不算自己拍到的进度
+  const photos = useMemo(() => data.photos.filter((p) => !p.author), [data.photos]);
+
   const counts = useMemo(() => {
     const map = new Map<string, number>();
-    data.photos.forEach((p) => {
+    photos.forEach((p) => {
       const key = `${p.plant}/${p.part}`;
       map.set(key, (map.get(key) ?? 0) + 1);
     });
     return map;
-  }, [data.photos]);
+  }, [photos]);
 
-  const plantsWithPhotos = new Set(data.photos.map((p) => p.plant));
+  const plantsWithPhotos = new Set(photos.map((p) => p.plant));
   const indexable = data.pairs.filter((p) => p.indexable).length;
 
   const rows = data.plants.filter(
@@ -36,7 +39,7 @@ export default function ProgressTab({
     <div className="progress-tab">
       <div className="stats">
         <div className="stat">
-          <strong>{data.photos.length}</strong>
+          <strong>{photos.length}</strong>
           <span>张图片</span>
         </div>
         <div className="stat">
@@ -52,7 +55,7 @@ export default function ProgressTab({
           <span>个对比页可被收录</span>
         </div>
         <div className="stat">
-          <strong>{data.photos.filter((p) => p.tags.split("|").filter(Boolean).length < 2).length}</strong>
+          <strong>{photos.filter((p) => p.tags.split("|").filter(Boolean).length < 2).length}</strong>
           <span>张图片标签不足 2 个</span>
         </div>
       </div>

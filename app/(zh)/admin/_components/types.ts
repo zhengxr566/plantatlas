@@ -69,6 +69,8 @@ export type PhotoMeta = {
   season: string;
   location: string;
   date: string;
+  // 读者投稿的署名；自己拍的留空。只在上传时填写（署名会写进图片文件）
+  author?: string;
 };
 
 export const SEASONS = ["春季", "夏季", "秋季", "冬季"];

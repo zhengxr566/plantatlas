@@ -168,7 +168,11 @@ export default function LibraryTab({
           <aside className="panel library-editor">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src(editing.file)} alt="" className="library-editor-image" />
-            <p className="muted">{editing.file}</p>
+            <p className="muted">
+              {editing.file}
+              {data.photos.find((p) => p.file === editing.file)?.author &&
+                ` · 读者投稿：${data.photos.find((p) => p.file === editing.file)?.author}`}
+            </p>
             <PhotoForm
               meta={editing.meta}
               onChange={(meta) => setEditing({ ...editing, meta })}

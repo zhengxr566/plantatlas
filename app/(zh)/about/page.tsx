@@ -127,6 +127,21 @@ export default function AboutPage() {
         </Link>
         。
       </p>
+
+      <h2 id="links">友情链接</h2>
+      <ul>
+        <li>
+          <a
+            href="https://fls.biocompetition.com/"
+            className="link"
+            target="_blank"
+            rel="noopener"
+          >
+            花寻 HANATAXO
+          </a>
+          ：基于 APG IV 分类系统的植物学习与识图练习平台，支持按科属学习、看图答题和每日挑战。
+        </li>
+      </ul>
     </AtlasLayout>
   );
 }

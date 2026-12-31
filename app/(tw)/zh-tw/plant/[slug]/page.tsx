@@ -4,14 +4,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/app/components/AdSlot";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import ContributedPhotos from "@/app/components/ContributedPhotos";
 import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
+import PhotoInvite from "@/app/components/PhotoInvite";
 import { externalPhotosFor } from "@/lib/externalPhotos";
 import JsonLd from "@/app/components/JsonLd";
 import { getPart } from "@/data/parts";
 import { copyrightNotice } from "@/lib/imageRights";
 import { plantAlternates } from "@/lib/i18n";
+import { isHerb } from "@/lib/photoInvite";
 import { loadPlants } from "@/lib/loadPlants";
-import { absoluteUrl, loadPhotos, photoCreator, type PlantPhoto } from "@/lib/loadPhotos";
+import { absoluteUrl, loadContributedPhotos, loadPhotos, photoCreator, type PlantPhoto } from "@/lib/loadPhotos";
 import {
   SITE_URL,
   TW_IMAGE_LICENSE_URL,
@@ -212,6 +215,23 @@ export default async function TwPlantPage({ params }: Props) {
           </div>
         </>
       )}
+
+      <ContributedPhotos
+        photos={loadContributedPhotos(slug)}
+        lang="tw"
+        altFor={(p) => photoAlt(p, tw)}
+        metaFor={(p) => [SEASON_TW[p.season], PLACE_TW[p.location], p.date].filter(Boolean).join(" · ")}
+      />
+
+      <PhotoInvite
+        plant={base}
+        lang="tw"
+        url={url}
+        covered={[...photos, ...loadContributedPhotos(slug)].map((p) => p.part)}
+        external={externalPhotosFor(slug, photos).map((p) => p.part)}
+        name={tw.name}
+        partName={(part) => (part === "habit" && isHerb(base) ? "植株" : partName(part))}
+      />
 
       {tw.similar.length > 0 && (
         <>

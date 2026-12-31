@@ -1,13 +1,15 @@
 // 网站对外展示的植物：有本站实拍图，或有注明出处的外部授权图片（data/externalPhotos.ts）的植物。
+// 读者投稿的照片与外部图片同样处理：可以有页面，但不计入实拍，也不作为收录依据。
 // 都没有的植物仍保留在 data/plants.csv 中，但不生成页面、不出现在列表、谱系图、侧栏和搜索里。
 // 只有外部图片的植物页公开但设为 noindex、不进 sitemap：图片不是本站拍的，等拍到实拍图后再收录。
 import { loadPlants } from "@/lib/loadPlants";
-import { plantsWithPhotos } from "@/lib/loadPhotos";
+import { loadContributedPhotos, plantsWithPhotos } from "@/lib/loadPhotos";
 import { externalPhotos } from "@/data/externalPhotos";
 
 function showcaseSet() {
   const set = plantsWithPhotos();
   externalPhotos.forEach((p) => set.add(p.plant));
+  loadContributedPhotos().forEach((p) => set.add(p.plant));
   return set;
 }
 

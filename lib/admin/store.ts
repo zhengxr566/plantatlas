@@ -151,6 +151,8 @@ export type PhotoInput = {
   season?: string;
   location?: string;
   date?: string;
+  // 读者投稿的署名，只在上传时使用
+  author?: string;
 };
 
 // 裁剪区域，单位是按 EXIF 转正后的原图像素
@@ -371,7 +373,9 @@ export async function addPhoto(
   const source = heic ? await decodeHeic(buffer) : buffer;
   const exifDate = readExifDate(heic ? buffer : (await sharp(buffer).metadata()).exif);
   const date = (input.date ?? "").trim() || exifDate;
-  const rights = { author: "", date };
+  // 读者投稿的署名写进图片的版权信息；自己拍的留空，使用网站名
+  const author = (input.author ?? "").trim();
+  const rights = { author, date };
   const { data, info, meta } = await processImage(source, crop, rights, redact);
 
   const dir = path.join(photosDir, input.plant);
@@ -396,7 +400,7 @@ export async function addPhoto(
     season: (input.season ?? "").trim(),
     location: (input.location ?? "").trim(),
     date,
-    author: "",
+    author,
     license: "",
     width: String(info.width),
     height: String(info.height),

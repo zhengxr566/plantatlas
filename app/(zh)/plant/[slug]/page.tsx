@@ -9,6 +9,9 @@ import TaxonPath from "@/app/components/TaxonPath";
 import Image from "next/image";
 import PhotoFigure from "@/app/components/PhotoFigure";
 import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
+import ContributedPhotos from "@/app/components/ContributedPhotos";
+import PhotoInvite from "@/app/components/PhotoInvite";
+import { isHerb } from "@/lib/photoInvite";
 import { externalPhotosFor } from "@/lib/externalPhotos";
 import { plantPart, plantParts } from "@/data/parts";
 import AdSlot from "@/app/components/AdSlot";
@@ -22,6 +25,7 @@ import { hasTwPlant, twPlantPath } from "@/lib/tw";
 import {
   buildImageObjectJsonLd,
   buildPhotoAlt,
+  loadContributedPhotos,
   loadPhotos,
 } from "@/lib/loadPhotos";
 import {
@@ -204,6 +208,7 @@ export default async function PlantPage({
   if (!plant || !isShowcasePlant(plant.slug)) notFound();
   const zh = getZhPlant(plant.slug);
   const photos = loadPhotos().filter((p) => p.plant === plant.slug);
+  const contributed = loadContributedPhotos(plant.slug);
   // 只展示有实拍图的部位（不显示“整理中”的空占位）
   const shownParts = plantParts.filter((part) => photos.some((p) => p.part === part.slug));
   // 本站还没拍到的部位，用注明出处的外部授权图片补上（实拍图优先，拍到后自动替换）
@@ -386,6 +391,25 @@ export default async function PlantPage({
           <AdSlot />
         </>
       )}
+
+      <ContributedPhotos
+        photos={contributed}
+        lang="zh"
+        altFor={(p) => buildPhotoAlt(p, plant)}
+        metaFor={(p) => [p.season, p.location, p.date].filter(Boolean).join(" · ")}
+      />
+
+      <PhotoInvite
+        plant={plant}
+        lang="zh"
+        url={`https://plantatlasworld.com/plant/${plant.slug}`}
+        covered={[...photos, ...contributed].map((p) => p.part)}
+        external={externals.map((p) => p.part)}
+        name={plant.nameCn}
+        partName={(part) =>
+          part === "habit" && isHerb(plant) ? "植株" : (plantParts.find((x) => x.slug === part)?.noun ?? "")
+        }
+      />
 
       <BloomSummary slug={plant.slug} name={plant.nameCn} lang="zh" />
 

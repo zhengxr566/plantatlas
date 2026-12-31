@@ -37,6 +37,7 @@ const EMPTY_META: PhotoMeta = {
   season: "",
   location: "",
   date: "",
+  author: "",
 };
 
 export default function UploadTab({

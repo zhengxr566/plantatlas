@@ -36,7 +36,7 @@ function splitList(value?: string): string[] {
     .filter(Boolean);
 }
 
-export function loadPhotos(): PlantPhoto[] {
+function readPhotos(): PlantPhoto[] {
   const filePath = path.join(process.cwd(), "data", "photos.csv");
   if (!fs.existsSync(filePath)) return [];
 
@@ -66,6 +66,18 @@ export function loadPhotos(): PlantPhoto[] {
       height: Number(row.height) || 900,
       updated: row.updated || "",
     }));
+}
+
+// 本站实拍的照片。读者投稿（author 列填了署名）不算实拍：不计入张数、收录判断、对比和结构化数据
+export function loadPhotos(): PlantPhoto[] {
+  return readPhotos().filter((p) => p.author === DEFAULT_PHOTO_AUTHOR);
+}
+
+// 读者投稿的照片，只在植物页单独一栏显示
+export function loadContributedPhotos(plant?: string): PlantPhoto[] {
+  return readPhotos().filter(
+    (p) => p.author !== DEFAULT_PHOTO_AUTHOR && (!plant || p.plant === plant)
+  );
 }
 
 // 有实拍图的植物。没有实拍图的植物页只有模板文字，设为 noindex 且不放进 sitemap

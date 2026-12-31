@@ -1,5 +1,5 @@
 import { externalPhotos, type ExternalPhoto } from "@/data/externalPhotos";
-import { loadPhotos, type PlantPhoto } from "@/lib/loadPhotos";
+import { loadContributedPhotos, loadPhotos, type PlantPhoto } from "@/lib/loadPhotos";
 
 export type { ExternalPhoto };
 
@@ -7,9 +7,11 @@ export function getExternalPhoto(id: string) {
   return externalPhotos.find((p) => p.id === id);
 }
 
-// 某种植物的外部图片。本站已有实拍图的部位不再使用外部图片（实拍图优先）。
+// 某种植物的外部图片。本站已有实拍图或读者投稿的部位不再使用外部图片。
 export function externalPhotosFor(plant: string, ownPhotos: PlantPhoto[] = loadPhotos()) {
-  const ownParts = new Set(ownPhotos.filter((p) => p.plant === plant).map((p) => p.part));
+  const ownParts = new Set(
+    [...ownPhotos, ...loadContributedPhotos()].filter((p) => p.plant === plant).map((p) => p.part)
+  );
   return externalPhotos.filter((p) => p.plant === plant && !ownParts.has(p.part));
 }
 

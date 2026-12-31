@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/app/components/AdSlot";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import ContributedPhotos from "@/app/components/ContributedPhotos";
 import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
+import PhotoInvite from "@/app/components/PhotoInvite";
 import JsonLd from "@/app/components/JsonLd";
 import BloomSummary from "@/app/components/BloomSummary";
 import StreetTreeSummary from "@/app/components/StreetTreeSummary";
@@ -12,7 +14,7 @@ import TaxonPath from "@/app/components/TaxonPath";
 import { loadPlants } from "@/lib/loadPlants";
 import { hasTwPlant, twPlantPath } from "@/lib/tw";
 import { isShowcasePlant } from "@/lib/showcase";
-import { absoluteUrl, loadPhotos, photoCreator } from "@/lib/loadPhotos";
+import { absoluteUrl, loadContributedPhotos, loadPhotos, photoCreator } from "@/lib/loadPhotos";
 import { copyrightNotice } from "@/lib/imageRights";
 import { externalPhotosFor } from "@/lib/externalPhotos";
 import {
@@ -251,6 +253,23 @@ export default async function JaPlantPage({ params }: Props) {
           </div>
         </>
       )}
+
+      <ContributedPhotos
+        photos={loadContributedPhotos(slug)}
+        lang="ja"
+        altFor={(p) => photoAltJa(p, ja, base.nameLatin)}
+        metaFor={photoMetaJa}
+      />
+
+      <PhotoInvite
+        plant={base}
+        lang="ja"
+        url={url}
+        covered={[...photos, ...loadContributedPhotos(slug)].map((p) => p.part)}
+        external={externals.map((p) => p.part)}
+        name={ja.name}
+        partName={(part) => partJa(part, ja)}
+      />
 
       {ja.similar.length > 0 && (
         <>

@@ -123,6 +123,16 @@ export default function PhotoForm({
           <span>拍摄日期</span>
           <input type="date" value={meta.date} onChange={(e) => set("date", e.target.value)} />
         </label>
+        {meta.author !== undefined && (
+          <label className="field">
+            <span>投稿人署名</span>
+            <input
+              value={meta.author}
+              placeholder="自己拍的留空"
+              onChange={(e) => set("author", e.target.value)}
+            />
+          </label>
+        )}
       </div>
     </div>
   );
