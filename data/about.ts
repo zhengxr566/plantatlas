@@ -17,7 +17,7 @@ export const about = {
   references:
     "维基百科和植物图鉴类书籍",
   // 联系方式：建议用专门的邮箱，不要用工作邮箱
-  contact: "calmyhealth@hotmail.com",
+  contact: "rayzlabs@hotmail.com",
 };
 
 // 只需要联系方式时（例如图片授权页）
