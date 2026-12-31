@@ -1,7 +1,8 @@
 // 日本語版の共通ヘルパー：URL、写真の代替テキスト、hreflang
-import { getJaPlant, jaPlants, type JaPlant } from "@/data/ja/plants";
+import { jaPlants as allJaPlants, type JaPlant } from "@/data/ja/plants";
 import type { PlantPhoto } from "@/lib/loadPhotos";
 import { pageLanguages, plantAlternates } from "@/lib/i18n";
+import { isShowcasePlant } from "@/lib/showcase";
 
 export const SITE_URL = "https://plantatlasworld.com";
 
@@ -58,4 +59,9 @@ export function jaPlantAlternates(slug: string) {
 
 export const HOME_ALTERNATES = pageLanguages({ zh: "", ja: "/ja", tw: "/zh-tw" });
 
-export { jaPlants, getJaPlant };
+// 公開する日本語ページ：中国語版と同じく、写真のない植物は公開しない（原稿は data/ja/plants.ts に残る）
+export const jaPlants = allJaPlants.filter((p) => isShowcasePlant(p.slug));
+
+export function getJaPlant(slug: string) {
+  return jaPlants.find((p) => p.slug === slug);
+}
