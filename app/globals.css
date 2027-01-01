@@ -681,37 +681,133 @@ a {
 }
 
 .compare-picker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin: 12px 0 24px;
 }
-.compare-picker label {
-  flex: 1 1 200px;
-  min-width: 0;
-  color: #5f6b62;
-  font-size: 0.9rem;
+.compare-field {
+  padding: 14px;
+  border: 1px solid #e5eee3;
+  border-radius: 12px;
+  background: #fafdfa;
 }
-.compare-picker select {
-  display: block;
+.compare-field-label {
+  font-weight: 700;
+}
+.compare-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+}
+.compare-filters select,
+.compare-input input {
   width: 100%;
-  margin-top: 4px;
-  padding: 10px;
+  min-width: 0;
   border: 1px solid #cfe0cf;
   border-radius: 8px;
   background: #fff;
   color: #1f2a22;
+  /* 小于 16px 时 iPhone 会在获得焦点后自动放大页面 */
   font-size: 16px;
 }
-.compare-picker button {
-  padding: 11px 22px;
+.compare-filters select {
+  padding: 8px 4px;
+}
+.compare-input {
+  position: relative;
+}
+.compare-input input {
+  padding: 11px 38px 11px 12px;
+}
+.compare-clear {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 38px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #5f6b62;
+  font-size: 20px;
+  cursor: pointer;
+}
+.compare-options {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid #dce8da;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(22, 61, 34, 0.14);
+}
+.compare-options-title {
+  padding: 8px 10px 2px;
+  color: #4b6b4e;
+  font-size: 12px;
+  font-weight: 700;
+}
+.compare-options-empty {
+  margin: 0;
+  padding: 10px;
+  color: #5f6b62;
+  font-size: 14px;
+}
+.compare-option {
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.compare-option-on {
+  background: #eef5ec;
+}
+.compare-option strong {
+  display: block;
+  font-size: 15px;
+}
+.compare-option span {
+  display: block;
+  overflow: hidden;
+  color: #5f6b62;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.compare-picked {
+  margin: 8px 0 0;
+  color: #5f6b62;
+  font-size: 13px;
+}
+.compare-submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 12px 24px;
   border: 0;
   border-radius: 8px;
   background: #2f6b3a;
   color: #fff;
   font-size: 1rem;
   cursor: pointer;
+}
+.compare-submit:disabled {
+  background: #dfe8dd;
+  color: #5f6b62;
+  cursor: not-allowed;
+}
+@media (max-width: 700px) {
+  .compare-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare-submit {
+    justify-self: stretch;
+  }
 }
 
 .compare-card {

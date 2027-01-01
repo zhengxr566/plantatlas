@@ -1,40 +1,23 @@
+import ComparePickerForm from "@/app/(zh)/compare/_components/ComparePickerForm";
 import { loadComparePlants } from "@/lib/showcase";
 
-// 任选两种植物生成对比页。普通的 GET 表单，不需要 JavaScript；按科分组，方便在下拉框里查找。
+// 任选两种植物生成对比页：把可选植物的名称和分类交给客户端表单
 export default function ComparePicker({ a = "", b = "" }: { a?: string; b?: string }) {
-  const families = new Map<string, { slug: string; name: string }[]>();
-  loadComparePlants().forEach((p) => {
-    const list = families.get(p.family) ?? [];
-    list.push({ slug: p.slug, name: p.nameCn });
-    families.set(p.family, list);
-  });
-  const groups = [...families].sort(([x], [y]) => x.localeCompare(y, "zh-CN"));
-
-  const select = (name: "a" | "b", label: string, value: string) => (
-    <label>
-      {label}
-      <select key={value} name={name} defaultValue={value} required>
-        <option value="" disabled>
-          请选择
-        </option>
-        {groups.map(([family, plants]) => (
-          <optgroup key={family} label={family}>
-            {plants.map((p) => (
-              <option key={p.slug} value={p.slug}>
-                {p.name}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-    </label>
-  );
-
-  return (
-    <form action="/compare/custom" method="get" className="compare-picker">
-      {select("a", "第一种植物", a)}
-      {select("b", "第二种植物", b)}
-      <button type="submit">开始对比</button>
-    </form>
-  );
+  const plants = loadComparePlants()
+    .map((p) => ({
+      slug: p.slug,
+      name: p.nameCn,
+      latin: p.nameLatin,
+      aliases: p.aliases,
+      family: p.family,
+      genus: p.genus,
+      habit: p.habit ?? "",
+    }))
+    .sort(
+      (x, y) =>
+        x.family.localeCompare(y.family, "zh-CN") ||
+        x.genus.localeCompare(y.genus, "zh-CN") ||
+        x.name.localeCompare(y.name, "zh-CN"),
+    );
+  return <ComparePickerForm key={`${a}|${b}`} plants={plants} a={a} b={b} />;
 }
