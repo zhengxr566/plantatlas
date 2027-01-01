@@ -26,6 +26,8 @@ export default function RootLayout({
           name="google-site-verification"
           content="StOAJFm8UlsHTmQGEnWgTPaOfByWQA7EG2ZZjZL_Mik"
         />
+        {/* Bing 网站管理工具的验证代码，删除后验证会失效 */}
+        <meta name="msvalidate.01" content="2C635DE9A5A1FD747A109AD6CB9B34BA" />
         {/* AdSense 要求放在 <head> 中的原始代码（next/script 会加 data-nscript 属性，AdSense 不支持） */}
         {ADS_ENABLED && (
           <script
