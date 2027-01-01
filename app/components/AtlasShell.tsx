@@ -12,13 +12,15 @@ import { isAboutReady } from "@/data/about";
 export default function AtlasShell({
   sidebar,
   searchEntries,
+  wide = false,
   children,
 }: {
   sidebar: React.ReactNode;
   searchEntries: SearchEntry[];
+  wide?: boolean;
   children: React.ReactNode;
 }) {
-  const [sidebarWidth, setSidebarWidth] = useState(300);
+  const [sidebarWidth, setSidebarWidth] = useState(232);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // 切换页面时自动关闭抽屉
@@ -37,7 +39,7 @@ export default function AtlasShell({
 
     function onMouseMove(event: MouseEvent) {
       const delta = event.clientX - startX;
-      const nextWidth = Math.min(Math.max(startWidth + delta, 240), 560);
+      const nextWidth = Math.min(Math.max(startWidth + delta, 200), 560);
       setSidebarWidth(nextWidth);
     }
 
@@ -66,7 +68,7 @@ export default function AtlasShell({
         <div className="drawer-backdrop" aria-hidden="true" onClick={() => setMenuOpen(false)} />
       )}
 
-      <main className="page">
+      <main className={wide ? "page page-wide" : "page"}>
         <div
           className="atlas-layout"
           // 窄屏布局由 globals.css 的媒体查询处理，不在 JS 里判断屏幕宽度，
@@ -91,9 +93,9 @@ export default function AtlasShell({
       </main>
 
       <footer className="site-footer">
-        <Link href="/lineage">谱系地图</Link>
-        <span>·</span>
         <Link href="/compare">植物对比</Link>
+        <span>·</span>
+        <Link href="/lineage">谱系地图</Link>
         <span>·</span>
         <Link href="/articles">文章</Link>
         <span>·</span>

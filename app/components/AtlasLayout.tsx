@@ -1,7 +1,7 @@
 import AtlasShell from "./AtlasShell";
 import LineageSidebar, { type SidebarNode } from "./LineageSidebar";
 import type { SearchEntry } from "./SiteSearch";
-import { publicComparePairs } from "@/lib/generateComparePairs";
+import { featuredComparePairs } from "@/lib/generateComparePairs";
 import { loadPhotos } from "@/lib/loadPhotos";
 import { buildLineageTree, type LineageNode } from "@/lib/lineage";
 import { loadShowcasePlants } from "@/lib/showcase";
@@ -27,8 +27,7 @@ function buildSidebarData() {
     .slice(0, 6)
     .map((p) => ({ slug: p.slug, nameCn: p.nameCn, family: p.family, genus: p.genus }));
 
-  // 可收录的对比排在前面（generateComparePairs 已按此排序）
-  const featuredCompares = publicComparePairs()
+  const featuredCompares = featuredComparePairs()
     .slice(0, 6)
     .map((p) => ({ slug: p.slug, title: p.title }));
 
@@ -66,11 +65,13 @@ function buildSearchEntries(): SearchEntry[] {
   return entries;
 }
 
-export default function AtlasLayout({ children }: { children: React.ReactNode }) {
+// wide：电脑上不显示侧栏，正文占满宽度（首页和对比页）；手机上仍可从菜单打开侧栏
+export default function AtlasLayout({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
     <AtlasShell
       sidebar={<LineageSidebar {...buildSidebarData()} />}
       searchEntries={buildSearchEntries()}
+      wide={wide}
     >
       {children}
     </AtlasShell>

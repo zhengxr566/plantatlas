@@ -137,7 +137,7 @@ function HeroCard({ plant, photo }: { plant: PlantLike; photo?: PlantPhoto | Ext
         <PlantLink plant={plant} />
       </h2>
 
-      {plant.nameLatin && <p>{plant.nameLatin}</p>}
+      {plant.nameLatin && <p className="latin">{plant.nameLatin}</p>}
       {photo && isExternal(photo) && (
         <p className="compare-credit">
           <ExternalCredit photo={photo} />
@@ -251,7 +251,7 @@ export default function CompareView({
   };
 
   return (
-    <AtlasLayout>
+    <AtlasLayout wide>
       {pair && (
         <script
           type="application/ld+json"
@@ -269,7 +269,7 @@ export default function CompareView({
 
       <div className="compare-hero">
         <HeroCard plant={plant1} photo={hero1} />
-        <div className="compare-vs">VS</div>
+        <div className="compare-vs" aria-hidden="true">vs</div>
         <HeroCard plant={plant2} photo={hero2} />
       </div>
 

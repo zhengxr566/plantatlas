@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GA_ID } from "@/lib/analytics";
 import { ADSENSE_CLIENT, ADS_ENABLED } from "@/lib/adsense";
+import { latinFont } from "../fonts";
 import "../globals.css";
 
 // 日本語版のルートレイアウト（<html lang="ja">）。中文版は app/(zh)/layout.tsx
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function JaRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className="h-full antialiased">
+    <html lang="ja" className={`${latinFont.variable} h-full antialiased`}>
       <head>
         <meta name="google-site-verification" content="StOAJFm8UlsHTmQGEnWgTPaOfByWQA7EG2ZZjZL_Mik" />
         {ADS_ENABLED && (

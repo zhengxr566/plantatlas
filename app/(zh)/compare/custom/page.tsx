@@ -36,7 +36,7 @@ export default async function CustomComparePage({ searchParams }: { searchParams
 
   if (!plantA || !plantB || plantA.slug === plantB.slug) {
     return (
-      <AtlasLayout>
+      <AtlasLayout wide>
         <Breadcrumb
           items={[{ name: "首页", href: "/" }, { name: "植物对比", href: "/compare" }, { name: "任选对比" }]}
         />

@@ -54,8 +54,8 @@ export default function PhotoCard({
         )}
         {badge && <span className="photo-card-badge">{badge}</span>}
         {!photo && externalPhoto && (
-          <span className="photo-card-badge">
-            图：{externalPhoto.author}（{externalPhoto.license}）
+          <span className="photo-card-credit">
+            图 {externalPhoto.author} / {externalPhoto.license}
           </span>
         )}
       </span>

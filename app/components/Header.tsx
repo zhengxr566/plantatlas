@@ -3,16 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { NAV } from "./nav";
 import SiteSearch, { type SearchEntry } from "./SiteSearch";
-
-const NAV = [
-  { href: "/lineage", label: "谱系地图" },
-  { href: "/compare", label: "植物对比" },
-  { href: "/articles", label: "文章" },
-  { href: "/trees", label: "名树地图" },
-  { href: "/street-trees", label: "行道树地图" },
-  { href: "/bloom-calendar", label: "花期日历" },
-];
 
 export default function Header({
   searchEntries,

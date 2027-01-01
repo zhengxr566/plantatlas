@@ -117,7 +117,7 @@ export default async function PartComparePage({ params }: { params: Params }) {
   };
 
   return (
-    <AtlasLayout>
+    <AtlasLayout wide>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

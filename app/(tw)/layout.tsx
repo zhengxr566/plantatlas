@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GA_ID } from "@/lib/analytics";
 import { ADSENSE_CLIENT, ADS_ENABLED } from "@/lib/adsense";
+import { latinFont } from "../fonts";
 import "../globals.css";
 
 // 繁體中文版（台灣）的根版面（<html lang="zh-Hant-TW">）。樣式沿用日文版的 .ja 版面
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function TwRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-Hant-TW" className="h-full antialiased">
+    <html lang="zh-Hant-TW" className={`${latinFont.variable} h-full antialiased`}>
       <head>
         <meta name="google-site-verification" content="StOAJFm8UlsHTmQGEnWgTPaOfByWQA7EG2ZZjZL_Mik" />
         {ADS_ENABLED && (

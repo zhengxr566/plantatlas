@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/data/articles";
 import { getZhPlant } from "@/data/zh/plants";
 import { getPart } from "@/data/parts";
-import { buildPhotoAlt, loadPhotos } from "@/lib/loadPhotos";
+import { loadPhotos } from "@/lib/loadPhotos";
 import { latestPhotos, photoByPlant } from "@/lib/photoPicks";
-import { publicComparePairs } from "@/lib/generateComparePairs";
+import { featuredComparePairs, findComparePair } from "@/lib/generateComparePairs";
+import ComparePicker from "@/app/(zh)/compare/_components/ComparePicker";
 import AtlasLayout from "@/app/components/AtlasLayout";
 import JsonLd from "@/app/components/JsonLd";
+import PairCard from "@/app/components/PairCard";
 import PhotoCard from "@/app/components/PhotoCard";
 import { siteJsonLd } from "@/lib/structuredData";
 import { HOME_ALTERNATES } from "@/lib/ja";
@@ -16,17 +17,17 @@ import { loadShowcasePlants } from "@/lib/showcase";
 import { externalPhotosFor } from "@/lib/externalPhotos";
 
 export const metadata: Metadata = {
-  title: "植物谱系图谱｜实拍照片识别身边的植物",
+  title: "植物谱系图谱｜相似植物对比与实拍图鉴",
   description:
-    "Plant Atlas World 收录城市中常见的植物，按种整理实拍照片、形态特征、相似种、物候和分布，并按 APG IV 分类系统展示亲缘关系。",
+    "把相似植物同一部位的照片并排比较，说明怎么区分；并收录城市常见植物的实拍照片、形态特征、物候和分布，按 APG IV 展示亲缘关系。",
   alternates: {
     canonical: "https://plantatlasworld.com",
     languages: HOME_ALTERNATES,
   },
   openGraph: {
-    title: "植物谱系图谱｜实拍照片识别身边的植物",
+    title: "植物谱系图谱｜相似植物对比与实拍图鉴",
     description:
-      "按种整理城市常见植物的实拍照片、形态特征、相似种和物候，并按 APG IV 展示亲缘关系。",
+      "把相似植物同一部位的照片并排比较，说明怎么区分；并收录城市常见植物的实拍照片和形态特征。",
     url: "https://plantatlasworld.com",
     siteName: "Plant Atlas World",
     type: "website",
@@ -42,60 +43,56 @@ function cardExternal(slug: string) {
 export default function Home() {
   const plants = loadShowcasePlants();
   const photos = loadPhotos();
-  const comparePairs = publicComparePairs();
+  const comparePairs = featuredComparePairs();
 
-  // 首页大图：最新的实拍，每种植物一张
-  const heroPhotos = latestPhotos(photos, plants, 4, true);
+  // 首屏大图：苞片尖与凹缺，照片上一看就能分清的一组
+  const heroPair = findComparePair(comparePairs, "cornus-kousa", "cornus-florida");
   const recentPhotos = latestPhotos(photos, plants, 8);
   const plantPhoto = photoByPlant(photos);
 
   return (
-    <AtlasLayout>
+    <AtlasLayout wide>
       <JsonLd data={siteJsonLd()} />
 
-      <section className={heroPhotos.length > 0 ? "home-hero" : "home-hero home-hero-text-only"}>
+      <section className="home-hero">
         <div className="home-hero-text">
-          <h1>植物谱系图谱</h1>
+          <h1>
+            <span>相似植物，</span>
+            <span>一眼看出区别</span>
+          </h1>
           <p>
-            收录公园、街道和庭院中常见的植物。每种植物列出在东京拍摄的各部位照片、形态特征、相似种、物候和分布，
-            分类按 APG IV（被子植物），全部植物排列在同一张谱系图中。
+            圆柏还是龙柏，桂花还是女贞？把两种植物同一部位的照片并排放在一起，逐项说明怎么区分。
+            图鉴部分收录城市中常见的植物，附实拍照片、形态特征、物候和分布，并按 APG IV 排成一张谱系图。
           </p>
           <div className="home-hero-actions">
-            <a href="#plants" className="home-hero-button home-hero-button-primary">
-              植物图鉴
+            <Link href="/compare" className="home-hero-button home-hero-button-primary">
+              查看全部 {comparePairs.length} 组对比
+            </Link>
+            <a href="#pick" className="home-hero-button">
+              任选两种植物
             </a>
-            <Link href="/compare" className="home-hero-button">
-              相似植物对比
-            </Link>
-            <Link href="/lineage" className="home-hero-button">
-              谱系地图
-            </Link>
           </div>
           <p className="home-hero-stats">
-            <strong>{plants.length}</strong> 种植物 · <strong>{photos.length}</strong> 张实拍图
+            <strong>{comparePairs.length}</strong> 组对比 · <strong>{plants.length}</strong> 种植物 ·{" "}
+            <strong>{photos.length}</strong> 张实拍图
           </p>
         </div>
-
-        {heroPhotos.length > 0 && (
-          <div className={`home-hero-mosaic home-hero-mosaic-${heroPhotos.length}`}>
-            {heroPhotos.map(({ photo, plant }, i) => (
-              <Link key={photo.id} href={`/plant/${plant.slug}`} className="home-hero-tile">
-                <Image
-                  src={photo.src}
-                  alt={buildPhotoAlt(photo, plant)}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes={i === 0 ? "(max-width: 768px) 100vw, 360px" : "(max-width: 768px) 33vw, 180px"}
-                  preload={i === 0}
-                />
-                <span className="home-hero-tile-label">
-                  {plant.nameCn} · {getPart(photo.part)?.nameCn}
-                </span>
-              </Link>
-            ))}
-          </div>
-        )}
+        {heroPair && <PairCard pair={heroPair} part="flower" large preload />}
       </section>
+
+      <h2>常被认错的植物</h2>
+      <div className="pair-grid">
+        {comparePairs
+          .filter((p) => p !== heroPair)
+          .slice(0, 6)
+          .map((pair) => (
+            <PairCard key={pair.slug} pair={pair} />
+          ))}
+      </div>
+
+      <h2 id="pick">任选两种植物对比</h2>
+      <p>输入名称，或按科、属、生长类型筛选。</p>
+      <ComparePicker />
 
       <h2 id="plants">植物图鉴</h2>
       <p>
@@ -135,29 +132,6 @@ export default function Home() {
               />
             ))}
           </div>
-        </>
-      )}
-
-      {comparePairs.length > 0 && (
-        <>
-          <h2>相似植物对比</h2>
-          <p>外形相近的两种植物，同一部位的照片并排比较。</p>
-          <ul>
-            {comparePairs.slice(0, 12).map((item) => (
-              <li key={item.slug}>
-                <Link href={`/compare/${item.slug}`} className="link">
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {comparePairs.length > 12 && (
-            <p>
-              <Link href="/compare" className="link">
-                查看全部 {comparePairs.length} 组对比 ›
-              </Link>
-            </p>
-          )}
         </>
       )}
 

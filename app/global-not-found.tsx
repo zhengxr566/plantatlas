@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { latinFont } from "./fonts";
 import "./globals.css";
 
 // 网址不存在时的 404（中文版和日语版有各自的根布局，所以单独定义）
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" className={latinFont.variable}>
       <body>
         <main className="page">
           <article className="document-panel not-found-panel">

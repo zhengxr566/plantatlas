@@ -5,6 +5,18 @@ export const VARIANT_WIDTHS = [320, 640, 960, 1600] as const;
 const PHOTO_SRC = /^\/photos\/.+\.(jpe?g|png)$/i;
 const EXTENSION = /\.(jpe?g|png)$/i;
 
+// 外部授权图片（public/external，宽度最大 960px）：另有一份 640px 的 WebP 供卡片和小图使用
+const EXTERNAL_SRC = /^\/external\/.+\.(jpe?g|png)$/i;
+export const EXTERNAL_VARIANT_WIDTH = 640;
+
+export function isExternalSrc(src: string) {
+  return EXTERNAL_SRC.test(src);
+}
+
+export function externalVariantPath(path: string) {
+  return path.replace(EXTENSION, `-${EXTERNAL_VARIANT_WIDTH}.webp`);
+}
+
 export function isPhotoSrc(src: string) {
   return PHOTO_SRC.test(src);
 }

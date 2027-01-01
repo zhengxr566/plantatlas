@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV } from "./nav";
 import { useState } from "react";
 import { useSidebar } from "./sidebarContext";
 
@@ -59,11 +60,32 @@ export default function LineageSidebar({
         {/* 手机上顶部导航隐藏，入口放在抽屉最上方 */}
         <nav className="sidebar-mobile-nav" aria-label="主导航">
           <Link href="/">首页</Link>
-          <Link href="/lineage">谱系地图</Link>
-          <Link href="/compare">植物对比</Link>
+          {NAV.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="sidebar-section first">
+        {featuredCompares.length > 0 && (
+          <div className="sidebar-section first">
+            <h3>
+              <Link href="/compare" className="sidebar-title-link">
+                植物对比
+              </Link>
+            </h3>
+
+            <ul>
+              {featuredCompares.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/compare/${item.slug}`}>{item.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="sidebar-section">
           <h3>常见植物</h3>
           <ul>
             {featuredPlants.map((plant) => (
@@ -78,25 +100,6 @@ export default function LineageSidebar({
             ))}
           </ul>
         </div>
-
-        {featuredCompares.length > 0 && (
-          <div className="sidebar-section">
-            <h3>
-              <Link href="/compare" className="sidebar-title-link">
-                常见植物对比
-              </Link>
-            </h3>
-
-            <ul>
-              {featuredCompares.map((item) => (
-                <li key={item.slug}>
-                  <Link href={`/compare/${item.slug}`}>{item.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
 
         <div className="sidebar-section">
           <div className="sidebar-head">

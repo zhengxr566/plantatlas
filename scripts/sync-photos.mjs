@@ -9,7 +9,7 @@ import { parse } from "csv-parse/sync";
 import { imageSize } from "image-size";
 import sharp from "sharp";
 import { plantParts } from "../data/parts.ts";
-import { VARIANT_WIDTHS, variantPath } from "../lib/imageVariants.ts";
+import { EXTERNAL_VARIANT_WIDTH, VARIANT_WIDTHS, externalVariantPath, variantPath } from "../lib/imageVariants.ts";
 import { hasRights, withRights } from "../lib/imageRights.ts";
 
 const root = process.cwd();
@@ -177,6 +177,19 @@ for (const row of rows) {
     fs.writeFileSync(target, data);
     variantsCreated += 1;
   }
+}
+
+// 外部授权图片（public/external）的小尺寸 WebP
+const externalDir = path.join(root, "public", "external");
+for (const file of fs.readdirSync(externalDir).filter((f) => /\.(jpe?g|png)$/i.test(f))) {
+  const full = path.join(externalDir, file);
+  const target = externalVariantPath(full);
+  if (fs.existsSync(target) && fs.statSync(target).mtimeMs >= fs.statSync(full).mtimeMs) continue;
+  await sharp(full)
+    .resize({ width: EXTERNAL_VARIANT_WIDTH, withoutEnlargement: true })
+    .webp({ quality: VARIANT_QUALITY })
+    .toFile(target);
+  variantsCreated += 1;
 }
 
 rows.sort((a, b) => a.file.localeCompare(b.file));

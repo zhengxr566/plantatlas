@@ -7,6 +7,7 @@ import Breadcrumb from "@/app/components/Breadcrumb";
 import { articleMeta, taxonomyCrumbs } from "@/lib/structuredData";
 import TaxonPath from "@/app/components/TaxonPath";
 import Image from "next/image";
+import PairCard from "@/app/components/PairCard";
 import PhotoFigure from "@/app/components/PhotoFigure";
 import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
 import ContributedPhotos from "@/app/components/ContributedPhotos";
@@ -439,20 +440,12 @@ export default async function PlantPage({
 
       {comparePairs.length > 0 && (
         <>
-          <h2>对比</h2>
-          <ul className="plant-link-chips">
-            {comparePairs.map((pair) => {
-              const other = pair.plantA.slug === plant.slug ? pair.plantB : pair.plantA;
-              return (
-                <li key={pair.slug}>
-                  <Link href={`/compare/${pair.slug}`} className="plant-link-chip">
-                    <strong>{other.nameCn}</strong>
-                    <span>看区别 ›</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <h2>和相似植物对比</h2>
+          <div className="pair-grid">
+            {comparePairs.map((pair) => (
+              <PairCard key={pair.slug} pair={pair} />
+            ))}
+          </div>
         </>
       )}
 

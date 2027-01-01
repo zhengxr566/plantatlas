@@ -18,6 +18,16 @@ const MAX_AUTO_PAIRS_PER_PLANT = 8;
 // 不公开的对比：外形差别明显、也没有搜索需求的组合（在 similar 里保留相互链接）
 const EXCLUDED_PAIRS = new Set([makePairKey("rhododendron-simsii", "camellia-japonica")]);
 
+// 首页和侧栏优先展示的对比：按 Search Console 里的搜索需求排序
+const FEATURED_PAIRS = [
+  ["juniperus-chinensis", "juniperus-chinensis-kaizuka"],
+  ["pinus-armandii", "pinus-tabuliformis"],
+  ["osmanthus-fragrans", "ligustrum-lucidum"],
+  ["magnolia-denudata", "magnolia-grandiflora"],
+  ["toona-sinensis", "ailanthus-altissima"],
+  ["acer-palmatum", "acer-truncatum"],
+];
+
 export type PartOverlap = {
   part: string;
   sharedTags: string[];
@@ -255,4 +265,11 @@ export function publicComparePairs() {
   return generateComparePairs().filter(
     (p) => p.indexable && !EXCLUDED_PAIRS.has(makePairKey(p.plantA.slug, p.plantB.slug))
   );
+}
+
+// 重点展示的对比排在前面，其余保持原顺序
+export function featuredComparePairs() {
+  const pairs = publicComparePairs();
+  const first = FEATURED_PAIRS.flatMap(([a, b]) => findComparePair(pairs, a, b) ?? []);
+  return [...first, ...pairs.filter((p) => !first.includes(p))];
 }

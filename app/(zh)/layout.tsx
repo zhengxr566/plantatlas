@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GA_ID } from "@/lib/analytics";
 import { ADSENSE_CLIENT, ADS_ENABLED } from "@/lib/adsense";
+import { latinFont } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
-      className="h-full antialiased"
+      className={`${latinFont.variable} h-full antialiased`}
     >
       <head>
         <meta
