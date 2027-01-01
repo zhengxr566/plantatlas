@@ -15,6 +15,9 @@ const MIN_SHARED_PHOTO_TAGS = 2;
 // 每种植物最多自动生成多少组对比，避免大量低质量页面
 const MAX_AUTO_PAIRS_PER_PLANT = 8;
 
+// 不公开的对比：外形差别明显、也没有搜索需求的组合（在 similar 里保留相互链接）
+const EXCLUDED_PAIRS = new Set([makePairKey("rhododendron-simsii", "camellia-japonica")]);
+
 export type PartOverlap = {
   part: string;
   sharedTags: string[];
@@ -249,5 +252,7 @@ export function getPairsForPlant(pairs: ComparePair[], slug: string) {
 
 // 网站上公开的对比：只有实拍图逐部位对比或手写要点的（其余不生成页面、不出现在链接中）
 export function publicComparePairs() {
-  return generateComparePairs().filter((p) => p.indexable);
+  return generateComparePairs().filter(
+    (p) => p.indexable && !EXCLUDED_PAIRS.has(makePairKey(p.plantA.slug, p.plantB.slug))
+  );
 }

@@ -8,6 +8,30 @@ const LABELS = {
   ja: { photo: "写真", source: "出典", note: "当サイト撮影ではありません" },
 } as const;
 
+// 署名、许可协议和来源
+export function ExternalCredit({
+  photo,
+  lang = "zh",
+}: {
+  photo: ExternalPhoto;
+  lang?: keyof typeof LABELS;
+}) {
+  const t = LABELS[lang];
+  return (
+    <span className="photo-credit">
+      {t.photo}：{photo.author} ·{" "}
+      <a href={photo.licenseUrl} target="_blank" rel="noopener nofollow license" className="link">
+        {photo.license}
+      </a>{" "}
+      · {t.source}：
+      <a href={photo.sourceUrl} target="_blank" rel="noopener nofollow" className="link">
+        {photo.sourceName}
+      </a>
+      （{t.note}）
+    </span>
+  );
+}
+
 export default function ExternalPhotoFigure({
   photo,
   alt,
@@ -23,7 +47,6 @@ export default function ExternalPhotoFigure({
   sizes?: string;
   preload?: boolean;
 }) {
-  const t = LABELS[lang];
   return (
     <figure className="photo-figure photo-external" id={photo.id}>
       <a href={photo.sourceUrl} target="_blank" rel="noopener nofollow">
@@ -31,17 +54,7 @@ export default function ExternalPhotoFigure({
       </a>
       <figcaption>
         <span className="photo-caption">{caption ?? alt}</span>
-        <span className="photo-credit">
-          {t.photo}：{photo.author} ·{" "}
-          <a href={photo.licenseUrl} target="_blank" rel="noopener nofollow license" className="link">
-            {photo.license}
-          </a>{" "}
-          · {t.source}：
-          <a href={photo.sourceUrl} target="_blank" rel="noopener nofollow" className="link">
-            {photo.sourceName}
-          </a>
-          （{t.note}）
-        </span>
+        <ExternalCredit photo={photo} lang={lang} />
       </figcaption>
     </figure>
   );

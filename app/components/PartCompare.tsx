@@ -1,9 +1,12 @@
 import Link from "next/link";
+import ExternalPhotoFigure from "@/app/components/ExternalPhotoFigure";
 import PartPlaceholder from "@/app/components/PartPlaceholder";
 import PhotoFigure from "@/app/components/PhotoFigure";
 import TrackLink from "@/app/components/TrackLink";
 import { getPart, plantPart } from "@/data/parts";
+import { externalPhotosFor } from "@/lib/externalPhotos";
 import { getPartTags, type PlantPhoto } from "@/lib/loadPhotos";
+import { isShowcasePlant } from "@/lib/showcase";
 
 type PlantName = { slug: string; nameCn: string; nameLatin?: string };
 
@@ -16,7 +19,9 @@ export function describePartDifference(
   plantA: PlantName,
   photosA: PlantPhoto[],
   plantB: PlantName,
-  photosB: PlantPhoto[]
+  photosB: PlantPhoto[],
+  // 没有实拍图、但有外部图片可以对比的植物
+  withExternal: string[] = []
 ) {
   const part = getPart(partSlug);
   if (!part) return { shared: [], onlyA: [], onlyB: [], text: "" };
@@ -25,6 +30,18 @@ export function describePartDifference(
 
   // 只有一方或双方都没有照片：不做标签对比，避免误导
   if (photosA.length === 0 || photosB.length === 0) {
+    const coveredA = photosA.length > 0 || withExternal.includes(plantA.slug);
+    const coveredB = photosB.length > 0 || withExternal.includes(plantB.slug);
+    if (coveredA && coveredB) return { shared: [], onlyA: [], onlyB: [], text: lookFor };
+    if (coveredA !== coveredB) {
+      const missing = coveredA ? plantB : plantA;
+      return {
+        shared: [],
+        onlyA: [],
+        onlyB: [],
+        text: `暂无${plantPart(missing.nameCn, part.noun)}的照片。${lookFor}`,
+      };
+    }
     const has = photosA.length > 0 ? plantA : photosB.length > 0 ? plantB : null;
     const missing = has === plantA ? plantB : plantA;
     const text = has
@@ -62,7 +79,8 @@ export default function PartCompare({
   photosA: PlantPhoto[];
   plantB: PlantName;
   photosB: PlantPhoto[];
-  pairSlug: string;
+  // 没有单独部位对比页的组合（读者任选的植物）不传
+  pairSlug?: string;
   // 每侧最多显示几张（超出的在部位对比页查看）
   maxPhotos?: number;
   // 已在页面其他位置展示的图片（如首图），这里不再重复
@@ -76,12 +94,16 @@ export default function PartCompare({
 
   const listA = photosA.filter((p) => p.part === partSlug);
   const listB = photosB.filter((p) => p.part === partSlug);
+  const externalOf = (slug: string) => externalPhotosFor(slug).filter((p) => p.part === partSlug);
+  const externalA = externalOf(plantA.slug);
+  const externalB = externalOf(plantB.slug);
   const { shared, onlyA, onlyB, text } = describePartDifference(
     partSlug,
     plantA,
     listA,
     plantB,
-    listB
+    listB,
+    [...externalA, ...externalB].map((p) => p.plant)
   );
   const bothHavePhotos = listA.length > 0 && listB.length > 0;
   const Heading = headingLevel;
@@ -94,18 +116,22 @@ export default function PartCompare({
 
       <div className="part-compare-grid">
         {[
-          { plant: plantA, list: listA },
-          { plant: plantB, list: listB },
-        ].map(({ plant, list }) => {
+          { plant: plantA, list: listA, external: externalA[0] },
+          { plant: plantB, list: listB, external: externalB[0] },
+        ].map(({ plant, list, external }) => {
           const visible = list.filter((p) => !excludeIds.includes(p.id));
           const [main, ...rest] = visible.slice(0, maxPhotos);
           const hidden = visible.length - Math.min(visible.length, maxPhotos);
           return (
             <div key={plant.slug} className="part-compare-col">
               <div className="part-compare-label">
-                <Link href={`/plant/${plant.slug}`} className="link">
-                  {plant.nameCn}
-                </Link>
+                {isShowcasePlant(plant.slug) ? (
+                  <Link href={`/plant/${plant.slug}`} className="link">
+                    {plant.nameCn}
+                  </Link>
+                ) : (
+                  plant.nameCn
+                )}
                 的{part.noun}
                 {list.length > 1 && <span className="meta">（{list.length} 张）</span>}
               </div>
@@ -118,8 +144,15 @@ export default function PartCompare({
                   sizes="(max-width: 768px) 100vw, 40vw"
                   suggestable={suggestable}
                 />
-              ) : list.length > 0 ? (
+              ) : list.length > 0 || (external && excludeIds.includes(external.id)) ? (
                 <p className="meta">见上方首图</p>
+              ) : external ? (
+                <ExternalPhotoFigure
+                  photo={external}
+                  alt={`${plantPart(plant.nameCn, part.noun)}${plant.nameLatin ? `（${plant.nameLatin}）` : ""}`}
+                  caption={plantPart(plant.nameCn, part.noun)}
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                />
               ) : (
                 <PartPlaceholder partSlug={part.slug} plantName={plant.nameCn} />
               )}
@@ -142,13 +175,13 @@ export default function PartCompare({
               {hidden > 0 && (
                 <TrackLink
                   href={
-                    bothHavePhotos
+                    bothHavePhotos && pairSlug
                       ? `/compare/${pairSlug}/${partSlug}`
                       : `/plant/${plant.slug}/${partSlug}`
                   }
                   className="link"
                   event="compare_part_click"
-                  params={{ pair: pairSlug, part: partSlug, link: "more_photos" }}
+                  params={{ pair: pairSlug ?? "custom", part: partSlug, link: "more_photos" }}
                 >
                   还有 {hidden} 张 ›
                 </TrackLink>
@@ -177,7 +210,7 @@ export default function PartCompare({
         </ul>
       )}
 
-      {headingLevel === "h3" && bothHavePhotos && (
+      {headingLevel === "h3" && bothHavePhotos && pairSlug && (
         <p>
           <TrackLink
             href={`/compare/${pairSlug}/${partSlug}`}

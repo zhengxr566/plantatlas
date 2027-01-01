@@ -143,7 +143,7 @@ export default function Home() {
           <h2>相似植物对比</h2>
           <p>外形相近的两种植物，同一部位的照片并排比较。</p>
           <ul>
-            {comparePairs.map((item) => (
+            {comparePairs.slice(0, 12).map((item) => (
               <li key={item.slug}>
                 <Link href={`/compare/${item.slug}`} className="link">
                   {item.title}
@@ -151,6 +151,13 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          {comparePairs.length > 12 && (
+            <p>
+              <Link href="/compare" className="link">
+                查看全部 {comparePairs.length} 组对比 ›
+              </Link>
+            </p>
+          )}
         </>
       )}
 

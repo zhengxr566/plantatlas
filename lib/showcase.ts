@@ -4,11 +4,13 @@
 // 只有外部图片的植物页公开但设为 noindex、不进 sitemap：图片不是本站拍的，等拍到实拍图后再收录。
 import { loadPlants } from "@/lib/loadPlants";
 import { loadContributedPhotos, plantsWithPhotos } from "@/lib/loadPhotos";
-import { externalPhotos } from "@/data/externalPhotos";
+import { compareOnlyPlants, externalPhotos } from "@/data/externalPhotos";
 
 function showcaseSet() {
   const set = plantsWithPhotos();
-  externalPhotos.forEach((p) => set.add(p.plant));
+  externalPhotos.forEach((p) => {
+    if (!compareOnlyPlants.has(p.plant)) set.add(p.plant);
+  });
   loadContributedPhotos().forEach((p) => set.add(p.plant));
   return set;
 }
@@ -16,6 +18,12 @@ function showcaseSet() {
 export function loadShowcasePlants() {
   const set = showcaseSet();
   return loadPlants().filter((p) => set.has(p.slug));
+}
+
+// 可以出现在对比页里的植物：公开的植物，加上只用于对比页的植物（没有植物页，不要链接过去）
+export function loadComparePlants() {
+  const set = showcaseSet();
+  return loadPlants().filter((p) => set.has(p.slug) || compareOnlyPlants.has(p.slug));
 }
 
 export function isShowcasePlant(slug: string) {
